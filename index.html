@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr"><head><title>New Project Bakery</title>
+<meta name="claude:search" content="Espace privé des trois partenaires du projet New Project Bakery : cuisine centrale à Narcissus The Royal Hotel, Riyad. Ossature avec rubriques: scénario retenu, flagship, légal, contrats, business plan, idées B2B, projets chocolat. Intranet de projet, data room légère.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0f3d4c">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="New Project Bakery">
+<meta property="og:title" content="New Project Bakery"><meta property="og:description" content="Espace privé des partenaires du projet."><meta property="og:type" content="website">
+<meta property="og:image" content="https://chefabdelbaker-svg.github.io/new-project-bakery-r4w7/og.png"><meta property="og:url" content="https://chefabdelbaker-svg.github.io/new-project-bakery-r4w7/"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&display=swap">
+<style>
+/* Layout: sidebar nav on desktop, scrolling tab bar on phone; one section visible at a time, routed by hash */
+:root{--bg:#f6f2ea;--panel:#fffdf8;--fg:#1c2b33;--mute:#5d6b72;--line:#e1d9c9;--petrol:#0f3d4c;--petrol-ink:#f6f2ea;--copper:#b0693a;--ok:#2f6b4f;--warn:#9a6a14;--todo:#6b7a82;--serif:'Lora',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a20;--panel:#13242c;--fg:#ece6d8;--mute:#9db0b8;--line:#25404b;--petrol:#0a2a35;--petrol-ink:#ece6d8;--copper:#d38a58;--ok:#6fbf98;--warn:#e0b25a;--todo:#8fa3ac;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a20;--panel:#13242c;--fg:#ece6d8;--mute:#9db0b8;--line:#25404b;--petrol:#0a2a35;--petrol-ink:#ece6d8;--copper:#d38a58;--ok:#6fbf98;--warn:#e0b25a;--todo:#8fa3ac;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--sans);margin:0}
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+nav{background:var(--petrol);color:var(--petrol-ink);padding:28px 20px;position:sticky;top:0;align-self:start;height:100vh;overflow:auto}
+.brand{font:600 20px/1.2 var(--serif);letter-spacing:.02em}
+.brand small{display:block;font:500 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin-top:6px}
+nav ul{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav a{display:block;color:inherit;text-decoration:none;padding:9px 12px;border-radius:6px;opacity:.78;font-weight:500}
+nav a:hover{opacity:1}
+nav a[aria-current="page"]{opacity:1;background:rgba(255,255,255,.1);box-shadow:inset 3px 0 0 var(--copper)}
+nav a:focus-visible,.btn:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.priv{margin-top:28px;font-size:12px;opacity:.7;border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
+main{padding-block:44px 80px;padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px));max-width:980px;min-width:0}
+section[hidden]{display:none}
+.eyebrow{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--copper)}
+h1{font:600 clamp(28px,4vw,40px)/1.15 var(--serif);margin:8px 0 14px;text-wrap:balance}
+h2{font:600 20px/1.3 var(--serif);margin:34px 0 12px}
+p{max-width:65ch;margin:0 0 12px}
+.lead{font-size:17px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero img{width:100%;border-radius:4px;aspect-ratio:4/5;object-fit:cover;object-position:center 30%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+a.card{color:inherit;text-decoration:none}a.card:hover{border-color:var(--copper)}
+.card h3{font:600 16px var(--serif);margin:0}
+.card p{font-size:13.5px;color:var(--mute);margin:0}
+.pill{align-self:flex-start;font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;border:1px solid currentColor}
+.p-ok{color:var(--ok)}.p-wip{color:var(--warn)}.p-todo{color:var(--todo)}
+.list{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}
+.row b{font-weight:600}.row span.d{display:block;font-size:13px;color:var(--mute)}
+.ph{border:1px dashed var(--line);border-radius:6px;padding:16px 18px;color:var(--mute);background:transparent;margin-top:14px}
+.sc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.sc div{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:12px;font-size:13px;min-width:0}
+.sc div.on{border-color:var(--copper);box-shadow:inset 0 0 0 1px var(--copper)}
+.sc strong{display:block;font:600 15px var(--serif)}
+.foot{margin-top:50px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:760px){
+.wrap{display:block}
+nav{position:sticky;top:env(safe-area-inset-top,0px);height:auto;padding:12px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));z-index:5}
+.brand small,.priv{display:none}
+.brand{font-size:17px}
+nav ul{flex-direction:row;overflow-x:auto;margin-top:10px;gap:4px;padding-bottom:4px}
+nav a{white-space:nowrap;padding:7px 11px}
+nav a[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--copper)}
+main{padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{grid-template-columns:1fr}.hero img{aspect-ratio:16/10;object-position:center 35%}
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--petrol);z-index:10}
+</style>
+</head><body>
+<div class="wrap">
+<nav aria-label="Rubriques">
+<div class="brand">New Project Bakery<small>Espace partenaires</small></div>
+<ul id="menu"></ul>
+<div class="priv">Accès sur invitation. Documents consultables en ligne, sans téléchargement.</div>
+</nav>
+<main>
+<section id="accueil">
+<div class="hero"><div>
+<div class="eyebrow">Bienvenue</div>
+<h1>Bienvenue dans l'espace du projet</h1>
+<p class="lead">Chers partenaires, voici l'espace créé pour un projet que nous construisons à trois. Chacun y trouve sa place et peut suivre l'avancement au même endroit.</p>
+<p>Vous pouvez l'installer comme une application sur votre téléphone ou l'ouvrir simplement sur Internet. Cuisine centrale, flagship, légal, contrats, business plan, B2B et projets chocolat s'y complètent au fil du temps.</p>
+</div><img alt="Narcissus The Royal Hotel" src="hotel.jpg"></div>
+<h2>Les trois partenaires</h2>
+<div class="grid" id="partners">
+<div class="card"><h3>Abdelhafid Arbi</h3><p>Chef entrepreneur et consultant international. Pilotage opérationnel et production.</p><span class="pill p-ok">Partenaire 1</span></div>
+<div class="card"><h3>Nom à compléter</h3><p>Rôle et apport au projet à compléter.</p><span class="pill p-todo">Partenaire 2</span></div>
+<div class="card"><h3>Nom à compléter</h3><p>Rôle et apport au projet à compléter.</p><span class="pill p-todo">Partenaire 3</span></div>
+</div>
+<h2>Rubriques</h2>
+<div class="grid" id="tiles"></div>
+</section>
+
+<section id="scenario" hidden>
+<div class="eyebrow">Cuisine centrale</div><h1>Scénario retenu</h1>
+<p class="lead">Plateau de 11,25 × 22,80 m (256,5 m²). Six scénarios d'implantation ont été étudiés ; le dossier technique repose sur le scénario 2.</p>
+<div class="sc"><div><strong>Scénario 1</strong>À valider</div><div class="on"><strong>Scénario 2</strong>Base du dossier technique</div><div><strong>Scénario 3</strong>À valider</div><div><strong>Scénario 4</strong>À valider</div><div><strong>Scénario 5</strong>À valider</div><div><strong>Scénario 6</strong>À valider</div></div>
+<div class="ph">Le choix définitif est à confirmer avec le partenaire. Une fois validé : plan retenu, zonage, équipements, capacité, calendrier.</div>
+<h2>Documents</h2>
+<div class="list" id="docs-scenario"></div>
+</section>
+
+<section id="flagship" hidden>
+<div class="eyebrow">Point de vente</div><h1>Flagship</h1>
+<p class="lead">Premier magasin : au moins 200 m² avec terrasse, pour la vente, la finition sur place et la réception. Laboratoire à Narcissus The Royal.</p>
+<h2>Classement des trois meilleurs sites</h2>
+<div class="list">
+<div class="row"><div><b>1. Tahlia Street</b><span class="d">1,3 km du laboratoire · 2 à 4 min en voiture</span></div><span class="pill p-ok">32 / 35</span></div>
+<div class="row"><div><b>2. Olaya / King Fahd</b><span class="d">3,2 km · 5 à 10 min</span></div><span class="pill p-ok">31 / 35</span></div>
+<div class="row"><div><b>3. Hittin</b><span class="d">11,9 km · 18 à 36 min</span></div><span class="pill p-ok">30 / 35</span></div></div>
+<h2>Documents</h2><div class="list" id="docs-flagship"></div>
+</section>
+
+<section id="legal" hidden>
+<div class="eyebrow">Cadre</div><h1>Légal</h1>
+<p class="lead">Structure, licences et conformité nécessaires à l'activité.</p>
+<div class="list">
+<div class="row"><div><b>Structure juridique</b><span class="d">Entité d'exploitation, répartition du capital</span></div><span class="pill p-todo">À compléter</span></div>
+<div class="row"><div><b>Licences et autorisations</b><span class="d">Registre de commerce, municipalité, autorisations alimentaires</span></div><span class="pill p-todo">À compléter</span></div>
+<div class="row"><div><b>Baux commerciaux</b><span class="d">Ejar, TVA 15 %, charges de service</span></div><span class="pill p-todo">À compléter</span></div>
+<div class="row"><div><b>Propriété de la marque</b><span class="d">Dépôt et usage de New Project Bakery</span></div><span class="pill p-todo">À compléter</span></div></div>
+</section>
+
+<section id="contrats" hidden>
+<div class="eyebrow">Accords</div><h1>Contrats</h1>
+<p class="lead">Les accords entre les parties, avec leur état d'avancement.</p>
+<div class="list">
+<div class="row"><div><b>Accord de confidentialité</b><span class="d">Protection des dossiers partagés</span></div><span class="pill p-todo">À compléter</span></div>
+<div class="row"><div><b>Contrat de partenariat</b><span class="d">Rôles, investissements, partage des résultats</span></div><span class="pill p-todo">À compléter</span></div>
+<div class="row"><div><b>Contrat d'exploitation de la cuisine</b><span class="d">Mise à disposition, production, facturation interne</span></div><span class="pill p-todo">À compléter</span></div>
+<div class="row"><div><b>Fournisseurs et équipements</b><span class="d">Devis, commandes, garanties</span></div><span class="pill p-todo">À compléter</span></div></div>
+</section>
+
+<section id="plan" hidden>
+<div class="eyebrow">Finances</div><h1>Business plan</h1>
+<p class="lead">Hypothèses, investissement, ventes prévues et rentabilité.</p>
+<div class="list">
+<div class="row"><div><b>Investissement (CAPEX)</b><span class="d">Estimation indicative et optionnelle, commune à tous les scénarios</span></div><span class="pill p-wip">En cours</span></div>
+<div class="row"><div><b>Chiffre d'affaires prévisionnel</b><span class="d">Boutique, B2B, événementiel</span></div><span class="pill p-todo">À compléter</span></div>
+<div class="row"><div><b>Coûts d'exploitation</b><span class="d">Matières, personnel, loyers, logistique</span></div><span class="pill p-todo">À compléter</span></div>
+<div class="row"><div><b>Seuil de rentabilité</b><span class="d">Calendrier et scénarios</span></div><span class="pill p-todo">À compléter</span></div></div>
+<div class="ph">Les chiffres seront ajoutés ici, avec leur source et leur date de mise à jour.</div>
+</section>
+
+<section id="b2b" hidden>
+<div class="eyebrow">Développement</div><h1>Idées B2B</h1>
+<p class="lead">Débouchés professionnels autour de la production de la cuisine centrale.</p>
+<div class="grid">
+<div class="card"><h3>Hôtels et résidences</h3><p>Pâtisserie et viennoiserie livrées.</p><span class="pill p-todo">Idée</span></div>
+<div class="card"><h3>Cafés et restaurants</h3><p>Fournitures régulières, carte dédiée.</p><span class="pill p-todo">Idée</span></div>
+<div class="card"><h3>Entreprises et cadeaux</h3><p>Coffrets personnalisés, fêtes, Ramadan.</p><span class="pill p-todo">Idée</span></div>
+<div class="card"><h3>Événements et mariages</h3><p>Desserts et pièces montées sur commande.</p><span class="pill p-todo">Idée</span></div></div>
+<div class="ph">Pour chaque piste : cible, volume, prix, logistique, premier contact.</div>
+</section>
+
+<section id="chocolat" hidden>
+<div class="eyebrow">Projets</div><h1>Projets chocolat</h1>
+<p class="lead">Les marques et gammes chocolat proposées à la discussion.</p>
+<div class="grid">
+<div class="card"><h3>LEVORIA</h3><p>Chocolat de couverture, coffrets premium, lancement autour du Ramadan.</p><span class="pill p-wip">En construction</span></div>
+<div class="card"><h3>Projet 2</h3><p>Nom, positionnement, gamme.</p><span class="pill p-todo">À compléter</span></div>
+<div class="card"><h3>Projet 3</h3><p>Nom, positionnement, gamme.</p><span class="pill p-todo">À compléter</span></div></div>
+<div class="ph">Chaque projet aura sa fiche : concept, produits, emballage, calendrier, besoins.</div>
+</section>
+<div class="foot">Espace en construction. Les documents sont consultables en ligne uniquement.</div>
+</main></div>
+<script>
+const S=[["accueil","Accueil","Vue d'ensemble",""],["scenario","Scénario retenu","Plan et choix d'implantation de la cuisine centrale","p-wip|À valider"],["flagship","Flagship","Étude d'emplacement, classement des trois sites","p-ok|Disponible"],["legal","Légal","Structure, licences, baux","p-todo|À compléter"],["contrats","Contrats","Accords et état d'avancement","p-todo|À compléter"],["plan","Business plan","Investissement, ventes, rentabilité","p-wip|En cours"],["b2b","Idées B2B","Pistes de débouchés professionnels","p-todo|Idées"],["chocolat","Projets chocolat","LEVORIA et autres gammes","p-wip|En construction"]];
+// Documents liés : ajouter {t,d,u} (titre, détail, lien). Aucun téléchargement.
+const DOCS={scenario:[{t:"Dossier technique — scénario 2",d:"FR · EN",u:"https://claude.ai/artifact/Arvis4M6nL7dXoaoFK2o7A"},{t:"Comparatif des six scénarios",d:"FR · EN",u:"https://claude.ai/artifact/W8RptHVyACqiVKz4NMRX5K"}],flagship:[{t:"Étude d'emplacement du flagship",d:"FR",u:"https://claude.ai/artifact/KCYB9att66Yx7A4TDbpiN5"},{t:"Location study",d:"EN",u:"https://claude.ai/artifact/M6fJLUxDdXngfijN81J5gp"}]};
+const menu=document.getElementById('menu'),tiles=document.getElementById('tiles');
+S.forEach(([id,t,d,p])=>{menu.insertAdjacentHTML('beforeend',`<li><a href="#${id}" data-id="${id}">${t}</a></li>`);
+if(id!=="accueil"){const[c,l]=p.split('|');tiles.insertAdjacentHTML('beforeend',`<a class="card" href="#${id}"><h3>${t}</h3><p>${d}</p><span class="pill ${c}">${l}</span></a>`)}});
+for(const k in DOCS){const el=document.getElementById('docs-'+k);DOCS[k].forEach(x=>el.insertAdjacentHTML('beforeend',`<div class="row"><div><b>${x.t}</b><span class="d">${x.d}</span></div><a href="${x.u}" target="_blank" rel="noopener">Consulter</a></div>`))}
+function route(){const id=S.some(s=>s[0]===location.hash.slice(1))?location.hash.slice(1):"accueil";
+document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==id);
+document.querySelectorAll('nav a').forEach(a=>a.dataset.id===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body></html>
