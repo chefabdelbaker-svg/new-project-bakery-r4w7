@@ -77,6 +77,26 @@ a.row .go{color:var(--copper);font-weight:600;font-size:13.5px}
 .sc div{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px;font-size:12.5px;color:var(--mute);min-width:0}
 .sc div.on{border-color:var(--copper);box-shadow:inset 0 0 0 1px var(--copper);color:var(--fg)}
 .sc strong{display:block;font:600 15px var(--serif);color:var(--fg)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:6px 0 4px;background:var(--panel)}
+.seg button{border:0;background:none;color:var(--mute);padding:9px 18px;font:600 14px var(--sans);cursor:pointer}
+.seg button.on{background:var(--petrol);color:var(--petrol-ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.kpis div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpis b{display:block;font:600 22px var(--serif)}.kpis span{font-size:12px;color:var(--mute)}
+.lock form{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.lock input,.filters input,.filters select{font:14px var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--fg);min-width:0}
+.lock input{flex:1 1 180px}.lock .btn{margin-top:0}
+.err{color:#b3261e;font-size:13px;margin:8px 0 0}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:6px}
+.filters input{grid-column:1/-1}
+.cnt{font-size:13px;color:var(--mute);margin:12px 0 0}
+.pr{display:block}.pr b{font-weight:600}.pr .d a,.pr .d span.t{color:var(--fg)}
+.pr .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tg{font:600 10.5px var(--sans);padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--panel);font:600 13px var(--serif)}
+.chips.off span{color:var(--mute);text-decoration:line-through}
+.fam .d{margin-top:2px}
+.more{display:block;width:100%;margin-top:10px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--copper);font:600 14px var(--sans);cursor:pointer}
 /* splash */
 .splash{position:fixed;inset:0;z-index:99;background:var(--petrol);color:var(--petrol-ink);display:grid;place-items:center;text-align:center;animation:out .5s ease 1.1s forwards;pointer-events:none}
 .splash .logo{width:72px;height:72px;font-size:26px;border-radius:18px;margin:0 auto 14px}
@@ -183,32 +203,69 @@ main>section{max-width:900px}
 
 <section id="b2b" hidden>
 <div class="eyebrow">Développement</div><h1>Idées B2B</h1>
-<p class="lead">Débouchés professionnels autour de la production de la cuisine centrale.</p>
-<div class="cards">
-<div class="card"><h3>Hôtels et résidences</h3><p>Pâtisserie et viennoiserie livrées.</p><span class="pill p-todo">Idée</span></div>
-<div class="card"><h3>Cafés et restaurants</h3><p>Fournitures régulières, carte dédiée.</p><span class="pill p-todo">Idée</span></div>
-<div class="card"><h3>Entreprises et cadeaux</h3><p>Coffrets personnalisés, fêtes, Ramadan.</p><span class="pill p-todo">Idée</span></div>
-<div class="card"><h3>Événements et mariages</h3><p>Desserts et pièces montées sur commande.</p><span class="pill p-todo">Idée</span></div></div>
-<div class="ph">Pour chaque piste : cible, volume, prix, logistique, premier contact.</div>
+<p class="lead">Débouchés professionnels autour de la production de la cuisine centrale : 348 prospects à Riyad, classés par famille.</p>
+<div class="seg" id="b2seg"><button type="button" data-v="s" class="on">Stratégie</button><button type="button" data-v="p">Prospects</button></div>
+<div id="b2s">
+<h2>Approche</h2>
+<ul class="todo">
+<li><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><span><b>Premier contact par e-mail uniquement</b>, automatisé, sans appel. Un seul e-mail de base (80 à 100 mots, en anglais) ; seules l'accroche et les formats changent selon la famille. Aucun prix au premier message.</span></li>
+<li><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span><b>Appels seulement après lecture des premières réponses.</b> Pour chaque fiche, un e-mail à la direction ou à une boîte qui peut transmettre suffit.</span></li>
+<li><svg class="i" viewBox="0 0 24 24"><path d="M4 20V4m0 0l4 4M4 4l-1 0M10 8h10M10 13h7M10 18h4"/></svg><span><b>Ordre de travail :</b> priorité P1 d'abord (hôtels, cafés, écoles, compounds, agences, traiteurs, bureaux), puis P2, puis P3.</span></li>
+<li><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span><b>Compléter la base :</b> 125 fiches n'ont encore ni e-mail ni téléphone, 115 n'ont qu'un téléphone.</span></li>
+</ul>
+<h2>Suivi des prospects</h2>
+<div class="kpis"><div><b>348</b><span>prospects</span></div><div><b>108</b><span>avec e-mail</span></div><div><b>66</b><span>contact vérifié</span></div><div><b>5</b><span>en échange</span></div><div><b>1</b><span>partenaire</span></div></div>
+<h2>Les 16 familles</h2>
+<div class="list" id="fams"></div>
+</div>
+<div id="b2p" hidden>
+<div class="lock card" id="lock"><h3>Liste réservée aux partenaires</h3><p>Les coordonnées sont chiffrées. Entrez le code transmis par Abdelhafid.</p>
+<form id="lockf"><input id="code" type="password" autocomplete="off" placeholder="Code d'accès" aria-label="Code d'accès"><button class="btn" type="submit">Ouvrir</button></form><p class="err" id="lerr" hidden>Code incorrect.</p></div>
+<div id="plist" hidden>
+<div class="filters"><input id="q" type="search" placeholder="Rechercher un nom, un quartier, un e-mail" aria-label="Rechercher"><select id="ff" aria-label="Famille"></select><select id="fp" aria-label="Priorité"><option value="">Toutes priorités</option><option>P1</option><option>P2</option><option>P3</option></select><select id="fs" aria-label="Statut"><option value="">Tous statuts</option><option value="Q">À qualifier</option><option value="V">Contact vérifié</option><option value="E">Échange en cours</option><option value="P">Partenaire</option></select><select id="fm" aria-label="Contact"><option value="">Tous contacts</option><option value="m">Avec e-mail</option><option value="t">Téléphone seul</option><option value="n">À rechercher</option></select></div>
+<p class="cnt" id="cnt"></p>
+<div class="list" id="plst"></div>
+</div></div>
 </section>
 
 <section id="chocolat" hidden>
 <div class="eyebrow">Projets</div><h1>Projets chocolat</h1>
-<p class="lead">Les marques et gammes chocolat proposées à la discussion.</p>
+<p class="lead">Les marques de chocolat étudiées. LEVORIA est le projet retenu pour avancer ; les autres noms servent de comparaison et de noms de gammes.</p>
+<h2>Projet retenu</h2>
+<div class="cards"><div class="card"><h3>LEVORIA</h3><p>Maison de chocolat haut de gamme, couverture Valrhona. Lancement autour des coffrets du Ramadan. Premier du classement (7,8 / 10) à l'audit design, nom, marketing et stratégie. Ancien nom : Soleil à Chocolat.</p><span class="pill p-wip">En construction</span></div></div>
+<h2>Gammes envisagées sous LEVORIA</h2>
+<div class="cards"><div class="card"><h3>Collection Vendôme</h3><p>Gamme de prestige.</p><span class="pill p-todo">Idée</span></div><div class="card"><h3>Écrins</h3><p>Coffrets et écrins cadeaux.</p><span class="pill p-todo">Idée</span></div><div class="card"><h3>Encore</h3><p>Gamme gourmande, « one is never enough ».</p><span class="pill p-todo">Idée</span></div></div>
+<h2>Autres noms comparés</h2>
+<div class="chips"><span>OHLALA</span><span>BIJOU</span><span>OPÉRA</span><span>VENDÔME</span><span>BISOU</span><span>ENCORE</span></div>
+<div class="ph">Les noms et leurs conflits possibles ont été vérifiés par recherche web, ce qui ne remplace pas une vérification officielle de marque.</div>
+</section>
+
+<section id="noms" hidden>
+<div class="eyebrow">Marques</div><h1>Noms de bakery</h1>
+<p class="lead">Les noms étudiés pour la boulangerie-pâtisserie. Choix proposé à l'investisseur : NABATE, AVELINE, NOISETTE, BONBEC et OTTO. Chacun a sa propre identité.</p>
 <div class="cards">
-<div class="card"><h3>LEVORIA</h3><p>Chocolat de couverture, coffrets premium, lancement autour du Ramadan.</p><span class="pill p-wip">En construction</span></div>
-<div class="card"><h3>Projet 2</h3><p>Nom, positionnement, gamme.</p><span class="pill p-todo">À compléter</span></div>
-<div class="card"><h3>Projet 3</h3><p>Nom, positionnement, gamme.</p><span class="pill p-todo">À compléter</span></div></div>
-<div class="ph">Chaque projet aura sa fiche : concept, produits, emballage, calendrier, besoins.</div>
+<div class="card"><h3>NABATE</h3><p>« New Project Bakery · Bakestry &amp; Café », prononcé « Nabat ». Marque née en Arabie saoudite. Ivoire, bleu pétrole et cuivre.</p><span class="pill p-ok">Nom confirmé</span></div>
+<div class="card"><h3>AVELINE</h3><p>Univers botanique : arche blanche, vert sauge et laiton.</p><span class="pill p-wip">Finaliste</span></div>
+<div class="card"><h3>NOISETTE</h3><p>Le « o » en noisette fendue, bois et kraft.</p><span class="pill p-wip">Finaliste</span></div>
+<div class="card"><h3>OTTO</h3><p>Se lit dans les deux sens, utile en français et en arabe. Carré de lettres OT / TO.</p><span class="pill p-wip">Finaliste</span></div>
+<div class="card"><h3>BONBEC</h3><p>Artisan boulanger rouge brique et kraft, petit bec d'oiseau dans le B. Risque : fait penser à une confiserie.</p><span class="pill p-wip">Finaliste</span></div>
+</div>
+<h2>Présélection suivante</h2>
+<div class="chips"><span>BONTON</span><span>KANEL</span></div>
+<h2>Pistes écartées</h2>
+<div class="chips off"><span>GASTON</span><span>BRIO</span><span>MIRABELLE</span><span>TONKA</span><span>LE PALMIER</span><span>FRAMBOISE</span></div>
+<div class="ph">Seul NABATE est une marque du projet principal. Les slogans doivent être en anglais, avec l'arabe dessous. Les noms ont été vérifiés pour Riyad et l'Arabie saoudite par recherche web, sans valeur de vérification officielle.</div>
+<h2>Documents</h2>
+<div class="list"><a class="row" href="https://claude.ai/artifact/TBeE9xJtDaEWmzR1zNkNTk" target="_blank" rel="noopener"><div><b>Quatre brand books : AVELINE, NOISETTE, BONBEC, OTTO</b><span class="d">Identités dessinées, pistes pour un graphiste</span></div><span class="go">Consulter</span></a></div>
 </section>
 </main></div>
 <nav class="tabs" id="tabs" aria-label="Navigation"></nav>
 <script>
-const I={accueil:'<path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/>',scenario:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10"/>',flagship:'<path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9a3 3 0 006 0 3 3 0 006 0 3 3 0 004 0M10 20v-5h4v5"/>',plan:'<path d="M4 20V10m6 10V4m6 16v-7m4 7H3"/>',plus:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',legal:'<path d="M12 3v18M6 21h12M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/>',contrats:'<path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/>',b2b:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 14h18"/>',chocolat:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9h14M5 15h14M12 3v18"/>'};
+const I={accueil:'<path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/>',scenario:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10"/>',flagship:'<path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9a3 3 0 006 0 3 3 0 006 0 3 3 0 004 0M10 20v-5h4v5"/>',plan:'<path d="M4 20V10m6 10V4m6 16v-7m4 7H3"/>',plus:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',legal:'<path d="M12 3v18M6 21h12M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/>',contrats:'<path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/>',b2b:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 14h18"/>',noms:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',chocolat:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9h14M5 15h14M12 3v18"/>'};
 const ic=k=>`<svg class="i" viewBox="0 0 24 24">${I[k]}</svg>`;
-const S=[["accueil","Accueil","",""],["scenario","Scénario retenu","Cuisine centrale : plan et choix","p-wip|À valider"],["flagship","Flagship","Trois meilleurs sites, distances","p-ok|Disponible"],["plan","Business plan","Investissement, ventes, rentabilité","p-wip|En cours"],["legal","Légal","Structure, licences, baux","p-todo|À compléter"],["contrats","Contrats","Accords des parties","p-todo|À compléter"],["b2b","Idées B2B","Débouchés professionnels","p-todo|Idées"],["chocolat","Projets chocolat","LEVORIA et autres gammes","p-wip|En construction"]];
+const S=[["accueil","Accueil","",""],["scenario","Scénario retenu","Cuisine centrale : plan et choix","p-wip|À valider"],["flagship","Flagship","Trois meilleurs sites, distances","p-ok|Disponible"],["plan","Business plan","Investissement, ventes, rentabilité","p-wip|En cours"],["legal","Légal","Structure, licences, baux","p-todo|À compléter"],["contrats","Contrats","Accords des parties","p-todo|À compléter"],["b2b","Idées B2B","Débouchés professionnels","p-todo|Idées"],["chocolat","Projets chocolat","LEVORIA et autres gammes","p-wip|En construction"],["noms","Noms de bakery","NABATE, AVELINE, NOISETTE, OTTO…","p-wip|Choix en cours"]];
 const TABS=[["accueil","Accueil"],["scenario","Cuisine"],["flagship","Flagship"],["plan","Business"],["plus","Plus"]];
-const MORE=["legal","contrats","b2b","chocolat"];
+const MORE=["legal","contrats","b2b","chocolat","noms"];
 // Documents liés : {t,d,u}. Consultation en ligne uniquement.
 const DOCS={scenario:[{t:"Dossier technique, scénario 2",d:"FR",u:"https://claude.ai/artifact/Arvis4M6nL7dXoaoFK2o7A"},{t:"Technical dossier, scenario 2",d:"EN",u:"https://claude.ai/artifact/SyNba5o9ECqDgbc3JMqp3k"},{t:"Comparatif des six scénarios",d:"FR",u:"https://claude.ai/artifact/W8RptHVyACqiVKz4NMRX5K"},{t:"Six layout scenarios",d:"EN",u:"https://claude.ai/artifact/7a2Ln8TXFPtyBqVXbqeCWz"}],flagship:[{t:"Étude d'emplacement du flagship",d:"FR",u:"https://claude.ai/artifact/KCYB9att66Yx7A4TDbpiN5"},{t:"Flagship location study",d:"EN",u:"https://claude.ai/artifact/M6fJLUxDdXngfijN81J5gp"}]};
 const nm=Object.fromEntries(S.map(s=>[s[0],s[1]]));
@@ -217,6 +274,32 @@ document.getElementById('tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-t
 document.getElementById('tiles').innerHTML=S.slice(1).map(([id,t,d,p])=>{const[c,l]=p.split('|');return `<a class="tile" href="#${id}"><span class="ic">${ic(id)}</span><b>${t}</b><p>${d}</p><span class="pill ${c}">${l}</span></a>`}).join('');
 document.getElementById('more').innerHTML=MORE.map(id=>{const s=S.find(x=>x[0]===id);return `<a class="row" href="#${id}"><div><b>${s[1]}</b><span class="d">${s[2]}</span></div><span class="go">Ouvrir</span></a>`}).join('');
 for(const k in DOCS){document.getElementById('docs-'+k).innerHTML=DOCS[k].map(x=>`<a class="row" href="${x.u}" target="_blank" rel="noopener"><div><b>${x.t}</b><span class="d">${x.d}</span></div><span class="go">Consulter</span></a>`).join('')}
+
+// ---- B2B
+const FAM={a:['Cafés et coffee shops','Desserts, viennoiserie et pains livrés pour la vitrine'],b:['Ambassades et centres culturels','Réceptions, fêtes nationales, coffrets'],c:['Entreprises et bureaux','Petits-déjeuners, réunions, cadeaux clients'],d:['Hôtels et résidences hôtelières','Pâtisserie et viennoiserie livrées, buffets, banquets'],e:['Agences événementielles','Desserts et pièces sur commande pour événements'],f:['Compounds résidentiels','Abonnements pain et viennoiserie, corner, boxes week-end'],g:['Clubs sportifs et loisirs','Collations, restauration de club, événements'],h:['Restaurants et traiteurs','Fournitures de desserts et pains, traiteur'],i:['Écoles internationales','Goûters, événements, cafétéria'],j:['Lieux de congrès et salles','Pauses café et banquets'],k:['Nouveaux projets',"Offres d'ouverture, restauration de sites"],l:['Hôpitaux et cliniques','Cafétéria, pâtisseries de visiteurs'],m:['Aviation et compagnies aériennes','Salons, restauration à bord'],n:['Universités et campus','Cafés de campus, événements'],o:['Immobilier et showrooms','Accueil de clients, événements de lancement'],p:['Épiceries premium','Rayon boulangerie et pâtisserie']};
+const FC={a:[92,0],b:[55,21],c:[36,12],d:[36,28],e:[29,5],f:[18,5],g:[13,5],h:[13,2],i:[10,6],j:[9,6],k:[8,3],l:[7,4],m:[7,3],n:[6,5],o:[5,3],p:[4,0]};
+document.getElementById('fams').innerHTML=Object.keys(FAM).sort((x,y)=>FC[y][0]-FC[x][0]).map(k=>`<div class="row fam"><div><b>${FAM[k][0]}</b><span class="d">Axe proposé : ${FAM[k][1]}</span></div><span class="pill p-todo">${FC[k][0]} · ${FC[k][1]} e-mails</span></div>`).join('');
+const seg=document.getElementById('b2seg');
+seg.onclick=e=>{const b=e.target.closest('button');if(!b)return;seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('b2s').hidden=b.dataset.v!=='s';document.getElementById('b2p').hidden=b.dataset.v!=='p'};
+let P=[],shown=60;
+const ST={Q:'À qualifier',V:'Contact vérifié',E:'Échange en cours',P:'Partenaire'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function unlock(code){const buf=new Uint8Array(await(await fetch('prospects.enc',{cache:'no-cache'})).arrayBuffer());
+const salt=buf.slice(0,16),iv=buf.slice(16,28),ct=buf.slice(28);
+const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct);return JSON.parse(new TextDecoder().decode(pt))}
+function drawP(reset){if(reset)shown=60;const q=document.getElementById('q').value.toLowerCase(),f=document.getElementById('ff').value,p=document.getElementById('fp').value,s=document.getElementById('fs').value,m=document.getElementById('fm').value;
+const L=P.filter(r=>(!f||r[1]===f)&&(!p||r[2]===p)&&(!s||r[7]===s)&&(!m||(m==='m'?r[5].length:m==='t'?(!r[5].length&&r[6].length):(!r[5].length&&!r[6].length)))&&(!q||(r[3]+' '+r[4]+' '+r[5].join(' ')+' '+r[6].join(' ')).toLowerCase().includes(q)));
+document.getElementById('cnt').textContent=L.length+' prospect'+(L.length>1?'s':'');
+const out=L.slice(0,shown).map(r=>{const em=r[5].map(e=>`<a href="mailto:${esc(e)}">${esc(e)}</a>`).join(' · ');const ph=r[6].map(x=>`<span class="t">${esc(x)}</span>`).join(' · ');const c=[em,ph,r[8]?esc(r[8]):''].filter(Boolean).join(' · ')||'<span style="color:var(--todo)">Contact à rechercher</span>';
+return `<div class="row pr"><div><b>${esc(r[3])}</b><span class="d">${esc(r[4])}</span><span class="d">${c}</span><div class="tags"><span class="tg">${FAM[r[1]][0]}</span><span class="tg">${r[2]}</span></div></div><span class="pill ${r[7]==='V'||r[7]==='P'?'p-ok':r[7]==='E'?'p-wip':'p-todo'}">${ST[r[7]]}</span></div>`}).join('');
+document.getElementById('plst').innerHTML=out+(L.length>shown?`<button class="more" type="button" id="moreb">Afficher la suite (${L.length-shown})</button>`:'');
+const mb=document.getElementById('moreb');if(mb)mb.onclick=()=>{shown+=60;drawP(false)}}
+document.getElementById('ff').innerHTML='<option value="">Toutes familles</option>'+Object.keys(FAM).map(k=>`<option value="${k}">${FAM[k][0]}</option>`).join('');
+['q','ff','fp','fs','fm'].forEach(i=>document.getElementById(i).addEventListener('input',()=>drawP(true)));
+document.getElementById('lockf').onsubmit=async e=>{e.preventDefault();const er=document.getElementById('lerr');er.hidden=true;
+try{P=await unlock(document.getElementById('code').value.trim());document.getElementById('lock').hidden=true;document.getElementById('plist').hidden=false;drawP(true)}catch(_){er.hidden=false}};
 const ids=S.map(s=>s[0]).concat(['plus']);
 function route(){const id=ids.includes(location.hash.slice(1))?location.hash.slice(1):"accueil";
 document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==id);
