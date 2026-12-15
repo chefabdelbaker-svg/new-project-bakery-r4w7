@@ -256,7 +256,7 @@ main>section{max-width:900px}
 <div class="chips off"><span>GASTON</span><span>BRIO</span><span>MIRABELLE</span><span>TONKA</span><span>LE PALMIER</span><span>FRAMBOISE</span></div>
 <div class="ph">Seul NABATE est une marque du projet principal. Les slogans doivent être en anglais, avec l'arabe dessous. Les noms ont été vérifiés pour Riyad et l'Arabie saoudite par recherche web, sans valeur de vérification officielle.</div>
 <h2>Documents</h2>
-<div class="list"><a class="row" href="https://claude.ai/artifact/TBeE9xJtDaEWmzR1zNkNTk" target="_blank" rel="noopener"><div><b>Quatre brand books : AVELINE, NOISETTE, BONBEC, OTTO</b><span class="d">Identités dessinées, pistes pour un graphiste</span></div><span class="go">Consulter</span></a></div>
+<div class="list"><div class="row"><div><b>Quatre brand books : AVELINE, NOISETTE, BONBEC, OTTO</b><span class="d">Identités dessinées, bientôt disponibles ici</span></div><span class="pill p-todo">À venir</span></div></div>
 </section>
 </main></div>
 <nav class="tabs" id="tabs" aria-label="Navigation"></nav>
@@ -267,7 +267,7 @@ const S=[["accueil","Accueil","",""],["scenario","Scénario retenu","Cuisine cen
 const TABS=[["accueil","Accueil"],["scenario","Cuisine"],["flagship","Flagship"],["plan","Business"],["plus","Plus"]];
 const MORE=["legal","contrats","b2b","chocolat","noms"];
 // Documents liés : {t,d,u}. Consultation en ligne uniquement.
-const DOCS={scenario:[{t:"Dossier technique, scénario 2",d:"FR",u:"https://claude.ai/artifact/Arvis4M6nL7dXoaoFK2o7A"},{t:"Technical dossier, scenario 2",d:"EN",u:"https://claude.ai/artifact/SyNba5o9ECqDgbc3JMqp3k"},{t:"Comparatif des six scénarios",d:"FR",u:"https://claude.ai/artifact/W8RptHVyACqiVKz4NMRX5K"},{t:"Six layout scenarios",d:"EN",u:"https://claude.ai/artifact/7a2Ln8TXFPtyBqVXbqeCWz"}],flagship:[{t:"Étude d'emplacement du flagship",d:"FR",u:"https://claude.ai/artifact/KCYB9att66Yx7A4TDbpiN5"},{t:"Flagship location study",d:"EN",u:"https://claude.ai/artifact/M6fJLUxDdXngfijN81J5gp"}]};
+const DOCS={scenario:[{t:"Dossier technique, scénario 2",d:"FR",u:"docs/technique-fr/"},{t:"Technical dossier, scenario 2",d:"EN",u:"docs/technique-en/"},{t:"Comparatif des six scénarios",d:"FR",u:"docs/scenarios-fr/"},{t:"Six layout scenarios",d:"EN",u:"docs/scenarios-en/"}],flagship:[{t:"Étude d'emplacement du flagship",d:"FR",u:"docs/flagship-fr/"},{t:"Flagship location study",d:"EN",u:"docs/flagship-en/"}]};
 const nm=Object.fromEntries(S.map(s=>[s[0],s[1]]));
 document.getElementById('side').innerHTML=S.map(s=>`<a href="#${s[0]}" data-id="${s[0]}">${ic(s[0])}${s[1]}</a>`).join('');
 document.getElementById('tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-tab="${t[0]}">${ic(t[0])}<span>${t[1]}</span></a>`).join('');
