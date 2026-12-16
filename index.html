@@ -93,6 +93,8 @@ a.row .go{color:var(--copper);font-weight:600;font-size:13.5px}
 .pr{display:block}.pr b{font-weight:600}.pr .d a,.pr .d span.t{color:var(--fg)}
 .pr .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .tg{font:600 10.5px var(--sans);padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.nomc{display:flex;flex-direction:column;padding:0;overflow:hidden;color:inherit;text-decoration:none}.nomc img{width:100%;height:130px;object-fit:cover;display:block;background:var(--line)}.nomc>div{padding:12px 16px 14px}.nomc h3{margin:0 0 4px}.nomc p{margin:0 0 8px}
+.nhero{width:100%;max-height:340px;object-fit:cover;border-radius:12px;display:block;margin:10px 0 14px}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.gal a{display:block;color:inherit;text-decoration:none}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;border:1px solid var(--line)}.gal span{display:block;font-size:12.5px;color:var(--mute);margin-top:4px}.bk{display:inline-block;margin:6px 0 4px;color:var(--copper);font-weight:600;text-decoration:none}.slog{font:italic 600 18px var(--serif);margin:6px 0 2px}.crumb{display:inline-block;margin-top:6px;font-size:13.5px;color:var(--copper);text-decoration:none;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--panel);font:600 13px var(--serif)}
 .chips.off span{color:var(--mute);text-decoration:line-through}
 .fam .d{margin-top:2px}
@@ -243,20 +245,13 @@ main>section{max-width:900px}
 <section id="noms" hidden>
 <div class="eyebrow">Marques</div><h1>Noms de bakery</h1>
 <p class="lead">Les noms étudiés pour la boulangerie-pâtisserie. Choix proposé à l'investisseur : NABATE, AVELINE, NOISETTE, BONBEC et OTTO. Chacun a sa propre identité.</p>
-<div class="cards">
-<div class="card"><h3>NABATE</h3><p>« New Project Bakery · Bakestry &amp; Café », prononcé « Nabat ». Marque née en Arabie saoudite. Ivoire, bleu pétrole et cuivre.</p><span class="pill p-ok">Nom confirmé</span></div>
-<div class="card"><h3>AVELINE</h3><p>Univers botanique : arche blanche, vert sauge et laiton.</p><span class="pill p-wip">Finaliste</span></div>
-<div class="card"><h3>NOISETTE</h3><p>Le « o » en noisette fendue, bois et kraft.</p><span class="pill p-wip">Finaliste</span></div>
-<div class="card"><h3>OTTO</h3><p>Se lit dans les deux sens, utile en français et en arabe. Carré de lettres OT / TO.</p><span class="pill p-wip">Finaliste</span></div>
-<div class="card"><h3>BONBEC</h3><p>Artisan boulanger rouge brique et kraft, petit bec d'oiseau dans le B. Risque : fait penser à une confiserie.</p><span class="pill p-wip">Finaliste</span></div>
-</div>
+<div class="cards" id="nomcards"></div>
 <h2>Présélection suivante</h2>
 <div class="chips"><span>BONTON</span><span>KANEL</span></div>
 <h2>Pistes écartées</h2>
 <div class="chips off"><span>GASTON</span><span>BRIO</span><span>MIRABELLE</span><span>TONKA</span><span>LE PALMIER</span><span>FRAMBOISE</span></div>
 <div class="ph">Seul NABATE est une marque du projet principal. Les slogans doivent être en anglais, avec l'arabe dessous. Les noms ont été vérifiés pour Riyad et l'Arabie saoudite par recherche web, sans valeur de vérification officielle.</div>
-<h2>Documents</h2>
-<div class="list"><a class="row" href="docs/brandbook-aveline/" target="_blank" rel="noopener"><div><b>Brand book AVELINE</b><span class="d">Identité, logo, motif, packaging</span></div><span class="pill">Voir</span></a><a class="row" href="docs/brandbook-noisette/" target="_blank" rel="noopener"><div><b>Brand book NOISETTE</b><span class="d">Identité, logo, motif, packaging</span></div><span class="pill">Voir</span></a><a class="row" href="docs/brandbook-bonbec/" target="_blank" rel="noopener"><div><b>Brand book BONBEC</b><span class="d">Identité, logo, motif, packaging</span></div><span class="pill">Voir</span></a><a class="row" href="docs/brandbook-otto/" target="_blank" rel="noopener"><div><b>Brand book OTTO</b><span class="d">Identité, logo, motif, packaging</span></div><span class="pill">Voir</span></a></div>
+<p class="lead" style="margin-top:18px">Touche un nom pour ouvrir sa fiche : photos, brand book et documents au même endroit.</p>
 </section>
 </main></div>
 <nav class="tabs" id="tabs" aria-label="Navigation"></nav>
@@ -300,10 +295,29 @@ document.getElementById('ff').innerHTML='<option value="">Toutes familles</optio
 ['q','ff','fp','fs','fm'].forEach(i=>document.getElementById(i).addEventListener('input',()=>drawP(true)));
 document.getElementById('lockf').onsubmit=async e=>{e.preventDefault();const er=document.getElementById('lerr');er.hidden=true;
 try{P=await unlock(document.getElementById('code').value.trim());document.getElementById('lock').hidden=true;document.getElementById('plist').hidden=false;drawP(true)}catch(_){er.hidden=false}};
-const ids=S.map(s=>s[0]).concat(['plus']);
+
+// ---- Fiches des noms
+const NOMS=[
+{k:'nabate',n:'NABATE',st:['p-ok','Nom confirmé'],t:"« New Project Bakery · Bakestry & Café », prononcé « Nabat ». Marque née en Arabie saoudite. Ivoire, bleu pétrole et cuivre.",sl:"",img:null,
+ docs:[["Site NABATE (français)","#"],["Site NABATE (English)","#"],["Site NABATE (العربية)","#"],["Charte graphique NABATE et Origin by NABATE","#"]]},
+{k:'aveline',n:'AVELINE',st:['p-wip','Finaliste'],t:"Aveline est le prénom ancien d'une variété de noisette : une douceur, une origine, une élégance. Une maison de pain et de pâtisserie françaises installée à Riyad, du petit-déjeuner à la fermeture. Univers botanique : arche blanche, vert sauge et laiton.",sl:"Every morning, beautifully baked.",ids:['c9b8e5e16d0c6a24486a1a79e4ac73b4','23643f7734a53ca5f703e3b6fc59221a','680ab017eed844fed5085a04617276e8']},
+{k:'noisette',n:'NOISETTE',st:['p-wip','Finaliste'],t:"Noisette, c'est la couleur du beurre noisette et le goût de la croûte dorée. Une boulangerie-café française chaleureuse, caramel et crème. Le « o » en noisette fendue, bois et kraft.",sl:"Golden, the way it should be.",ids:['ce224c21f4c8b8856a3dae28c2898869','94ff2ac742156290e4ee2a897265597b','ef67585f29ae78b4baa5ae50733f8972']},
+{k:'otto',n:'OTTO',st:['p-wip','Finaliste'],t:"Otto se lit à l'endroit comme à l'envers : un nom symétrique, pensé pour l'enseigne bilingue, de gauche à droite comme de droite à gauche. Une boulangerie contemporaine, nette et architecturale. Carré de lettres OT / TO. Risque à tester à l'oral : « auto » en arabe.",sl:"Baked with patience. Same love, both ways.",ids:['eb79b52ebd7d34f4137beb8533bcd4df','1fdd6caaabd9ed8971edc2e3ac855bb3','20e767daa77132982d5e713d7b91f43b']},
+{k:'bonbec',n:'BONBEC',st:['p-wip','Finaliste'],t:"« Avoir bon bec » : aimer bien manger. La boulangerie joyeuse et accessible, rouge brique et kraft, petit bec d'oiseau dans le B. Risque : fait penser à une confiserie.",sl:"Made for food lovers.",ids:['ce8b208baf40db5265023cff0eb415ce','448fc2e8202810af58d5d4164206ff88','81223a3baa03566ddd9fc0cee3ebb5f4']}];
+const LAB=['Ambiance et façade','La marque','Packaging'];
+document.getElementById('nomcards').innerHTML=NOMS.map(x=>`<a class="card nomc" href="#nom-${x.k}">${x.ids?`<img src="docs/brandbook-${x.k}/img/${x.ids[0]}.jpg" alt="" loading="lazy">`:''}<div><h3>${x.n}</h3><p>${x.t.split('. ')[0]}.</p><span class="pill ${x.st[0]}">${x.st[1]}</span></div></a>`).join('');
+const mainEl=document.querySelector('main');
+NOMS.forEach(x=>{const sec=document.createElement('section');sec.id='nom-'+x.k;sec.hidden=true;const base='docs/brandbook-'+x.k+'/';
+sec.innerHTML=`<a class="crumb" href="#noms">← Noms de bakery</a><div class="eyebrow" style="margin-top:10px">Marques</div><h1>${x.n}</h1><span class="pill ${x.st[0]}">${x.st[1]}</span>`+
+(x.ids?`<img class="nhero" src="${base}img/${x.ids[0]}.jpg" alt="${x.n}">`:'')+
+`<p class="lead">${x.t}</p>`+(x.sl?`<div class="slog">« ${x.sl} »</div><div class="ph" style="margin-top:6px">Slogan en anglais, avec sa version arabe à valider par un locuteur natif.</div>`:'')+
+(x.ids?`<h2>Brand book</h2><a class="bk" href="${base}" target="_blank" rel="noopener">Ouvrir le brand book complet →</a><h2>Photos et visuels</h2><div class="gal">${x.ids.map((id,i)=>`<a href="${base}img/${id}.jpg" target="_blank" rel="noopener"><img src="${base}img/${id}.jpg" alt="${LAB[i]}" loading="lazy"><span>${LAB[i]}</span></a>`).join('')}</div>`:'')+
+(x.docs?`<h2>Site et documents</h2><div class="list">${x.docs.map(d=>`<a class="row" href="${d[1]}" target="_blank" rel="noopener"><div><b>${d[0]}</b></div><span class="go">Consulter</span></a>`).join('')}</div>`:'');
+mainEl.appendChild(sec)});
+const ids=S.map(s=>s[0]).concat(['plus']).concat(NOMS.map(x=>'nom-'+x.k));NOMS.forEach(x=>nm['nom-'+x.k]=x.n);
 function route(){const id=ids.includes(location.hash.slice(1))?location.hash.slice(1):"accueil";
 document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==id);
-const tab=MORE.includes(id)?'plus':id;
+const tab=(MORE.includes(id)||id.startsWith('nom-'))?'plus':id;
 document.querySelectorAll('#tabs a').forEach(a=>a.dataset.tab===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 document.querySelectorAll('#side a').forEach(a=>a.dataset.id===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 document.getElementById('sub').textContent=id==='accueil'?'Espace partenaires':(nm[id]||'Plus');window.scrollTo(0,0)}
