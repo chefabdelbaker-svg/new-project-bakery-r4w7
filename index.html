@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="New Project Bakery"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="New Project Bakery"><meta property="og:description" content="Espace privé des partenaires du projet."><meta property="og:type" content="website">
 <meta property="og:image" content="https://chefabdelbaker-svg.github.io/new-project-bakery-r4w7/og.png"><meta property="og:url" content="https://chefabdelbaker-svg.github.io/new-project-bakery-r4w7/"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
 <style>
 :root{--bg:#f6f2ea;--panel:#fffdf8;--fg:#1c2b33;--mute:#5d6b72;--line:#e1d9c9;--petrol:#0f3d4c;--petrol-ink:#f6f2ea;--copper:#b0693a;--ok:#2f6b4f;--warn:#9a6a14;--todo:#6b7a82;--serif:'Lora',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--bar:64px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a20;--panel:#13242c;--fg:#ece6d8;--mute:#9db0b8;--line:#25404b;--petrol:#0a2a35;--petrol-ink:#ece6d8;--copper:#d38a58;--ok:#6fbf98;--warn:#e0b25a;--todo:#8fa3ac;color-scheme:dark}}
@@ -119,6 +119,23 @@ main>section{max-width:900px}
 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .welcome{min-height:340px}.welcome div{padding:32px 34px;max-width:620px}
 }
+
+.lgsw{display:flex;gap:6px;justify-content:flex-end;margin-bottom:10px}.lgsw button{border:1px solid var(--line);background:var(--panel);color:var(--mute);font:600 12px var(--sans);padding:5px 12px;border-radius:99px;cursor:pointer}.lgsw button[aria-pressed="true"]{background:var(--petrol);color:var(--petrol-ink);border-color:var(--petrol)}
+.sal{font:700 clamp(30px,8vw,46px)/1.3 'Amiri','Noto Naskh Arabic',serif;color:#fff;margin-bottom:2px;direction:rtl}
+.gwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-top:14px}
+.gchart{position:relative;display:grid;min-width:max-content}
+.gr{display:grid;align-items:center;border-bottom:1px solid var(--line);min-height:32px}
+.gl{position:sticky;left:0;z-index:2;background:var(--panel);padding:6px 10px;font:500 12.5px var(--sans);width:190px;border-right:1px solid var(--line);box-sizing:border-box}
+.gg .gl{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--copper);background:var(--bg)}
+.gg{background:var(--bg)}
+.gh .gl{font-weight:600}.gm{font:600 11px var(--sans);text-align:left;padding:4px 6px;border-left:1px solid var(--line);color:var(--fg)}.gw{font:500 10px var(--sans);color:var(--mute);text-align:center;border-left:1px solid var(--line);padding:3px 0}
+.gb{height:16px;border-radius:5px;background:var(--petrol);margin:0 2px}
+.gb.ck{background:var(--copper)}.gb.ms{width:16px;height:16px;border-radius:0;background:var(--copper);transform:rotate(45deg) scale(.8);justify-self:center}
+.gb.ms.big{background:var(--ok)}
+.gtoday{position:absolute;top:0;bottom:0;width:2px;background:var(--warn);z-index:1;pointer-events:none}
+.gnote{margin-top:12px;color:var(--mute);font-size:14px}
+[dir=rtl] .tile,[dir=rtl] .row,[dir=rtl] .lead,[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] p{text-align:right}
+body.ar{font-family:'Noto Naskh Arabic','Inter',system-ui,sans-serif}
 </style></head><body>
 <div class="splash" aria-hidden="true"><div><div class="logo">NPB</div><b>New Project Bakery</b></div></div>
 <header class="top"><div class="logo">NPB</div><b>New Project Bakery<span class="sub" id="sub">Espace partenaires</span></b></header>
@@ -126,24 +143,27 @@ main>section{max-width:900px}
 <nav class="side" id="side" aria-label="Rubriques"></nav>
 <main>
 <section id="bienvenue" hidden>
+<div class="lgsw"></div>
 <div class="welcome"><img alt="" src="hotel.jpg"><div>
-<div class="eyebrow">Bienvenue</div>
+<div class="sal" id="wSal"></div>
+<div class="eyebrow" id="wEy"></div>
 <h1>New Project Bakery</h1>
-<p>Chers partenaires, voici l'espace créé pour un projet que nous construisons à trois. Chacun y trouve sa place et suit l'avancement au même endroit.</p>
-<button class="btn" id="install" hidden type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Installer l'application</button>
-<p class="ios" id="ios" hidden>Sur iPhone : touchez Partager, puis « Sur l'écran d'accueil ».</p>
+<p id="wP"></p>
+<button class="btn" id="install" hidden type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg><span id="wInst"></span></button>
+<p class="ios" id="ios" hidden></p>
 </div></div>
-<h2>Qui êtes-vous ?</h2>
+<h2 id="wWho"></h2>
 <div class="who" id="who"></div>
 </section>
 
 <section id="accueil" hidden>
-<div class="eyebrow">Espace partenaires</div>
-<h1 id="hello">Bonjour</h1>
-<p class="lead">Voici l'avancement du projet. Touche une rubrique pour l'ouvrir. <a href="#bienvenue" id="chg" style="color:var(--copper);font-weight:600;text-decoration:none">Changer de partenaire</a></p>
-<h2>Rubriques</h2>
+<div class="lgsw"></div>
+<div class="eyebrow" id="aEy"></div>
+<h1 id="hello">Salam alaikum</h1>
+<p class="lead"><span id="aLead"></span> <a href="#bienvenue" id="chg" style="color:var(--copper);font-weight:600;text-decoration:none"></a></p>
+<h2 id="aRub"></h2>
 <div class="grid" id="tiles"></div>
-<h2>Prochaines étapes</h2>
+<h2 id="aNext"></h2>
 <ul class="todo">
 <li><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>Valider le scénario d'aménagement de la cuisine centrale.</span></li>
 <li><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>Choisir le site du flagship parmi les trois premiers.</span></li>
@@ -168,6 +188,13 @@ main>section{max-width:900px}
 <div class="row"><div><b>2. Olaya / King Fahd</b><span class="d">3,2 km · 5 à 10 min</span></div><span class="pill p-ok">31 / 35</span></div>
 <div class="row"><div><b>3. Hittin</b><span class="d">11,9 km · 18 à 36 min</span></div><span class="pill p-ok">30 / 35</span></div></div>
 <h2>Documents</h2><div class="list" id="docs-flagship"></div>
+</section>
+
+<section id="gantt" hidden>
+<div class="eyebrow" id="gEy"></div><h1 id="gT"></h1>
+<p class="lead" id="gL"></p>
+<div class="gwrap" dir="ltr"><div class="gchart" id="gchart"></div></div>
+<p class="gnote" id="gN"></p>
 </section>
 
 <section id="plan" hidden>
@@ -259,18 +286,31 @@ main>section{max-width:900px}
 </main></div>
 <nav class="tabs" id="tabs" aria-label="Navigation"></nav>
 <script>
-const I={accueil:'<path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/>',scenario:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10"/>',flagship:'<path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9a3 3 0 006 0 3 3 0 006 0 3 3 0 004 0M10 20v-5h4v5"/>',plan:'<path d="M4 20V10m6 10V4m6 16v-7m4 7H3"/>',plus:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',legal:'<path d="M12 3v18M6 21h12M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/>',contrats:'<path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/>',b2b:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 14h18"/>',noms:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',chocolat:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9h14M5 15h14M12 3v18"/>'};
+const I={accueil:'<path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/>',scenario:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10"/>',flagship:'<path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9a3 3 0 006 0 3 3 0 006 0 3 3 0 004 0M10 20v-5h4v5"/>',plan:'<path d="M4 20V10m6 10V4m6 16v-7m4 7H3"/>',plus:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',legal:'<path d="M12 3v18M6 21h12M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/>',contrats:'<path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/>',b2b:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 14h18"/>',noms:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',gantt:'<path d="M3 5h10M7 10h12M5 15h9M9 20h12"/>',chocolat:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9h14M5 15h14M12 3v18"/>'};
 const ic=k=>`<svg class="i" viewBox="0 0 24 24">${I[k]}</svg>`;
-const S=[["accueil","Accueil","",""],["scenario","Scénario retenu","Cuisine centrale : plan et choix","p-wip|À valider"],["flagship","Flagship","Trois meilleurs sites, distances","p-ok|Disponible"],["plan","Business plan","Investissement, ventes, rentabilité","p-wip|En cours"],["legal","Légal","Structure, licences, baux","p-todo|À compléter"],["contrats","Contrats","Accords des parties","p-todo|À compléter"],["b2b","Idées B2B","Débouchés professionnels","p-todo|Idées"],["chocolat","Projets chocolat","LEVORIA et autres gammes","p-wip|En construction"],["noms","Noms de bakery","NABATE, AVELINE, NOISETTE, OTTO…","p-wip|Choix en cours"]];
+const S=[["accueil","Accueil","",""],["scenario","Scénario retenu","Cuisine centrale : plan et choix","p-wip|À valider"],["flagship","Flagship","Trois meilleurs sites, distances","p-ok|Disponible"],["gantt","Planning (Gantt)","Du démarrage de la cuisine au 1er avril","p-wip|Ossature"],["plan","Business plan","Investissement, ventes, rentabilité","p-wip|En cours"],["legal","Légal","Structure, licences, baux","p-todo|À compléter"],["contrats","Contrats","Accords des parties","p-todo|À compléter"],["b2b","Idées B2B","Débouchés professionnels","p-todo|Idées"],["chocolat","Projets chocolat","LEVORIA et autres gammes","p-wip|En construction"],["noms","Noms de bakery","NABATE, AVELINE, NOISETTE, OTTO…","p-wip|Choix en cours"]];
 const TABS=[["accueil","Accueil"],["scenario","Cuisine"],["flagship","Flagship"],["plan","Business"],["plus","Plus"]];
-const MORE=["legal","contrats","b2b","chocolat","noms"];
+const MORE=["gantt","legal","contrats","b2b","chocolat","noms"];
 // Documents liés : {t,d,u}. Consultation en ligne uniquement.
 const DOCS={scenario:[{t:"Dossier technique, scénario 2",d:"FR",u:"docs/technique-fr/"},{t:"Technical dossier, scenario 2",d:"EN",u:"docs/technique-en/"},{t:"Comparatif des six scénarios",d:"FR",u:"docs/scenarios-fr/"},{t:"Six layout scenarios",d:"EN",u:"docs/scenarios-en/"}],flagship:[{t:"Étude d'emplacement du flagship",d:"FR",u:"docs/flagship-fr/"},{t:"Flagship location study",d:"EN",u:"docs/flagship-en/"}]};
 const nm=Object.fromEntries(S.map(s=>[s[0],s[1]]));
-document.getElementById('side').innerHTML=S.map(s=>`<a href="#${s[0]}" data-id="${s[0]}">${ic(s[0])}${s[1]}</a>`).join('');
-document.getElementById('tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-tab="${t[0]}">${ic(t[0])}<span>${t[1]}</span></a>`).join('');
-document.getElementById('tiles').innerHTML=S.slice(1).map(([id,t,d,p])=>{const[c,l]=p.split('|');return `<a class="tile" href="#${id}"><span class="ic">${ic(id)}</span><b>${t}</b><p>${d}</p><span class="pill ${c}">${l}</span></a>`}).join('');
-document.getElementById('more').innerHTML=MORE.map(id=>{const s=S.find(x=>x[0]===id);return `<a class="row" href="#${id}"><div><b>${s[1]}</b><span class="d">${s[2]}</span></div><span class="go">Ouvrir</span></a>`}).join('');
+let LG='fr';try{LG=localStorage.getItem('npb_lg')||'fr'}catch(_){}
+const SL={en:{scenario:['Chosen scenario','Central kitchen: layout and choice','To validate'],flagship:['Flagship','Top three sites, distances','Available'],gantt:['Planning (Gantt)','From kitchen start-up to 1 April','Draft'],plan:['Business plan','Investment, sales, profitability','In progress'],legal:['Legal','Structure, licences, leases','To complete'],contrats:['Contracts','Agreements between the parties','To complete'],b2b:['B2B ideas','Professional outlets','Ideas'],chocolat:['Chocolate projects','LEVORIA and other ranges','Being built'],noms:['Bakery names','NABATE, AVELINE, NOISETTE, OTTO…','Choice under way']},
+ar:{scenario:['السيناريو المختار','المطبخ المركزي: المخطط والاختيار','للاعتماد'],flagship:['المتجر الرئيسي','أفضل ثلاثة مواقع والمسافات','متاح'],gantt:['الجدول الزمني (غانت)','من انطلاق المطبخ إلى 1 أبريل','مسودة'],plan:['خطة العمل','الاستثمار والمبيعات والربحية','قيد الإنجاز'],legal:['الشؤون القانونية','الهيكل والتراخيص وعقود الإيجار','قيد الإعداد'],contrats:['العقود','الاتفاقيات بين الأطراف','قيد الإعداد'],b2b:['أفكار B2B','منافذ البيع للشركات','أفكار'],chocolat:['مشاريع الشوكولاتة','LEVORIA وسلاسل أخرى','قيد البناء'],noms:['أسماء المخبز','NABATE وAVELINE وNOISETTE وOTTO…','الاختيار جارٍ']}};
+const tr=id=>{const q=S.find(x=>x[0]===id);if(!q)return[nm[id]||'','','',''];const[c,l]=(q[3]||'|').split('|');const o=LG!=='fr'&&SL[LG][id];return o?[o[0],o[1],c,o[2]]:[q[1],q[2],c,l]};
+const TL={fr:['Accueil','Cuisine','Flagship','Business','Plus'],en:['Home','Kitchen','Flagship','Business','More'],ar:['الرئيسية','المطبخ','المتجر','الأعمال','المزيد']};
+const TX={fr:{sal:'السلام عليكم',ey:'Salam alaikum · Bienvenue',p:"Chers partenaires, bienvenue dans l'espace de notre projet. Nous le construisons à trois, et chacun y suit l'avancement, au même endroit.",who:'Qui êtes-vous ?',par:'Partenaire',inst:"Installer l'application",ios:'Sur iPhone : touchez Partager, puis « Sur l\'écran d\'accueil ».',hello:'Salam alaikum',aey:'Espace partenaires',lead:"Voici l'avancement du projet. Touche une rubrique pour l'ouvrir.",chg:'Changer de partenaire',rub:'Rubriques',next:'Prochaines étapes',sub:'Espace partenaires',more:'Plus',open:'Ouvrir',
+gey:'Planning',gt:'Du démarrage à l’ouverture',gl:"Début de l'activité de la cuisine centrale fin janvier 2027, ouverture du premier flagship le 1er avril 2027.",gn:"Ossature à affiner ensemble. Point de vigilance : cinq semaines de travaux pour le flagship, c'est serré, à valider dès que le site est choisi.",today:"Aujourd'hui",mon:['Janv.','Févr.','Mars','Avr.','Mai']},
+en:{sal:'السلام عليكم',ey:'Peace be upon you · Welcome',p:'Dear partners, welcome to our project space. We are building it together, the three of us, and each of us follows the progress here, in one place.',who:'Who are you?',par:'Partner',inst:'Install the app',ios:'On iPhone: tap Share, then “Add to Home Screen”.',hello:'Salam alaikum',aey:'Partners area',lead:'Here is the project progress. Tap a section to open it.',chg:'Switch partner',rub:'Sections',next:'Next steps',sub:'Partners area',more:'More',open:'Open',
+gey:'Planning',gt:'From start-up to opening',gl:'The central kitchen starts working at the end of January 2027, and the first flagship opens on 1 April 2027.',gn:'A first outline, to refine together. Watch point: five weeks of fit-out for the flagship is tight, to confirm as soon as the site is chosen.',today:'Today',mon:['Jan','Feb','Mar','Apr','May']},
+ar:{sal:'السلام عليكم ورحمة الله',ey:'أهلاً وسهلاً',p:'أهلاً بشركائي الكرام في مساحة مشروعنا. نبنيه معاً نحن الثلاثة، ويتابع كل واحد منا التقدم هنا في مكان واحد.',who:'من أنت؟',par:'شريك',inst:'تثبيت التطبيق',ios:'على الآيفون: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».',hello:'السلام عليكم',aey:'فضاء الشركاء',lead:'هذا تقدّم المشروع. اضغط على أي قسم لفتحه.',chg:'تغيير الشريك',rub:'الأقسام',next:'الخطوات القادمة',sub:'فضاء الشركاء',more:'المزيد',open:'فتح',
+gey:'الجدول الزمني',gt:'من الانطلاق إلى الافتتاح',gl:'ينطلق عمل المطبخ المركزي نهاية يناير 2027، ويُفتتح أول متجر رئيسي في 1 أبريل 2027.',gn:'مخطط أولي نحسّنه معاً. نقطة انتباه: خمسة أسابيع للأشغال في المتجر الرئيسي مدة ضيقة، نؤكدها فور اختيار الموقع.',today:'اليوم',mon:['يناير','فبراير','مارس','أبريل','مايو']}};
+const WA={Abdelhafid:'عبد الحفيظ عربي',Turki:'تركي',Salah:'صلاح'};
+function nav(){const q=(i)=>tr(i);
+document.getElementById('side').innerHTML=S.map(s=>`<a href="#${s[0]}" data-id="${s[0]}">${ic(s[0])}${s[0]==='accueil'?TL[LG][0]:q(s[0])[0]}</a>`).join('');
+document.getElementById('tabs').innerHTML=TABS.map((t,i)=>`<a href="#${t[0]}" data-tab="${t[0]}">${ic(t[0])}<span>${TL[LG][i]}</span></a>`).join('');
+document.getElementById('tiles').innerHTML=S.slice(1).map(([id])=>{const[t,d,c,l]=q(id);return `<a class="tile" href="#${id}"><span class="ic">${ic(id)}</span><b>${t}</b><p>${d}</p><span class="pill ${c}">${l}</span></a>`}).join('');
+document.getElementById('more').innerHTML=MORE.map(id=>{const[t,d]=q(id);return `<a class="row" href="#${id}"><div><b>${t}</b><span class="d">${d}</span></div><span class="go">${TX[LG].open}</span></a>`}).join('')}
 for(const k in DOCS){document.getElementById('docs-'+k).innerHTML=DOCS[k].map(x=>`<a class="row" href="${x.u}" target="_blank" rel="noopener"><div><b>${x.t}</b><span class="d">${x.d}</span></div><span class="go">Consulter</span></a>`).join('')}
 
 // ---- B2B
@@ -322,8 +362,8 @@ sec.innerHTML=`<a class="crumb" href="#noms">← Noms de bakery</a><div class="e
 (x.ids?`<h2>Brand book</h2><a class="bk" href="${base}" target="_blank" rel="noopener">Ouvrir le brand book complet →</a><h2>Photos et visuels</h2><div class="gal">${x.ids.map((id,i)=>`<a href="${base}img/${id}.jpg" target="_blank" rel="noopener"><img src="${base}img/${id}.jpg" alt="${LAB[i]}" loading="lazy"><span>${LAB[i]}</span></a>`).join('')}</div>`:'')+
 (x.docs?`<h2>Site et documents</h2><div class="list">${x.docs.map(d=>`<a class="row" href="${d[1]}" target="_blank" rel="noopener"><div><b>${d[0]}</b></div><span class="go">Consulter</span></a>`).join('')}</div>`:'');
 mainEl.appendChild(sec)});
-const WHO=[['Abdelhafid','Abdelhafid Arbi','AA'],['Turquie','Turquie','T'],['Salah','Salah','S']];
-document.getElementById('who').innerHTML=WHO.map(w=>`<button type="button" data-w="${w[0]}"><span class="av">${w[2]}</span><b>${w[1]}</b><small>Partenaire</small></button>`).join('');
+const WHO=[['Abdelhafid','Abdelhafid Arbi','AA'],['Turki','Turki','T'],['Salah','Salah','S']];
+function whoR(){document.getElementById('who').innerHTML=WHO.map(w=>`<button type="button" data-w="${w[0]}"><span class="av">${w[2]}</span><b>${LG==='ar'?WA[w[0]]:w[1]}</b><small>${TX[LG].par}</small></button>`).join('')}
 document.getElementById('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{sessionStorage.setItem('npb_in',b.dataset.w)}catch(_){window.__in=b.dataset.w}location.hash='#accueil';route()};
 document.getElementById('chg').onclick=()=>{try{sessionStorage.removeItem('npb_in')}catch(_){window.__in=null}};
 const who=()=>{try{return sessionStorage.getItem('npb_in')}catch(_){return window.__in||null}};
@@ -331,13 +371,63 @@ const ids=['bienvenue'].concat(S.map(s=>s[0])).concat(['plus']).concat(NOMS.map(
 function route(){let id=ids.includes(location.hash.slice(1))?location.hash.slice(1):"accueil";
 if(!who())id='bienvenue';
 document.body.classList.toggle('gate',id==='bienvenue');
-const w=who();if(w){const x=WHO.find(y=>y[0]===w);document.getElementById('hello').textContent='Bonjour '+(x?x[1].split(' ')[0]:'')}
+const w=who();if(w){const x=WHO.find(y=>y[0]===w);document.getElementById('hello').textContent=TX[LG].hello+(LG==='ar'?' يا ':', ')+(x?(LG==='ar'?WA[x[0]].split(' ')[0]:x[1].split(' ')[0]):'')}
 document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==id);
 const tab=(MORE.includes(id)||id.startsWith('nom-'))?'plus':id;
 document.querySelectorAll('#tabs a').forEach(a=>a.dataset.tab===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 document.querySelectorAll('#side a').forEach(a=>a.dataset.id===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-document.getElementById('sub').textContent=(id==='accueil'||id==='bienvenue')?'Espace partenaires':(nm[id]||'Plus');window.scrollTo(0,0)}
-addEventListener('hashchange',route);route();
+document.getElementById('sub').textContent=(id==='accueil'||id==='bienvenue')?TX[LG].sub:(id==='gantt'?tr('gantt')[0]:(S.some(x=>x[0]===id)?tr(id)[0]:(nm[id]||TX[LG].more)));window.scrollTo(0,0)}
+
+const GD=[['g',{fr:'Cadrage',en:'Foundations',ar:'التأسيس'}],
+['t','12-21','01-08',{fr:'Valider le scénario de cuisine et le site du flagship',en:'Validate the kitchen scenario and the flagship site',ar:'اعتماد سيناريو المطبخ وموقع المتجر الرئيسي'}],
+['t','12-21','01-22',{fr:'Choix du nom et dépôt de marque',en:'Name choice and trademark filing',ar:'اختيار الاسم وتسجيل العلامة'}],
+['t','12-28','01-22',{fr:'Accords entre partenaires et société',en:'Partner agreements and company set-up',ar:'الاتفاقيات بين الشركاء وتأسيس الشركة'}],
+['g',{fr:'Cuisine centrale',en:'Central kitchen',ar:'المطبخ المركزي'}],
+['t','01-04','01-24',{fr:'Équipements et aménagement',en:'Equipment and set-up',ar:'التجهيزات والتركيب'}],
+['t','01-04','01-22',{fr:'Licences et autorisations',en:'Licences and permits',ar:'التراخيص والتصاريح'}],
+['t','01-11','01-29',{fr:"Recrutement de l'équipe",en:'Team hiring',ar:'توظيف الفريق'}],
+['m','01-28',{fr:'Démarrage de la cuisine centrale',en:'Central kitchen starts',ar:'انطلاق المطبخ المركزي'}],
+['t','01-31','02-18',{fr:'Recettes et production test',en:'Recipes and test production',ar:'الوصفات والإنتاج التجريبي'}],
+['g',{fr:'B2B',en:'B2B',ar:'B2B'}],
+['t','01-04','03-31',{fr:'Prospection par e-mail',en:'E-mail prospecting',ar:'التواصل مع العملاء بالبريد'},1],
+['t','02-01','05-02',{fr:'Premiers clients livrés',en:'First clients delivered',ar:'تسليم أول العملاء'},1],
+['g',{fr:'Flagship',en:'Flagship',ar:'المتجر الرئيسي'}],
+['t','12-21','01-22',{fr:'Négociation et bail',en:'Lease negotiation',ar:'التفاوض وعقد الإيجار'}],
+['t','01-18','02-12',{fr:'Design, plans et permis',en:'Design, plans and permits',ar:'التصميم والمخططات والتصاريح'}],
+['t','02-15','03-19',{fr:"Travaux d'aménagement",en:'Fit-out works',ar:'أعمال التجهيز'}],
+['t','03-01','03-22',{fr:'Mobilier et équipements',en:'Furniture and equipment',ar:'الأثاث والمعدات'}],
+['t','03-01','03-28',{fr:'Recrutement et formation',en:'Hiring and training',ar:'التوظيف والتدريب'}],
+['t','03-24','03-31',{fr:'Soft opening',en:'Soft opening',ar:'افتتاح تجريبي'}],
+['m','04-01',{fr:'Ouverture du flagship',en:'Flagship opens',ar:'افتتاح المتجر الرئيسي'},1],
+['g',{fr:'Marque et communication',en:'Brand and communication',ar:'العلامة والتواصل'}],
+['t','01-04','02-26',{fr:'Identité et packaging',en:'Identity and packaging',ar:'الهوية والتغليف'}],
+['t','02-15','03-31',{fr:'Instagram et teasing',en:'Instagram and teasing',ar:'إنستغرام والتشويق'}],
+['t','04-01','04-30',{fr:'Lancement',en:'Launch',ar:'الإطلاق'}]];
+function gantt(){const T=TX[LG],W=21,WK=40,D0=Date.UTC(2026,11,14),DAY=864e5;
+const dt=md=>{const[m,d]=md.split('-').map(Number);return Date.UTC(m>6?2026:2027,m-1,d)};
+const col=t=>Math.max(0,Math.min(W-1,Math.floor((t-D0)/(7*DAY))))+2;
+const cols=`190px repeat(${W},${WK}px)`;let h='';
+// months header
+let mh='',prev=-1,span=0,mi=0;const ms=[];
+for(let i=0;i<W;i++){const d=new Date(D0+i*7*DAY),m=d.getUTCMonth();if(m!==prev){ms.push([m,1]);prev=m}else ms[ms.length-1][1]++}
+const MN=[null,null,null,null,null,null,null,null,null,null,null,'Dec'];
+const mname=m=>m===11?(LG==='fr'?'Déc.':LG==='en'?'Dec':'ديسمبر'):T.mon[m];
+h+=`<div class="gr gh" style="grid-template-columns:${cols}"><div class="gl"></div>${ms.map(([m,n])=>`<div class="gm" style="grid-column:span ${n}">${mname(m)}</div>`).join('')}</div>`;
+h+=`<div class="gr gh" style="grid-template-columns:${cols}"><div class="gl"></div>${Array.from({length:W},(_,i)=>`<div class="gw">${new Date(D0+i*7*DAY).getUTCDate()}</div>`).join('')}</div>`;
+for(const r of GD){
+if(r[0]==='g')h+=`<div class="gr gg" style="grid-template-columns:${cols}"><div class="gl">${r[1][LG]}</div></div>`;
+else if(r[0]==='t'){const a=col(dt(r[1])),b=col(dt(r[2]));h+=`<div class="gr" style="grid-template-columns:${cols}"><div class="gl">${r[3][LG]}</div><div class="gb${r[4]?' ck':''}" style="grid-column:${a}/${Math.max(b,a)+1}"></div></div>`}
+else{const a=col(dt(r[1]));h+=`<div class="gr" style="grid-template-columns:${cols}"><div class="gl"><b>${r[2][LG]}</b></div><div class="gb ms${r[3]?' big':''}" style="grid-column:${a}"></div></div>`}}
+const n=Date.now(),inr=n>=D0&&n<D0+W*7*DAY;
+const c=document.getElementById('gchart');c.innerHTML=h+(inr?`<div class="gtoday" title="${T.today}" style="left:${190+(n-D0)/(7*DAY)*WK}px"></div>`:'')}
+function applyLang(){const T=TX[LG];document.documentElement.lang=LG;document.documentElement.dir=LG==='ar'?'rtl':'ltr';document.body.classList.toggle('ar',LG==='ar');
+const set=(i,v)=>{const e=document.getElementById(i);if(e)e.textContent=v};
+set('wSal',T.sal);set('wEy',T.ey);set('wP',T.p);set('wWho',T.who);set('wInst',T.inst);set('ios',T.ios);set('aEy',T.aey);set('aLead',T.lead);set('chg',T.chg);set('aRub',T.rub);set('aNext',T.next);
+set('gEy',T.gey);set('gT',T.gt);set('gL',T.gl);set('gN',T.gn);
+document.querySelectorAll('.lgsw').forEach(e=>e.innerHTML=[['fr','FR'],['en','EN'],['ar','عربي']].map(([k,l])=>`<button type="button" data-lg="${k}" aria-pressed="${k===LG}">${l}</button>`).join(''));
+nav();whoR();gantt();if(typeof route==='function')route()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(!b)return;LG=b.dataset.lg;try{localStorage.setItem('npb_lg',LG)}catch(_){}applyLang()});
+addEventListener('hashchange',route);applyLang();
 let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;document.getElementById('install').hidden=false});
 document.getElementById('install').onclick=async()=>{if(dp){dp.prompt();dp=null;document.getElementById('install').hidden=true}};
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)document.getElementById('ios').hidden=false;
