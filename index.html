@@ -95,6 +95,8 @@ a.row .go{color:var(--copper);font-weight:600;font-size:13.5px}
 .tg{font:600 10.5px var(--sans);padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
 .nomc{display:flex;flex-direction:column;padding:0;overflow:hidden;color:inherit;text-decoration:none}.nomc img{width:100%;height:130px;object-fit:cover;display:block;background:var(--line)}.nomc>div{padding:12px 16px 14px}.nomc h3{margin:0 0 4px}.nomc p{margin:0 0 8px}
 .nhero{width:100%;max-height:340px;object-fit:cover;border-radius:12px;display:block;margin:10px 0 14px}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.gal a{display:block;color:inherit;text-decoration:none}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;border:1px solid var(--line)}.gal span{display:block;font-size:12.5px;color:var(--mute);margin-top:4px}.bk{display:inline-block;margin:6px 0 4px;color:var(--copper);font-weight:600;text-decoration:none}.slog{font:italic 600 18px var(--serif);margin:6px 0 2px}.crumb{display:inline-block;margin-top:6px;font-size:13.5px;color:var(--copper);text-decoration:none;font-weight:600}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.who button{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:inherit;cursor:pointer;font:inherit}.who button:hover,.who button:focus-visible{border-color:var(--copper)}.who .av{width:64px;height:64px;border-radius:50%;background:var(--petrol,#0f3d4c);color:#fff;display:grid;place-items:center;font:600 22px var(--serif)}.who b{font:600 17px var(--serif)}.who small{color:var(--mute)}
+body.gate .side,body.gate #tabs,body.gate .top{display:none}body.gate .shell{display:block}body.gate main{max-width:760px;margin:0 auto}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--panel);font:600 13px var(--serif)}
 .chips.off span{color:var(--mute);text-decoration:line-through}
 .fam .d{margin-top:2px}
@@ -123,26 +125,27 @@ main>section{max-width:900px}
 <div class="shell">
 <nav class="side" id="side" aria-label="Rubriques"></nav>
 <main>
-<section id="accueil">
+<section id="bienvenue" hidden>
 <div class="welcome"><img alt="" src="hotel.jpg"><div>
 <div class="eyebrow">Bienvenue</div>
-<h1>Bienvenue dans l'espace du projet</h1>
-<p>Chers partenaires, voici l'espace créé pour un projet que nous construisons à trois. Chacun y trouve sa place et peut suivre l'avancement au même endroit.</p>
+<h1>New Project Bakery</h1>
+<p>Chers partenaires, voici l'espace créé pour un projet que nous construisons à trois. Chacun y trouve sa place et suit l'avancement au même endroit.</p>
 <button class="btn" id="install" hidden type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Installer l'application</button>
 <p class="ios" id="ios" hidden>Sur iPhone : touchez Partager, puis « Sur l'écran d'accueil ».</p>
 </div></div>
-<h2>Les trois partenaires</h2>
-<div class="partners">
-<div class="pp"><div class="av">AA</div><b>Abdelhafid Arbi</b><small>Partenaire 1</small></div>
-<div class="pp e"><div class="av">+</div><b>À compléter</b><small>Partenaire 2</small></div>
-<div class="pp e"><div class="av">+</div><b>À compléter</b><small>Partenaire 3</small></div>
-</div>
+<h2>Qui êtes-vous ?</h2>
+<div class="who" id="who"></div>
+</section>
+
+<section id="accueil" hidden>
+<div class="eyebrow">Espace partenaires</div>
+<h1 id="hello">Bonjour</h1>
+<p class="lead">Voici l'avancement du projet. Touche une rubrique pour l'ouvrir. <a href="#bienvenue" id="chg" style="color:var(--copper);font-weight:600;text-decoration:none">Changer de partenaire</a></p>
 <h2>Rubriques</h2>
 <div class="grid" id="tiles"></div>
 <h2>Prochaines étapes</h2>
 <ul class="todo">
 <li><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>Valider le scénario d'aménagement de la cuisine centrale.</span></li>
-<li><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>Compléter les noms et rôles des partenaires 2 et 3.</span></li>
 <li><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>Choisir le site du flagship parmi les trois premiers.</span></li>
 <li><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>Rassembler les contrats et le cadre légal.</span></li>
 </ul>
@@ -279,11 +282,16 @@ seg.onclick=e=>{const b=e.target.closest('button');if(!b)return;seg.querySelecto
 let P=[],shown=60;
 const ST={Q:'À qualifier',V:'Contact vérifié',E:'Échange en cours',P:'Partenaire'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-async function unlock(code){const buf=new Uint8Array(await(await fetch('prospects.enc',{cache:'no-cache'})).arrayBuffer());
-const salt=buf.slice(0,16),iv=buf.slice(16,28),ct=buf.slice(28);
+async function unlock(code){const J=await(await fetch('prospects.enc',{cache:'no-cache'})).json();
+const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
-const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
-const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct);return JSON.parse(new TextDecoder().decode(pt))}
+let K=null;
+for(const w of J.w){const u=b64(w),salt=u.slice(0,16),iv=u.slice(16,28),ct=u.slice(28);
+try{const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+K=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct);break}catch(_){}}
+if(!K)throw new Error('code');
+const d=b64(J.d),dk=await crypto.subtle.importKey('raw',K,'AES-GCM',false,['decrypt']);
+const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},dk,d.slice(12));return JSON.parse(new TextDecoder().decode(pt))}
 function drawP(reset){if(reset)shown=60;const q=document.getElementById('q').value.toLowerCase(),f=document.getElementById('ff').value,p=document.getElementById('fp').value,s=document.getElementById('fs').value,m=document.getElementById('fm').value;
 const L=P.filter(r=>(!f||r[1]===f)&&(!p||r[2]===p)&&(!s||r[7]===s)&&(!m||(m==='m'?r[5].length:m==='t'?(!r[5].length&&r[6].length):(!r[5].length&&!r[6].length)))&&(!q||(r[3]+' '+r[4]+' '+r[5].join(' ')+' '+r[6].join(' ')).toLowerCase().includes(q)));
 document.getElementById('cnt').textContent=L.length+' prospect'+(L.length>1?'s':'');
@@ -314,13 +322,21 @@ sec.innerHTML=`<a class="crumb" href="#noms">← Noms de bakery</a><div class="e
 (x.ids?`<h2>Brand book</h2><a class="bk" href="${base}" target="_blank" rel="noopener">Ouvrir le brand book complet →</a><h2>Photos et visuels</h2><div class="gal">${x.ids.map((id,i)=>`<a href="${base}img/${id}.jpg" target="_blank" rel="noopener"><img src="${base}img/${id}.jpg" alt="${LAB[i]}" loading="lazy"><span>${LAB[i]}</span></a>`).join('')}</div>`:'')+
 (x.docs?`<h2>Site et documents</h2><div class="list">${x.docs.map(d=>`<a class="row" href="${d[1]}" target="_blank" rel="noopener"><div><b>${d[0]}</b></div><span class="go">Consulter</span></a>`).join('')}</div>`:'');
 mainEl.appendChild(sec)});
-const ids=S.map(s=>s[0]).concat(['plus']).concat(NOMS.map(x=>'nom-'+x.k));NOMS.forEach(x=>nm['nom-'+x.k]=x.n);
-function route(){const id=ids.includes(location.hash.slice(1))?location.hash.slice(1):"accueil";
+const WHO=[['Abdelhafid','Abdelhafid Arbi','AA'],['Turquie','Turquie','T'],['Salah','Salah','S']];
+document.getElementById('who').innerHTML=WHO.map(w=>`<button type="button" data-w="${w[0]}"><span class="av">${w[2]}</span><b>${w[1]}</b><small>Partenaire</small></button>`).join('');
+document.getElementById('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{sessionStorage.setItem('npb_in',b.dataset.w)}catch(_){window.__in=b.dataset.w}location.hash='#accueil';route()};
+document.getElementById('chg').onclick=()=>{try{sessionStorage.removeItem('npb_in')}catch(_){window.__in=null}};
+const who=()=>{try{return sessionStorage.getItem('npb_in')}catch(_){return window.__in||null}};
+const ids=['bienvenue'].concat(S.map(s=>s[0])).concat(['plus']).concat(NOMS.map(x=>'nom-'+x.k));NOMS.forEach(x=>nm['nom-'+x.k]=x.n);
+function route(){let id=ids.includes(location.hash.slice(1))?location.hash.slice(1):"accueil";
+if(!who())id='bienvenue';
+document.body.classList.toggle('gate',id==='bienvenue');
+const w=who();if(w){const x=WHO.find(y=>y[0]===w);document.getElementById('hello').textContent='Bonjour '+(x?x[1].split(' ')[0]:'')}
 document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==id);
 const tab=(MORE.includes(id)||id.startsWith('nom-'))?'plus':id;
 document.querySelectorAll('#tabs a').forEach(a=>a.dataset.tab===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 document.querySelectorAll('#side a').forEach(a=>a.dataset.id===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-document.getElementById('sub').textContent=id==='accueil'?'Espace partenaires':(nm[id]||'Plus');window.scrollTo(0,0)}
+document.getElementById('sub').textContent=(id==='accueil'||id==='bienvenue')?'Espace partenaires':(nm[id]||'Plus');window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;document.getElementById('install').hidden=false});
 document.getElementById('install').onclick=async()=>{if(dp){dp.prompt();dp=null;document.getElementById('install').hidden=true}};
