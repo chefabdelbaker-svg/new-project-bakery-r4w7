@@ -450,26 +450,26 @@ const c=document.getElementById('gchart');c.innerHTML=h+(inr?`<div class="gtoday
 
 const RHX={
 fr:{ey:'Ressources humaines',t:'Plan RH',l:"Équipe, documents, logement et négociation. Basé sur un plan RH de référence, adapté à ce projet : tout est une hypothèse à ajuster ensemble.",
-k1:'personnes à l’ouverture du flagship',k2:'masse salariale de base par mois',k3:'Saoudiens minimum (cible 20 %)',k4:'Iqama et frais d’expatriés par an',
+k1:'personnes à l’ouverture du flagship',k2:'masse salariale de base par mois',k3:'Saoudiens minimum (cible 20 %)',k4:'Iqama et assurance par an',
 h1:'Équipe proposée',c0:'Poste',c1:'Nb',c2:'Salaire de base / mois',c3:'Total / mois',sub:'Sous-total',tot:'Total',saud:'priorité Saoudi',
 n1:"Salaires de base en SAR, hors charges (GOSI, assurance, billets). Barème de référence, à remplacer par les vrais chiffres du marché. La rémunération des trois partenaires n’est pas comptée.",
 ph:'Calendrier d’arrivée',ph1:'Janvier à février : siège et cuisine centrale',ph2:'Mars : équipe du flagship, en formation avant le 1er avril',
 h2:'Documents nécessaires',h3:'Logement du personnel',h4:'Négociation',
-n2:"Hypothèse de référence : 12 000 SAR par an et par expatrié (Iqama et frais). À confirmer. Règles et démarches à vérifier avec un PRO ou un juriste avant de s’engager.",cls:{g1:'Siège',g2:'Cuisine centrale',g3:'Flagship'}},
+n2:"Iqama : 9 600 SAR par an et par expatrié. Assurance maladie : 800 SAR par an et par personne. Chiffres de référence, à confirmer. Règles et démarches à vérifier avec un PRO ou un juriste avant de s’engager.",cls:{g1:'Siège',g2:'Cuisine centrale',g3:'Flagship'}},
 en:{ey:'Human resources',t:'HR plan',l:'Team, documents, housing and negotiation. Based on a reference HR plan, adapted to this project: everything is an assumption to refine together.',
-k1:'people at flagship opening',k2:'base payroll per month',k3:'Saudis minimum (20% target)',k4:'Iqama and expat costs per year',
+k1:'people at flagship opening',k2:'base payroll per month',k3:'Saudis minimum (20% target)',k4:'Iqama and insurance per year',
 h1:'Proposed team',c0:'Role',c1:'No.',c2:'Base salary / month',c3:'Total / month',sub:'Subtotal',tot:'Total',saud:'Saudi priority',
 n1:'Base salaries in SAR, before charges (GOSI, insurance, tickets). Reference scale, to replace with real market figures. The three partners’ own pay is not counted.',
 ph:'Arrival timeline',ph1:'January to February: head office and central kitchen',ph2:'March: flagship team, in training before 1 April',
 h2:'Documents needed',h3:'Staff housing',h4:'Negotiation',
-n2:'Reference assumption: SAR 12,000 per year per expat (Iqama and costs). To confirm. Rules and procedures to check with a PRO or lawyer before committing.',cls:{g1:'Head office',g2:'Central kitchen',g3:'Flagship'}},
+n2:'Iqama: SAR 9,600 per year per expat. Medical insurance: SAR 800 per year per person. Reference figures, to confirm. Rules and procedures to check with a PRO or lawyer before committing.',cls:{g1:'Head office',g2:'Central kitchen',g3:'Flagship'}},
 ar:{ey:'الموارد البشرية',t:'خطة الموارد البشرية',l:'الفريق والمستندات والسكن والتفاوض. مبنية على خطة مرجعية ومكيّفة لهذا المشروع: كل شيء فرضية نعدلها معاً.',
-k1:'شخصاً عند افتتاح المتجر الرئيسي',k2:'الرواتب الأساسية شهرياً',k3:'سعوديون كحد أدنى (الهدف 20%)',k4:'الإقامة وتكاليف الوافدين سنوياً',
+k1:'شخصاً عند افتتاح المتجر الرئيسي',k2:'الرواتب الأساسية شهرياً',k3:'سعوديون كحد أدنى (الهدف 20%)',k4:'الإقامة والتأمين الصحي سنوياً',
 h1:'الفريق المقترح',c0:'الوظيفة',c1:'العدد',c2:'الراتب الأساسي شهرياً',c3:'المجموع شهرياً',sub:'المجموع الفرعي',tot:'المجموع',saud:'أولوية للسعودة',
 n1:'الرواتب الأساسية بالريال قبل التكاليف الإضافية (التأمينات والتأمين الصحي والتذاكر). سلّم مرجعي، يُستبدل بأرقام السوق الفعلية. لا تشمل مكافآت الشركاء الثلاثة.',
 ph:'جدول وصول الفريق',ph1:'يناير وفبراير: المقر والمطبخ المركزي',ph2:'مارس: فريق المتجر الرئيسي، قيد التدريب قبل 1 أبريل',
 h2:'المستندات المطلوبة',h3:'سكن الموظفين',h4:'التفاوض',
-n2:'فرضية مرجعية: 12,000 ريال سنوياً لكل وافد (الإقامة والرسوم). للتأكيد. تُراجع القواعد والإجراءات مع مختص أو محامٍ قبل الالتزام.',cls:{g1:'المقر',g2:'المطبخ المركزي',g3:'المتجر الرئيسي'}}};
+n2:'الإقامة: 9,600 ريال سنوياً لكل وافد. التأمين الصحي: 800 ريال سنوياً لكل شخص. أرقام مرجعية للتأكيد. تُراجع القواعد والإجراءات مع مختص أو محامٍ قبل الالتزام.',cls:{g1:'المقر',g2:'المطبخ المركزي',g3:'المتجر الرئيسي'}}};
 const RR=[
 ['g1',{fr:'Admin et finance polyvalent (compta, RH, paie, achats)',en:'Admin and finance, multi-role (accounts, HR, payroll, purchasing)',ar:'مدير إداري ومالي متعدد المهام (محاسبة، موارد بشرية، رواتب، مشتريات)'},1,12000],
 ['g1',{fr:'Marque et marketing (marque, réseaux au départ)',en:'Brand and marketing (brand, social at the start)',ar:'العلامة والتسويق (العلامة والتواصل الاجتماعي في البداية)'},1,12000],
@@ -508,9 +508,9 @@ const RN=[
 [{fr:'Assurance maladie du groupe',en:'Group medical insurance',ar:'التأمين الصحي الجماعي'},{fr:'Comparer au moins trois assureurs sur le prix par tête',en:'Compare at least three insurers on price per head',ar:'مقارنة ثلاث شركات على الأقل بسعر الفرد'}]];
 const fm=n=>n.toLocaleString('fr-FR').replace(/ /g,' ');
 function rh(){const X=RHX[LG],T=(o)=>o[LG];
-const tot=RR.reduce((a,r)=>a+r[2]*r[3],0),n=RR.reduce((a,r)=>a+r[2],0),sa=Math.ceil(n*.2),ex=n-sa;
+const tot=RR.reduce((a,r)=>a+r[2]*r[3],0),n=RR.reduce((a,r)=>a+r[2],0),sa=Math.ceil(n*.2),ex=n-sa,lv=ex*9600+n*800;
 const n1=RR.filter(r=>r[0]!=='g3').reduce((a,r)=>a+r[2],0),t1=RR.filter(r=>r[0]!=='g3').reduce((a,r)=>a+r[2]*r[3],0);
-let h=`<div class="rhk"><div><b>${n}</b><span>${X.k1}</span></div><div><b>${fm(tot)}</b><span>${X.k2} (SAR)</span></div><div><b>${sa}</b><span>${X.k3}</span></div><div><b>${fm(ex*12000)}</b><span>${X.k4} (SAR)</span></div></div>`;
+let h=`<div class="rhk"><div><b>${n}</b><span>${X.k1}</span></div><div><b>${fm(tot)}</b><span>${X.k2} (SAR)</span></div><div><b>${sa}</b><span>${X.k3}</span></div><div><b>${fm(lv)}</b><span>${X.k4} (SAR)</span></div></div>`;
 h+=`<h2>${X.h1}</h2><div class="rhw"><table class="rht"><tr><th>${X.c0}</th><th>${X.c1}</th><th>${X.c2}</th><th>${X.c3}</th></tr>`;
 for(const g of ['g1','g2','g3']){const rs=RR.filter(r=>r[0]===g);h+=`<tr class="sub"><td colspan="4">${X.cls[g]}</td></tr>`+rs.map(r=>`<tr><td>${T(r[1])}${r[4]?` <span class="sa">· ${X.saud}</span>`:''}</td><td class="n">${r[2]}</td><td class="n">${fm(r[3])}</td><td class="n">${fm(r[2]*r[3])}</td></tr>`).join('')}
 h+=`<tr class="sub"><td>${X.tot}</td><td class="n">${n}</td><td></td><td class="n">${fm(tot)}</td></tr></table></div><p class="gnote">${X.n1}</p>`;
@@ -521,63 +521,78 @@ document.getElementById('rhBody').innerHTML=h;
 document.getElementById('rhEy').textContent=X.ey;document.getElementById('rhT').textContent=X.t;document.getElementById('rhL').textContent=X.l}
 
 const CAX={
-fr:{ey:'Rentabilité',t:'Chiffre d’affaires requis',l:"Pour payer l’équipe avec des salaires à 20 à 22 % des ventes et des matières à 20 %. Bouge les curseurs : tout se recalcule.",
-c1:'Salaires en % des ventes',c2:'Matières (food cost) en % des ventes',c3:'Charges en plus du salaire de base',c4:'Ticket moyen (hypothèse)',c5:'Jours de vente par mois',
-k1:'ventes par mois à atteindre',k2:'ventes par jour',k3:'tickets par jour',k4:'ventes par an',
-g1:'Pour 100 SAR de ventes',g1p:'Matières, salaires, et ce qui reste pour le loyer, l’énergie, l’emballage, le marketing et le résultat.',food:'Matières',sal:'Salaires',rest:'Reste',
+fr:{ey:'Rentabilité',t:'Chiffre d’affaires requis',l:"Combien il faut vendre pour payer l’équipe, la matière, le loyer et garder le résultat visé. Bouge les curseurs : tout se recalcule.",
+c1:'Salaires en % des ventes',c2:'Matières (food cost) en % des ventes',c3:'Loyer en % des ventes',c4:'Résultat net visé',c5:'Charges en plus du salaire de base',c6:'Part du B2B dans les ventes',c7:'Heures d’ouverture par jour',c8:'Jours de vente par mois',c9:'Ticket moyen (hypothèse)',
+k1:'ventes par mois à atteindre',k2:'ventes par jour, au total',k3:'ventes par jour au flagship',k4:'ventes par jour en B2B',
+g1:'Pour 100 SAR de ventes',g1p:'Où va chaque riyal : matières, salaires, loyer, ce qui reste pour les autres charges, et le résultat visé.',food:'Matières',sal:'Salaires',rent:'Loyer',oth:'Autres charges',net:'Résultat',
 g2:'Ventes mensuelles requises selon le poids des salaires',g2p:'Plus les salaires pèsent peu dans les ventes, plus il faut vendre. Points : 20 % et 22 %.',
 g3:'Ventes requises par étape',g3p:'Avec le poids des salaires choisi.',p1:'Janv.–févr. (siège + cuisine)',p2:'Dès mars (+ flagship)',
-th:['Salaires','Ventes / mois','Ventes / an','Ventes / jour','Tickets / jour','Matières / mois','Reste / mois'],
-n:"Salaires = base de l’équipe proposée (page RH) + frais d’Iqama des expatriés (12 000 SAR par an chacun, hypothèse) + charges en plus choisies au curseur (0 par défaut). Ticket moyen et jours de vente sont des hypothèses à remplacer. Le reste couvre loyer, énergie, emballage, marketing et résultat : il n’est pas encore détaillé.",unit:'SAR',mo:'mois'},
-en:{ey:'Profitability',t:'Sales needed',l:'To pay the team with payroll at 20 to 22% of sales and ingredients at 20%. Move the sliders: everything recalculates.',
-c1:'Payroll as % of sales',c2:'Ingredients (food cost) as % of sales',c3:'Extra costs on top of base salary',c4:'Average ticket (assumption)',c5:'Selling days per month',
-k1:'sales per month to reach',k2:'sales per day',k3:'tickets per day',k4:'sales per year',
-g1:'Per 100 SAR of sales',g1p:'Ingredients, payroll, and what remains for rent, energy, packaging, marketing and profit.',food:'Ingredients',sal:'Payroll',rest:'Remaining',
+g4:'Minimum à vendre par jour : scénarios de ticket',g4p:'Pour le flagship, avec le poids des salaires et la part de B2B choisis.',
+th4:['Ticket moyen','Tickets / jour','Tickets / heure'],
+th:['Salaires','Ventes / mois','Ventes / jour','Matières / mois','Loyer maximum / mois','Autres charges / mois','Résultat / mois'],
+rule:"Règle du loyer : en restauration, on vise en général 8 % des ventes, et on évite de dépasser 10 à 12 %. Au-delà, le shop a du mal à gagner de l’argent. C’est une règle d’usage à confirmer avec les vrais devis de loyer. Ici, le loyer maximum par mois est le loyer que les ventes requises peuvent supporter.",
+n:"Salaires = base de l’équipe proposée (page RH) + Iqama (9 600 SAR par an et par expatrié) + assurance maladie (800 SAR par an et par personne) + charges en plus choisies au curseur (0 par défaut). Le ticket moyen, les heures, les jours de vente et la part de B2B (20 %, valeur de référence) sont des hypothèses à remplacer. Les autres charges : énergie, emballage, marketing, livraison, amortissement.",unit:'SAR',mo:'mois'},
+en:{ey:'Profitability',t:'Sales needed',l:'How much you must sell to pay the team, ingredients and rent, and keep the target profit. Move the sliders: everything recalculates.',
+c1:'Payroll as % of sales',c2:'Ingredients (food cost) as % of sales',c3:'Rent as % of sales',c4:'Target net result',c5:'Extra costs on top of base salary',c6:'B2B share of sales',c7:'Opening hours per day',c8:'Selling days per month',c9:'Average ticket (assumption)',
+k1:'sales per month to reach',k2:'sales per day, total',k3:'sales per day at the flagship',k4:'sales per day in B2B',
+g1:'Per 100 SAR of sales',g1p:'Where each riyal goes: ingredients, payroll, rent, what is left for other costs, and the target result.',food:'Ingredients',sal:'Payroll',rent:'Rent',oth:'Other costs',net:'Result',
 g2:'Monthly sales required by payroll weight',g2p:'The lower payroll weighs in sales, the more you must sell. Dots: 20% and 22%.',
 g3:'Sales required by stage',g3p:'With the chosen payroll weight.',p1:'Jan–Feb (office + kitchen)',p2:'From March (+ flagship)',
-th:['Payroll','Sales / month','Sales / year','Sales / day','Tickets / day','Ingredients / month','Remaining / month'],
-n:'Payroll = base pay of the proposed team (HR page) + Iqama costs for expats (SAR 12,000 per year each, assumption) + extra costs chosen on the slider (0 by default). Average ticket and selling days are assumptions to replace. The remainder covers rent, energy, packaging, marketing and profit: not yet detailed.',unit:'SAR',mo:'month'},
-ar:{ey:'الربحية',t:'المبيعات المطلوبة',l:'لدفع رواتب الفريق عندما تبلغ 20 إلى 22% من المبيعات وتكلفة المواد 20%. حرّك المؤشرات وسيُعاد الحساب فوراً.',
-c1:'الرواتب كنسبة من المبيعات',c2:'تكلفة المواد كنسبة من المبيعات',c3:'تكاليف إضافية فوق الراتب الأساسي',c4:'متوسط الفاتورة (فرضية)',c5:'أيام البيع في الشهر',
-k1:'المبيعات المطلوبة شهرياً',k2:'المبيعات يومياً',k3:'فواتير يومياً',k4:'المبيعات سنوياً',
-g1:'لكل 100 ريال من المبيعات',g1p:'المواد والرواتب، وما يتبقى للإيجار والطاقة والتغليف والتسويق والربح.',food:'المواد',sal:'الرواتب',rest:'المتبقي',
+g4:'Minimum to sell per day: ticket scenarios',g4p:'For the flagship, with the chosen payroll weight and B2B share.',
+th4:['Average ticket','Tickets / day','Tickets / hour'],
+th:['Payroll','Sales / month','Sales / day','Ingredients / month','Maximum rent / month','Other costs / month','Result / month'],
+rule:'Rent rule: in food service the usual aim is 8% of sales, and avoiding more than 10 to 12%. Beyond that, the shop struggles to make money. This is a rule of thumb to confirm with real rent quotes. Here, maximum rent per month is the rent the required sales can carry.',
+n:'Payroll = base pay of the proposed team (HR page) + Iqama (SAR 9,600 per year per expat) + medical insurance (SAR 800 per year per person) + extra costs chosen on the slider (0 by default). Average ticket, hours, selling days and B2B share (20%, reference value) are assumptions to replace. Other costs: energy, packaging, marketing, delivery, depreciation.',unit:'SAR',mo:'month'},
+ar:{ey:'الربحية',t:'المبيعات المطلوبة',l:'كم يجب أن نبيع لدفع الرواتب والمواد والإيجار وتحقيق النتيجة المستهدفة. حرّك المؤشرات وسيُعاد الحساب فوراً.',
+c1:'الرواتب كنسبة من المبيعات',c2:'تكلفة المواد كنسبة من المبيعات',c3:'الإيجار كنسبة من المبيعات',c4:'صافي النتيجة المستهدف',c5:'تكاليف إضافية فوق الراتب الأساسي',c6:'حصة B2B من المبيعات',c7:'ساعات العمل يومياً',c8:'أيام البيع في الشهر',c9:'متوسط الفاتورة (فرضية)',
+k1:'المبيعات المطلوبة شهرياً',k2:'المبيعات يومياً، الإجمالي',k3:'المبيعات يومياً في المتجر',k4:'المبيعات يومياً في B2B',
+g1:'لكل 100 ريال من المبيعات',g1p:'أين يذهب كل ريال: المواد والرواتب والإيجار وما يتبقى لباقي التكاليف والنتيجة المستهدفة.',food:'المواد',sal:'الرواتب',rent:'الإيجار',oth:'تكاليف أخرى',net:'النتيجة',
 g2:'المبيعات الشهرية المطلوبة حسب وزن الرواتب',g2p:'كلما قلّ وزن الرواتب في المبيعات، زادت المبيعات المطلوبة. النقطتان: 20% و22%.',
 g3:'المبيعات المطلوبة لكل مرحلة',g3p:'بحسب وزن الرواتب المختار.',p1:'يناير–فبراير (المقر والمطبخ)',p2:'من مارس (مع المتجر)',
-th:['الرواتب','مبيعات/شهر','مبيعات/سنة','مبيعات/يوم','فواتير/يوم','المواد/شهر','المتبقي/شهر'],
-n:'الرواتب = الأجور الأساسية للفريق المقترح (صفحة الموارد البشرية) + تكاليف إقامة الوافدين (12,000 ريال سنوياً لكل منهم، فرضية) + التكاليف الإضافية من المؤشر (صفر افتراضياً). متوسط الفاتورة وأيام البيع فرضيات تُستبدل. المتبقي يغطي الإيجار والطاقة والتغليف والتسويق والربح ولم يُفصّل بعد.',unit:'ريال',mo:'شهر'}};
-let CV={sal:21,food:20,ext:0,tk:40,days:30};
-function payroll(rows,ext){const n=rows.reduce((a,r)=>a+r[2],0),b=rows.reduce((a,r)=>a+r[2]*r[3],0),sa=Math.ceil(n*.2);return b*(1+ext/100)+(n-sa)*1000}
+g4:'الحد الأدنى للبيع يومياً: سيناريوهات الفاتورة',g4p:'للمتجر الرئيسي، بحسب وزن الرواتب وحصة B2B المختارين.',
+th4:['متوسط الفاتورة','فواتير/يوم','فواتير/ساعة'],
+th:['الرواتب','مبيعات/شهر','مبيعات/يوم','المواد/شهر','أقصى إيجار/شهر','تكاليف أخرى/شهر','النتيجة/شهر'],
+rule:'قاعدة الإيجار: في المطاعم يُستهدف عادةً 8% من المبيعات، ويُتجنب تجاوز 10 إلى 12%. وما فوق ذلك يصعب على المتجر تحقيق الربح. هذه قاعدة متعارف عليها وتُؤكد بعروض إيجار فعلية. أقصى إيجار شهري هو ما تتحمله المبيعات المطلوبة.',
+n:'الرواتب = الأجور الأساسية للفريق المقترح (صفحة الموارد البشرية) + الإقامة (9,600 ريال سنوياً لكل وافد) + التأمين الصحي (800 ريال سنوياً لكل شخص) + التكاليف الإضافية من المؤشر (صفر افتراضياً). متوسط الفاتورة والساعات وأيام البيع وحصة B2B (20% قيمة مرجعية) فرضيات تُستبدل. التكاليف الأخرى: الطاقة والتغليف والتسويق والتوصيل والإهلاك.',unit:'ريال',mo:'شهر'}};
+let CV={sal:21,food:20,rent:8,net:20,ext:0,b2b:20,hrs:14,days:30,tk:40};
+function payroll(rows,ext){const n=rows.reduce((a,r)=>a+r[2],0),b=rows.reduce((a,r)=>a+r[2]*r[3],0),sa=Math.ceil(n*.2);return b*(1+ext/100)+((n-sa)*9600+n*800)/12}
 function ca(){const X=CAX[LG],T=document.getElementById('caBody');
 const P2=payroll(RR,CV.ext),P1=payroll(RR.filter(r=>r[0]!=='g3'),CV.ext);
 const need=(P,r)=>P/(r/100),f=fm,R=Math.round;
-const m=need(P2,CV.sal);
+const m=need(P2,CV.sal),fl=m*(1-CV.b2b/100);
 const rng=(id,k,mn,mx,st,u)=>`<label>${X[id]}<b id="v-${k}">${CV[k]}${u}</b><input type="range" id="r-${k}" min="${mn}" max="${mx}" step="${st}" value="${CV[k]}"></label>`;
-let h=`<div class="ctl">${rng('c1','sal',15,30,.5,' %')}${rng('c2','food',10,35,1,' %')}${rng('c3','ext',0,40,1,' %')}${rng('c4','tk',15,120,1,' SAR')}${rng('c5','days',20,31,1,'')}</div>`;
-h+=`<div class="rhk"><div><b>${f(R(m))}</b><span>${X.k1} (SAR)</span></div><div><b>${f(R(m/CV.days))}</b><span>${X.k2} (SAR)</span></div><div><b>${f(R(m/CV.days/CV.tk))}</b><span>${X.k3}</span></div><div><b>${f(R(m*12))}</b><span>${X.k4} (SAR)</span></div></div>`;
-// chart 1 stacked bars
+const KS=['sal','food','rent','net','ext','b2b','hrs','days','tk'];
+let h=`<div class="ctl">${rng('c1','sal',15,30,.5,' %')}${rng('c2','food',10,35,1,' %')}${rng('c3','rent',4,16,.5,' %')}${rng('c4','net',0,30,1,' %')}${rng('c5','ext',0,40,1,' %')}${rng('c6','b2b',0,60,5,' %')}${rng('c7','hrs',8,20,1,' h')}${rng('c8','days',20,31,1,'')}${rng('c9','tk',15,120,1,' SAR')}</div>`;
+h+=`<div class="rhk"><div><b>${f(R(m))}</b><span>${X.k1} (SAR)</span></div><div><b>${f(R(m/CV.days))}</b><span>${X.k2} (SAR)</span></div><div><b>${f(R(fl/CV.days))}</b><span>${X.k3} (SAR)</span></div><div><b>${f(R((m-fl)/CV.days))}</b><span>${X.k4} (SAR)</span></div></div>`;
+// chart 1
 const rows=[20,22];if(![20,22].includes(CV.sal))rows.splice(1,0,CV.sal);
-const bw=250,x0=78;let c1='';rows.forEach((r,i)=>{const y=10+i*40,fd=CV.food,rs=Math.max(0,100-fd-r);const seg=(x,w,cl,txt)=>`<rect x="${x}" y="${y}" width="${w}" height="28" fill="${cl}"/><text class="wh" x="${x+w/2}" y="${y+18}" text-anchor="middle">${txt}</text>`;
-c1+=`<text x="0" y="${y+18}">${r}%</text>`+seg(x0,bw*fd/100,'var(--copper)',fd)+seg(x0+bw*fd/100,bw*r/100,'var(--petrol)',r)+seg(x0+bw*(fd+r)/100,bw*rs/100,'var(--ok)',rs)});
-const H1=rows.length*40+36;c1=`<svg viewBox="0 0 340 ${H1}" role="img">${c1}<g transform="translate(${x0},${H1-12})"><rect width="10" height="10" fill="var(--copper)"/><text x="14" y="9">${X.food}</text><rect x="80" width="10" height="10" fill="var(--petrol)"/><text x="94" y="9">${X.sal}</text><rect x="160" width="10" height="10" fill="var(--ok)"/><text x="174" y="9">${X.rest}</text></g></svg>`;
+const bw=250,x0=40;let c1='';rows.forEach((r,i)=>{const y=10+i*40,fd=CV.food,rt=CV.rent,nt=CV.net,ot=Math.max(0,100-fd-r-rt-nt);let x=x0;
+const seg=(v,cl)=>{const w=bw*v/100,o=`<rect x="${x}" y="${y}" width="${w}" height="28" fill="${cl}"/>${v>=4?`<text class="wh" x="${x+w/2}" y="${y+18}" text-anchor="middle">${+v.toFixed(1)}</text>`:''}`;x+=w;return o};
+c1+=`<text x="0" y="${y+18}">${r}%</text>`+seg(fd,'var(--copper)')+seg(r,'var(--petrol)')+seg(rt,'#7a5a8a')+seg(ot,'var(--todo)')+seg(nt,'var(--ok)')});
+const H1=rows.length*40+56,lg=[[X.food,'var(--copper)'],[X.sal,'var(--petrol)'],[X.rent,'#7a5a8a'],[X.oth,'var(--todo)'],[X.net,'var(--ok)']];
+c1=`<svg viewBox="0 0 340 ${H1}" role="img">${c1}<g transform="translate(${x0},${H1-34})">${lg.map(([t,c],i)=>`<g transform="translate(${(i%3)*100},${Math.floor(i/3)*16})"><rect width="10" height="10" fill="${c}"/><text x="14" y="9">${t}</text></g>`).join('')}</g></svg>`;
 h+=`<div class="cc"><h3>${X.g1}</h3><p>${X.g1p}</p>${c1}</div>`;
-// chart 2 line
+// chart 2
 const W=340,Hh=190,ml=48,mr=14,mt=12,mb=26,xs=r=>ml+(r-16)/10*(W-ml-mr);const ymax=Math.ceil(need(P2,16)/100000)*100000;const ys=v=>Hh-mb-v/ymax*(Hh-mb-mt);
 let pts=[];for(let r=16;r<=26;r++)pts.push(xs(r)+','+ys(need(P2,r)));
 let c2=`<line class="ax" x1="${ml}" y1="${Hh-mb}" x2="${W-mr}" y2="${Hh-mb}"/>`;
 for(let k=0;k<=4;k++){const v=ymax*k/4;c2+=`<line class="ax" x1="${ml}" x2="${W-mr}" y1="${ys(v)}" y2="${ys(v)}"/><text class="m" x="${ml-4}" y="${ys(v)+4}" text-anchor="end">${v>=1e6?(v/1e6).toFixed(1)+'M':(v/1000)+'k'}</text>`}
 for(let r=16;r<=26;r+=2)c2+=`<text class="m" x="${xs(r)}" y="${Hh-8}" text-anchor="middle">${r}%</text>`;
 c2+=`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--petrol)" stroke-width="2.5"/>`;
-[20,22].forEach(r=>{c2+=`<circle cx="${xs(r)}" cy="${ys(need(P2,r))}" r="5" fill="var(--copper)"/><text x="${xs(r)+(r===20?-6:6)}" y="${ys(need(P2,r))-9}" text-anchor="${r===20?'end':'start'}">${r}% : ${f(R(need(P2,r)/1000))}k</text>`});
+[20,22].forEach(r=>{c2+=`<circle cx="${xs(r)}" cy="${ys(need(P2,r))}" r="5" fill="var(--copper)"/><text x="${xs(r)+(r===20?-8:8)}" y="${ys(need(P2,r))-10}" text-anchor="${r===20?'end':'start'}">${r}% : ${f(R(need(P2,r)/1000))}k</text>`});
 if(CV.sal>=16&&CV.sal<=26&&![20,22].includes(CV.sal))c2+=`<circle cx="${xs(CV.sal)}" cy="${ys(m)}" r="5" fill="var(--ok)"/>`;
 h+=`<div class="cc"><h3>${X.g2}</h3><p>${X.g2p}</p><svg viewBox="0 0 ${W} ${Hh}" role="img">${c2}</svg></div>`;
-// chart 3 phases
+// chart 3
 const ph=[[X.p1,need(P1,CV.sal)],[X.p2,need(P2,CV.sal)]],mx=ph[1][1]*1.15;let c3='';
 ph.forEach(([l,v],i)=>{const y=8+i*54;c3+=`<text x="0" y="${y+10}">${l}</text><rect x="0" y="${y+16}" width="${v/mx*320}" height="22" rx="4" fill="${i?'var(--petrol)':'var(--copper)'}"/><text class="wh" x="8" y="${y+31}">${f(R(v))} ${X.unit}/${X.mo}</text>`});
 h+=`<div class="cc"><h3>${X.g3}</h3><p>${X.g3p}</p><svg viewBox="0 0 340 120" role="img">${c3}</svg></div>`;
-// table
-h+=`<div class="rhw"><table class="rht"><tr>${X.th.map(t=>`<th>${t}</th>`).join('')}</tr>`+[20,21,22].map(r=>{const v=need(P2,r);return `<tr><td class="n">${r} %</td><td class="n">${f(R(v))}</td><td class="n">${f(R(v*12))}</td><td class="n">${f(R(v/CV.days))}</td><td class="n">${f(R(v/CV.days/CV.tk))}</td><td class="n">${f(R(v*CV.food/100))}</td><td class="n">${f(R(v*(100-CV.food-r)/100))}</td></tr>`}).join('')+`</table></div><p class="gnote">${X.n}</p>`;
+// ticket scenarios
+const fd=fl/CV.days;
+h+=`<h2>${X.g4}</h2><p class="gnote">${X.g4p}</p><div class="rhw"><table class="rht"><tr>${X.th4.map(t=>`<th>${t}</th>`).join('')}</tr>`+[30,40,50,60,80].map(t=>`<tr><td class="n">${t} SAR</td><td class="n">${f(R(fd/t))}</td><td class="n">${(fd/t/CV.hrs).toFixed(1)}</td></tr>`).join('')+`</table></div>`;
+// main table
+h+=`<h2>${X.k1}</h2><div class="rhw"><table class="rht"><tr>${X.th.map(t=>`<th>${t}</th>`).join('')}</tr>`+[20,21,22].map(r=>{const v=need(P2,r),ot=Math.max(0,100-CV.food-r-CV.rent-CV.net);return `<tr><td class="n">${r} %</td><td class="n">${f(R(v))}</td><td class="n">${f(R(v/CV.days))}</td><td class="n">${f(R(v*CV.food/100))}</td><td class="n">${f(R(v*CV.rent/100))}</td><td class="n">${f(R(v*ot/100))}</td><td class="n">${f(R(v*CV.net/100))}</td></tr>`}).join('')+`</table></div><p class="gnote"><b>${X.rent.split(' ')[0]}</b> · ${X.rule}</p><p class="gnote">${X.n}</p>`;
 T.innerHTML=h;
-['sal','food','ext','tk','days'].forEach(k=>{document.getElementById('r-'+k).oninput=e=>{CV[k]=+e.target.value;const sc=window.scrollY;ca();window.scrollTo(0,sc);const el=document.getElementById('r-'+k);el&&el.focus()}});
+KS.forEach(k=>{document.getElementById('r-'+k).oninput=e=>{CV[k]=+e.target.value;const sc=window.scrollY;ca();window.scrollTo(0,sc);const el=document.getElementById('r-'+k);el&&el.focus()}});
 document.getElementById('caEy').textContent=X.ey;document.getElementById('caT').textContent=X.t;document.getElementById('caL').textContent=X.l}
 function applyLang(){const T=TX[LG];document.documentElement.lang=LG;document.documentElement.dir=LG==='ar'?'rtl':'ltr';document.body.classList.toggle('ar',LG==='ar');
 const set=(i,v)=>{const e=document.getElementById(i);if(e)e.textContent=v};
