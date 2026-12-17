@@ -39,6 +39,7 @@ p{max-width:65ch;margin:0 0 10px}
 .tabs a:focus-visible,.tile:focus-visible,.btn:focus-visible,.side a:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 .side{display:none}
 /* home */
+.brandcard{background:#fdf5ea;border-radius:14px;padding:18px 12px;margin-bottom:12px;text-align:center}.brandcard img{width:100%;max-width:420px;height:auto;display:inline-block}
 .welcome{position:relative;border-radius:14px;overflow:hidden;background:var(--petrol);color:var(--petrol-ink);min-height:300px;display:flex;align-items:flex-end}
 .welcome img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;opacity:.55}
 .welcome::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,61,76,.15),rgba(15,61,76,.92) 78%)}
@@ -102,8 +103,8 @@ body.gate .side,body.gate #tabs,body.gate .top{display:none}body.gate .shell{dis
 .fam .d{margin-top:2px}
 .more{display:block;width:100%;margin-top:10px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--copper);font:600 14px var(--sans);cursor:pointer}
 /* splash */
-.splash{position:fixed;inset:0;z-index:99;background:var(--petrol);color:var(--petrol-ink);display:grid;place-items:center;text-align:center;animation:out .5s ease 1.1s forwards;pointer-events:none}
-.splash .logo{width:72px;height:72px;font-size:26px;border-radius:18px;margin:0 auto 14px}
+.splash{position:fixed;inset:0;z-index:99;background:#fdf5ea;color:#5a2d0c;display:grid;place-items:center;text-align:center;animation:out .5s ease 1.1s forwards;pointer-events:none}
+.splash .spl{width:min(78vw,380px);height:auto}.splash .logo{width:72px;height:72px;font-size:26px;border-radius:18px;margin:0 auto 14px}
 .splash b{font:600 22px var(--serif)}
 @keyframes out{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.splash{animation-duration:.01s;animation-delay:.2s}}
@@ -146,13 +147,14 @@ body.ar{font-family:'Noto Naskh Arabic','Inter',system-ui,sans-serif}
 .cc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}.cc h3{font:600 15px var(--serif);margin:0 0 4px}.cc p{font-size:13px;color:var(--mute);margin:0 0 8px}.cc svg{width:100%;height:auto;display:block}
 .cc text{fill:var(--fg);font:11px var(--sans)}.cc .m{fill:var(--mute)}.cc .ax{stroke:var(--line)}.cc .wh{fill:#fff;font-weight:600}
 </style></head><body>
-<div class="splash" aria-hidden="true"><div><div class="logo">NPB</div><b>New Project Bakery</b></div></div>
+<div class="splash" aria-hidden="true"><div><img class="spl" src="logo.png" alt=""></div></div>
 <header class="top"><div class="logo">NPB</div><b>New Project Bakery<span class="sub" id="sub">Espace partenaires</span></b></header>
 <div class="shell">
 <nav class="side" id="side" aria-label="Rubriques"></nav>
 <main>
 <section id="bienvenue" hidden>
 <div class="lgsw"></div>
+<div class="brandcard"><img src="logo.png" alt="New Project Bakery &amp; Cafe"></div>
 <div class="welcome"><img alt="" src="hotel.jpg"><div>
 <div class="sal" id="wSal"></div>
 <div class="eyebrow" id="wEy"></div>
