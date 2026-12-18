@@ -176,6 +176,13 @@ header.top .logo.mk{width:34px;height:34px;border-radius:8px;object-fit:cover;ba
 .wm{position:absolute!important;z-index:0;right:-120px;top:620px;width:440px;max-width:none;opacity:.17;transform:rotate(-14deg);pointer-events:none;filter:saturate(.8);mix-blend-mode:multiply}
 @media (prefers-color-scheme:dark){.wm{mix-blend-mode:screen;opacity:.1}}
 @media (min-width:900px){.wm{right:-60px;top:560px;width:560px}}
+.stg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media (max-width:520px){.stl img,.stl .av{width:76px!important;height:76px!important;font-size:22px!important}.stl b{font-size:14px!important}.stl{padding:12px 6px 14px!important}}
+.stl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 10px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;color:inherit;font:inherit;text-align:center}
+.stl:hover,.stl:focus-visible{border-color:var(--copper);transform:translateY(-2px)}
+.stl img,.stl .av{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:top;box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--copper)}
+.stl .av{display:grid;place-items:center;background:var(--petrol);color:var(--petrol-ink);font:600 30px var(--serif)}
+.stl b{font:600 16px var(--serif);margin-top:6px}.stl span:not(.av){font-size:12px;color:var(--mute);line-height:1.35}
+.bk{background:none;border:0;color:var(--copper);font:600 14px var(--sans);cursor:pointer;padding:4px 0 10px}
 .cv{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px;display:flex;flex-direction:column;gap:10px}
 .cvh{display:flex;gap:14px;align-items:flex-start}.cvh img{width:96px;height:120px;object-fit:cover;border-radius:10px;flex:none;box-shadow:0 0 0 2px var(--panel),0 0 0 3px var(--copper)}.cvh .av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--petrol);color:var(--petrol-ink);display:grid;place-items:center;font:600 20px var(--serif);box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--copper)}
 .cv h3{font:600 20px var(--serif);margin:0}.cv .rl{display:block;font:600 11px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--copper);margin:3px 0}.cv .hd{margin:2px 0 0;font-size:13.5px;color:var(--mute)}.cv .sm{margin:0;font-size:14px;line-height:1.55}
@@ -722,13 +729,22 @@ const FD={fr:{h:'Ce que vous trouverez ici',p:"Bienvenue sur le projet. Cet espa
 function finds(){const X=FD[LG];document.getElementById('wFind').textContent=X.h;document.getElementById('wAbout').textContent=X.p;
 document.getElementById('finds').innerHTML=S.slice(1).map(([id])=>{const q=tr(id);return `<div><span class="ic">${ic(id)}</span><p style="margin:0"><b>${q[0]}</b><span>${q[1]}</span></p></div>`}).join('')}
 
-const PFX={fr:{ey:'Premier staff',t:'Moi et mes deux bras droits',l:'Le noyau de l’équipe opérationnelle.',lock:'Profils protégés',code:'Code partenaire',go:'Déverrouiller',err:'Code incorrect.',me:'Chef exécutif et COO',meb:'Boulanger-pâtissier de formation, 20 ans d’expérience, basé à Riyad. Il porte la production et les opérations du projet.',path:'Parcours',sk:'Compétences',aim:'Rôle proposé',ig:'Instagram et réalisations : à ajouter.'},en:{ey:'First staff',t:'Me and my two right-hand people',l:'The core of the operating team.',lock:'Protected profiles',code:'Partner code',go:'Unlock',err:'Wrong code.',me:'Executive Chef and COO',meb:'Trained baker-pastry chef, 20 years of experience, based in Riyadh. He leads production and operations.',path:'Career',sk:'Skills',aim:'Proposed role',ig:'Instagram and work: to be added.'},ar:{ey:'الفريق الأول',t:'أنا ومساعداي الأيمنان',l:'نواة فريق التشغيل.',lock:'ملفات محمية',code:'رمز الشريك',go:'فتح',err:'الرمز غير صحيح.',me:'الشيف التنفيذي ومدير العمليات',meb:'خباز وحلواني بالتكوين، خبرة 20 عاماً، مقيم في الرياض. يقود الإنتاج والعمليات.',path:'المسار',sk:'المهارات',aim:'الدور المقترح',ig:'إنستغرام والأعمال: للإضافة.'}};
+const PFX={fr:{ey:'Premier staff',t:'Moi et mes deux bras droits',l:'Touche une photo pour ouvrir le profil.',lock:'Profils protégés',code:'Code partenaire',go:'Déverrouiller',err:'Code incorrect.',me:'Chef exécutif et COO',meb:'Boulanger-pâtissier de formation, 20 ans d’expérience, basé à Riyad. Il porte la production et les opérations du projet.',path:'Parcours',sk:'Compétences',aim:'Rôle proposé',ig:'Instagram et réalisations : à ajouter.'},en:{ey:'First staff',t:'Me and my two right-hand people',l:'Tap a photo to open the profile.',lock:'Protected profiles',code:'Partner code',go:'Unlock',err:'Wrong code.',me:'Executive Chef and COO',meb:'Trained baker-pastry chef, 20 years of experience, based in Riyadh. He leads production and operations.',path:'Career',sk:'Skills',aim:'Proposed role',ig:'Instagram and work: to be added.'},ar:{ey:'الفريق الأول',t:'أنا ومساعداي الأيمنان',l:'المس الصورة لفتح الملف.',lock:'ملفات محمية',code:'رمز الشريك',go:'فتح',err:'الرمز غير صحيح.',me:'الشيف التنفيذي ومدير العمليات',meb:'خباز وحلواني بالتكوين، خبرة 20 عاماً، مقيم في الرياض. يقود الإنتاج والعمليات.',path:'المسار',sk:'المهارات',aim:'الدور المقترح',ig:'إنستغرام والأعمال: للإضافة.'}};
 let STF=null;
 function cvCard(o,X){return `<article class="cv"><div class="cvh"><img src="${o.photo}" alt="${esc(o.n)}"><div><h3>${esc(o.n)}</h3><span class="rl">${esc(o.role)}</span><p class="hd">${esc(o.head)}</p></div></div><p class="sm">${esc(o.sum)}</p><div class="cvk">${o.kpi.map(k=>`<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div><div class="cva"><b>${X.aim}</b><p>${esc(o.aim)}</p></div><h4>${X.path}</h4><div class="tl">${o.exp.map(e=>`<div><i></i><span class="tp">${esc(e[0])}</span><b>${esc(e[1])}</b><span class="pl">${esc(e[2])}</span><p>${esc(e[3]||'')}</p></div>`).join('')}</div><h4>${X.sk}</h4><div class="chips">${o.skills.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${o.more.map(m=>`<p class="mr"><b>${esc(m[0])}</b> ${esc(m[1])}</p>`).join('')}<p class="td">${X.ig}</p></article>`}
+let EQS=null;
 function equipe(){const X=PFX[LG],T=document.getElementById('eqBody');if(!T)return;
-let h=`<article class="cv me"><div class="cvh"><span class="av">AA</span><div><h3>${LG==='ar'?WA.Abdelhafid:'Abdelhafid Arbi'}</h3><span class="rl">${X.me}</span><p class="hd">${X.meb}</p></div></div></article>`;
-if(STF)h+=STF.map(o=>cvCard(o,X));
+const BK={fr:'← Retour',en:'← Back',ar:'← رجوع'}[LG];
+const meN=LG==='ar'?WA.Abdelhafid:'Abdelhafid Arbi';
+const meCard=`<article class="cv me"><div class="cvh"><span class="av">AA</span><div><h3>${meN}</h3><span class="rl">${X.me}</span><p class="hd">${X.meb}</p></div></div></article>`;
+let h;
+if(EQS==='me')h=`<button class="bk" type="button" data-b="1">${BK}</button>`+meCard;
+else if(EQS!==null&&STF&&STF[EQS])h=`<button class="bk" type="button" data-b="1">${BK}</button>`+cvCard(STF[EQS],X);
+else{const tl=(k,img,n,r)=>`<button class="stl" type="button" data-k="${k}">${img}<b>${esc(n)}</b><span>${esc(r)}</span></button>`;
+h=`<div class="stg">`+tl('me','<span class="av">AA</span>',meN,X.me)+(STF?STF.map((o,i)=>tl(i,`<img src="${o.photo}" alt="${esc(o.n)}">`,o.n,o.role.replace(/ \(proposé\)/,''))).join(''):'')+`</div>`}
 T.innerHTML=h;
+T.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{const k=x.dataset.k;EQS=k==='me'?'me':+k;equipe();window.scrollTo(0,0)});
+T.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{EQS=null;equipe();window.scrollTo(0,0)});
 document.getElementById('eqEy').textContent=X.ey;document.getElementById('eqT').textContent=X.t;document.getElementById('eqL').textContent=X.l}
 (async()=>{try{STF=await(await fetch('staff.json',{cache:'no-cache'})).json();equipe()}catch(_){}})();
 function planR(){const T=document.getElementById('planBody');if(!T)return;const R=Math.round,f=fm;
