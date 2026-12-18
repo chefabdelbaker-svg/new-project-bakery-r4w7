@@ -736,14 +736,12 @@ let EQS=null;
 function equipe(){const X=PFX[LG],T=document.getElementById('eqBody');if(!T)return;
 const BK={fr:'← Retour',en:'← Back',ar:'← رجوع'}[LG];
 const meN=LG==='ar'?WA.Abdelhafid:'Abdelhafid Arbi';
-const meCard=`<article class="cv me"><div class="cvh"><span class="av">AA</span><div><h3>${meN}</h3><span class="rl">${X.me}</span><p class="hd">${X.meb}</p></div></div></article>`;
 let h;
-if(EQS==='me')h=`<button class="bk" type="button" data-b="1">${BK}</button>`+meCard;
-else if(EQS!==null&&STF&&STF[EQS])h=`<button class="bk" type="button" data-b="1">${BK}</button>`+cvCard(STF[EQS],X);
+if(EQS!==null&&STF&&STF[EQS])h=`<button class="bk" type="button" data-b="1">${BK}</button>`+cvCard(STF[EQS],X);
 else{const tl=(k,img,n,r)=>`<button class="stl" type="button" data-k="${k}">${img}<b>${esc(n)}</b><span>${esc(r)}</span></button>`;
-h=`<div class="stg">`+tl('me','<span class="av">AA</span>',meN,X.me)+(STF?STF.map((o,i)=>tl(i,`<img src="${o.photo}" alt="${esc(o.n)}">`,o.n,o.role.replace(/ \(proposé\)/,''))).join(''):'')+`</div>`}
+h=`<div class="stg">`+(STF?STF.map((o,i)=>tl(i,`<img src="${o.photo}" alt="${esc(o.n)}">`,o.n,o.role.replace(/ \(proposé\)/,''))).join(''):'')+`</div>`}
 T.innerHTML=h;
-T.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{const k=x.dataset.k;EQS=k==='me'?'me':+k;equipe();window.scrollTo(0,0)});
+T.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{const k=x.dataset.k;EQS=+k;equipe();window.scrollTo(0,0)});
 T.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{EQS=null;equipe();window.scrollTo(0,0)});
 document.getElementById('eqEy').textContent=X.ey;document.getElementById('eqT').textContent=X.t;document.getElementById('eqL').textContent=X.l}
 (async()=>{try{STF=await(await fetch('staff.json',{cache:'no-cache'})).json();equipe()}catch(_){}})();
