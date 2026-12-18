@@ -150,7 +150,7 @@ body.ar{font-family:'Noto Naskh Arabic','Inter',system-ui,sans-serif}
 header.top .logo.mk{width:34px;height:34px;border-radius:8px;object-fit:cover;background:var(--petrol)}
 .who{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:6px 0 14px}
 .who button{background:none;border:0;padding:6px;gap:9px;min-width:92px;border-radius:14px}
-.who button:hover,.who button:focus-visible{background:none;border:0}
+.who button:hover,.who button:focus-visible{background:none;border:0}.who button.btn{background:var(--copper);color:#fff;padding:14px 26px;border-radius:12px;min-width:0;margin-top:0;display:inline-flex;flex-direction:row;align-items:center;gap:10px;white-space:nowrap}.who button.btn:hover,.who button.btn:focus-visible{background:var(--copper);filter:brightness(1.08)}
 .who .av{width:88px;height:88px;font-size:28px;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--copper);transition:transform .2s,box-shadow .2s}
 .who button:hover .av,.who button:focus-visible .av{transform:scale(1.07);box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--copper)}
 .who b{font-size:15px}.who small{display:none}
@@ -233,7 +233,7 @@ header.top .logo.mk{width:34px;height:34px;border-radius:8px;object-fit:cover;ba
 <button class="btn" id="install" hidden type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg><span id="wInst"></span></button>
 <p class="ios" id="ios" hidden></p>
 </div></div>
-<h2 id="wWho"></h2>
+<h2 id="wWho" hidden></h2>
 <div class="who" id="who"></div>
 <h2 id="wFind"></h2>
 <p class="lead" id="wAbout"></p>
@@ -244,7 +244,7 @@ header.top .logo.mk{width:34px;height:34px;border-radius:8px;object-fit:cover;ba
 <div class="lgsw"></div>
 <div class="eyebrow" id="aEy"></div>
 <h1 id="hello">Salam alaikum</h1>
-<p class="lead"><span id="aLead"></span> <a href="#bienvenue" id="chg" style="color:var(--copper);font-weight:600;text-decoration:none"></a></p>
+<p class="lead"><span id="aLead"></span> <a href="#bienvenue" id="chg" hidden style="color:var(--copper);font-weight:600;text-decoration:none"></a></p>
 <h2 id="aRub"></h2>
 <div class="grid" id="tiles"></div>
 <h2 id="aNext"></h2>
@@ -459,11 +459,11 @@ const SL={en:{attentes:['What I expect from you','Roles, contracts, shareholders
 ar:{attentes:['ما أتوقعه منكم','الأدوار والعقود واتفاقية الشركاء','للنقاش'],ecosysteme:['المنظومة','من يقود ماذا حول المشروع','للإكمال'],equipe:['الفريق الأول','الأشخاص الثلاثة الأوائل','للإكمال'],resume:['ملخص المشروع','نظرة عامة وأرقام رئيسية','متاح'],scenario:['السيناريو المختار','المطبخ المركزي: المخطط والاختيار','للاعتماد'],flagship:['المتجر الرئيسي','أفضل ثلاثة مواقع والمسافات','متاح'],ca:['المبيعات المطلوبة','الرواتب والمواد والمبيعات المستهدفة','مسودة'],rh:['الموارد البشرية','الفريق والعقود والسكن والتفاوض','مسودة'],gantt:['الجدول الزمني (غانت)','من انطلاق المطبخ إلى 1 أبريل','مسودة'],plan:['احتياجات التمويل','الاستثمار والمبيعات والربحية','قيد الإنجاز'],legal:['الشؤون القانونية','الهيكل والتراخيص وعقود الإيجار','قيد الإعداد'],contrats:['العقود','الاتفاقيات بين الأطراف','قيد الإعداد'],b2b:['الشركات والمشاريع المحتملة','منافذ البيع للشركات والأفكار','أفكار'],capex:['الاستثمار والتشغيل','الاستثمارات والتكاليف الشهرية','قيد الإنجاز'],apps:['تطبيقات التوصيل','عمولات المنصات وتكاليفها','أرقام مستلمة'],chocolat:['مشاريع الشوكولاتة','LEVORIA وسلاسل أخرى','قيد البناء'],noms:['أسماء المخبز','NABATE وAVELINE وNOISETTE وOTTO…','الاختيار جارٍ']}};
 const tr=id=>{const q=S.find(x=>x[0]===id);if(!q)return[nm[id]||'','','',''];const[c,l]=(q[3]||'|').split('|');const o=LG!=='fr'&&SL[LG][id];return o?[o[0],o[1],c,o[2]]:[q[1],q[2],c,l]};
 const TL={fr:['Accueil','Cuisine','Flagship','Financement','Plus'],en:['Home','Kitchen','Flagship','Funding','More'],ar:['الرئيسية','المطبخ','المتجر','التمويل','المزيد']};
-const TX={fr:{sal:'السلام عليكم',ey:'Salam alaikum · Bienvenue',p:"Chers partenaires, bienvenue dans l'espace de notre projet. Nous le construisons ensemble, et chacun y suit l'avancement, au même endroit.",who:'Qui êtes-vous ?',par:'Partenaire',inst:"Installer l'application",ios:'Sur iPhone : touchez Partager, puis « Sur l\'écran d\'accueil ».',hello:'Salam alaikum',aey:'Espace partenaires',lead:"Voici l'avancement du projet. Touche une rubrique pour l'ouvrir.",chg:'Changer de partenaire',rub:'Rubriques',next:'Prochaines étapes',sub:'Espace partenaires',more:'Plus',open:'Ouvrir',
+const TX={fr:{sal:'السلام عليكم',ey:'Salam alaikum · Bienvenue',p:"Chers partenaires, bienvenue dans l'espace de notre projet. Nous le construisons ensemble, et chacun y suit l'avancement, au même endroit.",who:'Qui êtes-vous ?',go:'Entrer dans l\u2019application',par:'Partenaire',inst:"Installer l'application",ios:'Sur iPhone : touchez Partager, puis « Sur l\'écran d\'accueil ».',hello:'Salam alaikum',aey:'Espace partenaires',lead:"Voici l'avancement du projet. Touche une rubrique pour l'ouvrir.",chg:'Changer de partenaire',rub:'Rubriques',next:'Prochaines étapes',sub:'Espace partenaires',more:'Plus',open:'Ouvrir',
 gey:'Planning',gt:'Du démarrage à l’ouverture',gl:"Début de l'activité de la cuisine centrale fin janvier 2027, ouverture du premier flagship le 1er avril 2027.",gn:"Ossature à affiner ensemble. Point de vigilance : cinq semaines de travaux pour le flagship, c'est serré, à valider dès que le site est choisi.",today:"Aujourd'hui",mon:['Janv.','Févr.','Mars','Avr.','Mai']},
-en:{sal:'السلام عليكم',ey:'Peace be upon you · Welcome',p:'Dear partners, welcome to our project space. We are building it together, and each of us follows the progress here, in one place.',who:'Who are you?',par:'Partner',inst:'Install the app',ios:'On iPhone: tap Share, then “Add to Home Screen”.',hello:'Salam alaikum',aey:'Partners area',lead:'Here is the project progress. Tap a section to open it.',chg:'Switch partner',rub:'Sections',next:'Next steps',sub:'Partners area',more:'More',open:'Open',
+en:{sal:'السلام عليكم',ey:'Peace be upon you · Welcome',p:'Dear partners, welcome to our project space. We are building it together, and each of us follows the progress here, in one place.',who:'Who are you?',go:'Enter the app',par:'Partner',inst:'Install the app',ios:'On iPhone: tap Share, then “Add to Home Screen”.',hello:'Salam alaikum',aey:'Partners area',lead:'Here is the project progress. Tap a section to open it.',chg:'Switch partner',rub:'Sections',next:'Next steps',sub:'Partners area',more:'More',open:'Open',
 gey:'Planning',gt:'From start-up to opening',gl:'The central kitchen starts working at the end of January 2027, and the first flagship opens on 1 April 2027.',gn:'A first outline, to refine together. Watch point: five weeks of fit-out for the flagship is tight, to confirm as soon as the site is chosen.',today:'Today',mon:['Jan','Feb','Mar','Apr','May']},
-ar:{sal:'السلام عليكم ورحمة الله',ey:'أهلاً وسهلاً',p:'أهلاً بشركائي الكرام في مساحة مشروعنا. نبنيه معاً، ويتابع كل واحد منا التقدم هنا في مكان واحد.',who:'من أنت؟',par:'شريك',inst:'تثبيت التطبيق',ios:'على الآيفون: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».',hello:'السلام عليكم',aey:'فضاء الشركاء',lead:'هذا تقدّم المشروع. اضغط على أي قسم لفتحه.',chg:'تغيير الشريك',rub:'الأقسام',next:'الخطوات القادمة',sub:'فضاء الشركاء',more:'المزيد',open:'فتح',
+ar:{sal:'السلام عليكم ورحمة الله',ey:'أهلاً وسهلاً',p:'أهلاً بشركائي الكرام في مساحة مشروعنا. نبنيه معاً، ويتابع كل واحد منا التقدم هنا في مكان واحد.',who:'من أنت؟',go:'الدخول إلى التطبيق',par:'شريك',inst:'تثبيت التطبيق',ios:'على الآيفون: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».',hello:'السلام عليكم',aey:'فضاء الشركاء',lead:'هذا تقدّم المشروع. اضغط على أي قسم لفتحه.',chg:'تغيير الشريك',rub:'الأقسام',next:'الخطوات القادمة',sub:'فضاء الشركاء',more:'المزيد',open:'فتح',
 gey:'الجدول الزمني',gt:'من الانطلاق إلى الافتتاح',gl:'ينطلق عمل المطبخ المركزي نهاية يناير 2027، ويُفتتح أول متجر رئيسي في 1 أبريل 2027.',gn:'مخطط أولي نحسّنه معاً. نقطة انتباه: خمسة أسابيع للأشغال في المتجر الرئيسي مدة ضيقة، نؤكدها فور اختيار الموقع.',today:'اليوم',mon:['يناير','فبراير','مارس','أبريل','مايو']}};
 const WA={Abdelhafid:'عبد الحفيظ عربي',Turki:'تركي',Salah:'صلاح'};
 function nav(){const q=(i)=>tr(i);
@@ -523,7 +523,7 @@ sec.innerHTML=`<a class="crumb" href="#noms">← Noms de bakery</a><div class="e
 (x.docs?`<h2>Site et documents</h2><div class="list">${x.docs.map(d=>`<a class="row" href="${d[1]}" target="_blank" rel="noopener"><div><b>${d[0]}</b></div><span class="go">Consulter</span></a>`).join('')}</div>`:'');
 mainEl.appendChild(sec)});
 const WHO=[['Abdelhafid','Abdelhafid Arbi','AA'],['Turki','Turki','T'],['Salah','Salah','S']];
-function whoR(){document.getElementById('who').innerHTML=WHO.map(w=>`<button type="button" data-w="${w[0]}"><span class="av">${w[2]}</span><b>${LG==='ar'?WA[w[0]]:w[1]}</b><small>${TX[LG].par}</small></button>`).join('')}
+function whoR(){document.getElementById('who').innerHTML=`<button type="button" class="btn" data-w="partner">${TX[LG].go}<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14m0 0l-5-5m5 5l-5 5"/></svg></button>`}
 document.getElementById('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{sessionStorage.setItem('npb_in',b.dataset.w)}catch(_){window.__in=b.dataset.w}location.hash='#accueil';route()};
 document.getElementById('chg').onclick=()=>{try{sessionStorage.removeItem('npb_in')}catch(_){window.__in=null}};
 const who=()=>{try{return sessionStorage.getItem('npb_in')}catch(_){return window.__in||null}};
@@ -531,7 +531,7 @@ const ids=['bienvenue'].concat(S.map(s=>s[0])).concat(['plus']).concat(NOMS.map(
 function route(){let id=ids.includes(location.hash.slice(1))?location.hash.slice(1):"accueil";
 if(!who())id='bienvenue';
 document.body.classList.toggle('gate',id==='bienvenue');
-const w=who();if(w){const x=WHO.find(y=>y[0]===w);document.getElementById('hello').textContent=TX[LG].hello+(LG==='ar'?' يا ':', ')+(x?(LG==='ar'?(x[3]?WA[x[0]]:WA[x[0]].split(' ')[0]):(x[3]||x[1].split(' ')[0])):'')}
+if(who())document.getElementById('hello').textContent=TX[LG].hello
 document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==id);
 const tab=(MORE.includes(id)||id.startsWith('nom-'))?'plus':id;
 document.querySelectorAll('#tabs a').forEach(a=>a.dataset.tab===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -783,7 +783,7 @@ h+=`<div class="cc"><h3>${X.d1}</h3><p>${X.d1p}</p>${dnPay('r')}</div><div class
 h+=`<div class="cc"><h3>${X.d4}</h3><p>${X.d4p}</p>${donut('eqr',[[X.d4a,haveSum(),'var(--ok)'],[X.d4b,CKEQ-haveSum(),'var(--copper)']],'SAR',X.d4c)}</div>`;
 h+=`<h2>${X.st}</h2><div class="rsst">${S.slice(2).map(([id])=>{const q=tr(id);return `<a href="#${id}"><span>${q[0]}</span><span class="pill ${(q[2]||'')}">${q[3]}</span></a>`}).join('')}</div>`;
 T.innerHTML=h;document.getElementById('rsEy').textContent=X.ey;document.getElementById('rsT').textContent=X.t}
-const FD={fr:{h:'Ce que vous trouverez ici',p:"Bienvenue sur le projet. Cet espace rassemble, au même endroit, tout ce que nous construisons ensemble : la cuisine centrale, le premier flagship, le planning, l’équipe et les chiffres. Choisissez votre prénom ci-dessus pour entrer."},en:{h:'What you will find here',p:'Welcome to the project. This space brings together, in one place, everything we are building together: the central kitchen, the first flagship, the planning, the team and the numbers. Choose your name above to enter.'},ar:{h:'ما ستجدونه هنا',p:'أهلاً بكم في المشروع. تجمع هذه المساحة في مكان واحد كل ما نبنيه معاً: المطبخ المركزي، أول متجر رئيسي، الجدول الزمني، الفريق والأرقام. اختر اسمك أعلاه للدخول.'}};
+const FD={fr:{h:'Ce que vous trouverez ici',p:"Bienvenue sur le projet. Cet espace rassemble, au même endroit, tout ce que nous construisons ensemble : la cuisine centrale, le premier flagship, le planning, l’équipe et les chiffres. Touchez le bouton ci-dessus pour entrer."},en:{h:'What you will find here',p:'Welcome to the project. This space brings together, in one place, everything we are building together: the central kitchen, the first flagship, the planning, the team and the numbers. Tap the button above to enter.'},ar:{h:'ما ستجدونه هنا',p:'أهلاً بكم في المشروع. تجمع هذه المساحة في مكان واحد كل ما نبنيه معاً: المطبخ المركزي، أول متجر رئيسي، الجدول الزمني، الفريق والأرقام. اضغط على الزر أعلاه للدخول.'}};
 function finds(){const X=FD[LG];document.getElementById('wFind').textContent=X.h;document.getElementById('wAbout').textContent=X.p;
 document.getElementById('finds').innerHTML=S.slice(1).map(([id])=>{const q=tr(id);return `<div><span class="ic">${ic(id)}</span><p style="margin:0"><b>${q[0]}</b><span>${q[1]}</span></p></div>`}).join('')}
 
