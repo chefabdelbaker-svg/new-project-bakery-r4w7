@@ -944,15 +944,20 @@ const haveSum=()=>0;
 function hvSet(n,v){HV[n]=v?1:0;if(typeof sbPush==='function')sbPush('inv:'+n,v?1:null);try{localStorage.setItem('npb_inv',JSON.stringify(HV))}catch(_){}const sc=window.scrollY;try{inventaire()}catch(_){}window.scrollTo(0,sc)}
 let INF='all';
 
-function inventaire(){const T=document.getElementById('invBody');if(!T)return;const f=fm,n=CKI.length,ok=CKI.filter(hv).length;
-const list=CKI.map((r,i)=>[r,i]).filter(([r])=>INF==='all'||(INF==='have'?hv(r):!hv(r)));
-const pct=Math.round(ok/n*100);
-let h=`<div class="rhk"><div><b>${ok} / ${n}</b><span>équipements disponibles</span></div><div><b>${n-ok}</b><span>équipements manquants</span></div></div><div class="invb" role="img" aria-label="${pct} %"><i style="width:${pct}%"></i></div>`;
+function inventaire(){const T=document.getElementById('invBody');if(!T)return;const f=fm;
+const GR=[['ck','1. Central Kitchen (laboratoire) : en priorité',CKI,CKEQ],['fl','2. Flagship : ensuite',FQ,FQ.reduce((a,r)=>a+r[1],0)]];
+const tot=GR.reduce((a,g)=>a+g[2].length,0),ok=GR.reduce((a,g)=>a+g[2].filter(hv).length,0),sum=GR.reduce((a,g)=>a+g[3],0),miss=GR.reduce((a,g)=>a+g[2].filter(r=>!hv(r)).reduce((x,r)=>x+r[1],0),0);
+const pct=Math.round(ok/tot*100);
+let h=`<div class="rhk"><div><b>${ok} / ${tot}</b><span>équipements disponibles</span></div><div><b>${tot-ok}</b><span>équipements manquants</span></div><div><b>${f(miss)}</b><span>SAR restant à investir</span></div></div><div class="invb" role="img" aria-label="${pct} %"><i style="width:${pct}%"></i></div>`;
 h+=`<div class="sbbar"></div><div class="invf">${[['all','Tous'],['have','Disponibles'],['miss','Manquants']].map(([k,l])=>`<button type="button" data-inf="${k}" aria-pressed="${INF===k}">${l}</button>`).join('')}</div>`;
-h+=`<div class="rhw"><table class="rht cxt"><tr><th>Équipement</th><th>Prix (SAR)</th><th>Disponible</th></tr>${list.map(([r,i])=>`<tr class="${hv(r)?'have':''}"><td>${r[0]}${r[2]>1?' <span class="q">×'+r[2]+'</span>':''}<br><span class="inos">${hv(r)?'Disponible'+(REM['inv:'+r[0]]?' · '+REM['inv:'+r[0]].who:''):'Manque'}</span></td><td class="n">${f(r[1])}</td><td><input type="checkbox" class="hvc" data-i="${i}" ${hv(r)?'checked':''} aria-label="${r[0].replace(/"/g,'')}"></td></tr>`).join('')}<tr class="sub"><td>Total scénario 2</td><td class="n">${f(CKEQ)}</td><td></td></tr></table></div>`;
+GR.forEach(([g,ttl,rows,gt])=>{const gok=rows.filter(hv).length,gm=rows.filter(r=>!hv(r)).reduce((x,r)=>x+r[1],0);
+const list=rows.map((r,i)=>[r,i]).filter(([r])=>INF==='all'||(INF==='have'?hv(r):!hv(r)));
+h+=`<h3 class="pxh">${ttl}</h3><p class="gnote">${gok} / ${rows.length} disponibles · ${f(gm)} SAR restant à investir</p>`;
+h+=`<div class="rhw"><table class="rht cxt"><tr><th>Équipement</th><th>Prix (SAR)</th><th>Disponible</th></tr>${list.map(([r,i])=>`<tr class="${hv(r)?'have':''}"><td>${r[0]}${g==='ck'&&r[2]>1?' <span class="q">×'+r[2]+'</span>':''}<br><span class="inos">${hv(r)?'Disponible'+(REM['inv:'+r[0]]?' · '+REM['inv:'+r[0]].who:''):'Manque'}</span></td><td class="n">${f(r[1])}</td><td><input type="checkbox" class="hvc" data-g="${g}" data-i="${i}" ${hv(r)?'checked':''} aria-label="${r[0].replace(/"/g,'')}"></td></tr>`).join('')}<tr class="sub"><td>${g==='ck'?'Total Central Kitchen':'Total Flagship'}</td><td class="n">${f(gt)}</td><td></td></tr></table></div>`});
+h+=`<div class="rhw"><table class="rht cxt"><tr class="sub"><td>Total à investir : Central Kitchen + Flagship</td><td class="n">${f(sum)}</td></tr></table></div>`;
 h+=`<p class="gnote">Les coches sont partagées entre les trois partenaires. Elles ne changent aucun montant du plan de financement.</p>`;
 T.innerHTML=h;sbBar();trAll()}
-document.addEventListener('change',e=>{const c=e.target.closest('.hvc');if(c)hvSet(CKI[+c.dataset.i][0],c.checked)});
+document.addEventListener('change',e=>{const c=e.target.closest('.hvc');if(c)hvSet((c.dataset.g==='fl'?FQ:CKI)[+c.dataset.i][0],c.checked)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-inf]');if(!b)return;INF=b.dataset.inf;const sc=window.scrollY;inventaire();window.scrollTo(0,sc)});
 const PXU={fr:{kg:'kg',l:'L',p:'pièce'},en:{kg:'kg',l:'L',p:'piece'},ar:{kg:'كجم',l:'لتر',p:'قطعة'}};
 const PXT={fr:{n:'produits',c:'comparés au groupe',g:'écart moyen du groupe',h:['Produit','Unité','Notre prix','Prix du groupe','Groupe / nous'],ph:'à saisir',less:'Groupe moins cher',more:'Nous moins chers',nt:'Prix en SAR, hors TVA, déjà négociés. Les prix du groupe de l’hôtel (achats mutualisés) se saisissent à la main dans la colonne « Prix du groupe » : l’écart se calcule tout seul. La saisie est partagée entre les partenaires. Pour les emballages, le prix dépend de la quantité commandée, indiquée sous chaque produit.',egg:'unité à confirmer'},
