@@ -618,6 +618,7 @@ document.getElementById('plst').innerHTML=out+(L.length>shown?`<button class="mo
 const mb=document.getElementById('moreb');if(mb)mb.onclick=()=>{shown+=60;drawP(false)}}
 document.getElementById('ff').innerHTML='<option value="">Toutes familles</option>'+Object.keys(FAM).map(k=>`<option value="${k}">${FAM[k][0]}</option>`).join('');
 ['q','ff','fp','fs','fm'].forEach(i=>document.getElementById(i).addEventListener('input',()=>drawP(true)));
+fetch('prospects.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=d;document.getElementById('lock').hidden=true;document.getElementById('plist').hidden=false;drawP(true)}).catch(()=>{});
 document.getElementById('lockf').onsubmit=async e=>{e.preventDefault();const er=document.getElementById('lerr');er.hidden=true;
 try{P=await unlock(document.getElementById('code').value.trim());document.getElementById('lock').hidden=true;document.getElementById('plist').hidden=false;drawP(true)}catch(_){er.hidden=false}};
 
