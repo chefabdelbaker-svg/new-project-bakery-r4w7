@@ -1070,11 +1070,17 @@ const SBU='https://dseeuxxfnqqyfxibhtzm.supabase.co/rest/v1/npb_shared',SBK='sb_
 let SWHO='';try{SWHO=localStorage.getItem('npb_who')||''}catch(_){}
 let REM={},SBOK=null;
 const sbH={apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'};
+let PEND={};try{PEND=JSON.parse(localStorage.getItem('npb_pend')||'{}')}catch(_){}
+const pendSave=()=>{try{localStorage.setItem('npb_pend',JSON.stringify(PEND))}catch(_){}};
 async function sbPull(){try{const r=await fetch(SBU+'?select=k,v,who,updated_at',{headers:sbH});if(!r.ok)throw 0;const a=await r.json();REM={};a.forEach(x=>REM[x.k]=x);SBOK=true;
 HV={};GP={};TD={};a.forEach(x=>{if(x.k.startsWith('td:'))TD[x.k.slice(3)]=1;else if(x.k.startsWith('inv:'))HV[x.k.slice(4)]=1;else if(x.k.startsWith('gp:'))GP[x.k.slice(3)]=x.v});
+Object.keys(PEND).forEach(k=>{const v=PEND[k],n=k.slice(k.indexOf(':')+1),m=k.startsWith('td:')?TD:k.startsWith('inv:')?HV:GP;if(v==null)delete m[n];else m[n]=k.startsWith('gp:')?v:1});
 try{localStorage.setItem('npb_inv',JSON.stringify(HV));localStorage.setItem('npb_gp',JSON.stringify(GP));localStorage.setItem('npb_td',JSON.stringify(TD))}catch(_){}
-const a2=document.activeElement;if(!(a2&&a2.classList&&a2.classList.contains('gpi'))){if(CUR==='inventaire')inventaire();if(CUR==='prix')prix();if(CUR==='accueil')urgR()}}catch(_){SBOK=false}sbBar()}
-async function sbPush(k,v){const W=SWHO||(k.startsWith('td:')?'Partenaires':'');if(!W){return}try{if(v==null||v===''){await fetch(SBU+'?k=eq.'+encodeURIComponent(k),{method:'DELETE',headers:sbH});delete REM[k]}else{await fetch(SBU+'?on_conflict=k',{method:'POST',headers:{...sbH,Prefer:'resolution=merge-duplicates'},body:JSON.stringify({k,v:String(v),who:W,updated_at:new Date().toISOString()})});REM[k]={k,v:String(v),who:W}}SBOK=true}catch(_){SBOK=false}sbBar()}
+const a2=document.activeElement;if(!(a2&&a2.classList&&a2.classList.contains('gpi'))){if(CUR==='inventaire')inventaire();if(CUR==='prix')prix();if(CUR==='accueil')urgR()}}catch(_){SBOK=false}sbBar();sbFlush()}
+async function sbSend(k,v){const W=SWHO||(k.startsWith('td:')?'Partenaires':'');if(!W)return false;try{let r;if(v==null){r=await fetch(SBU+'?k=eq.'+encodeURIComponent(k),{method:'DELETE',headers:sbH})}else{r=await fetch(SBU+'?on_conflict=k',{method:'POST',headers:{...sbH,Prefer:'resolution=merge-duplicates'},body:JSON.stringify({k,v:String(v),who:W,updated_at:new Date().toISOString()})})}
+if(!r.ok)throw 0;if(v==null)delete REM[k];else REM[k]={k,v:String(v),who:W};SBOK=true;return true}catch(_){SBOK=false;return false}}
+async function sbFlush(){for(const k of Object.keys(PEND)){if(await sbSend(k,PEND[k])){delete PEND[k];pendSave()}}sbBar()}
+function sbPush(k,v){PEND[k]=(v==null||v==='')?null:v;pendSave();return sbFlush()}
 function sbBar(){document.querySelectorAll('.sbbar').forEach(el=>{const L={fr:['Qui es-tu ?','Choisis ton prénom pour partager','Partagé entre les trois partenaires','Hors ligne : enregistré sur cet appareil'],en:['Who are you?','Pick your name to share','Shared between the three partners','Offline: saved on this device'],ar:['من أنت؟','اختر اسمك للمشاركة','مشترك بين الشركاء الثلاثة','دون اتصال: محفوظ على هذا الجهاز']}[LG];
 el.innerHTML=`<label>${L[0]} <select class="sbwho"><option value="">–</option>${['Abdelhafid','Turki','Salah'].map(n=>`<option ${n===SWHO?'selected':''}>${n}</option>`).join('')}</select></label><span class="${SBOK===false||!SWHO?'gwr':'gok'}">${!SWHO?L[1]:SBOK===false?L[3]:L[2]}</span>`})}
 document.addEventListener('change',e=>{const w=e.target.closest('.sbwho');if(!w)return;SWHO=w.value;try{localStorage.setItem('npb_who',SWHO)}catch(_){}sbBar();if(SWHO){Object.keys(HV).forEach(n=>{if(HV[n]&&!REM['inv:'+n])sbPush('inv:'+n,1)});Object.keys(GP).forEach(n=>{if(GP[n]&&!REM['gp:'+n])sbPush('gp:'+n,GP[n])});Object.keys(TD).forEach(n=>{if(!REM['td:'+n])sbPush('td:'+n,1)})}});
