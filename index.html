@@ -299,11 +299,19 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--copper);cursor:po
 select,.gpi{min-height:40px}
 .gwrap,.rhw{background:linear-gradient(to right,var(--panel) 30%,transparent) left center/24px 100% no-repeat local,linear-gradient(to left,var(--panel) 30%,transparent) right center/24px 100% no-repeat local,linear-gradient(to right,rgba(0,0,0,.18),transparent) left center/10px 100% no-repeat scroll,linear-gradient(to left,rgba(0,0,0,.18),transparent) right center/10px 100% no-repeat scroll;background-color:var(--panel)}
 .rht th{white-space:nowrap}
+
+.lgsw.hd{margin:0 0 0 auto;gap:4px;justify-content:flex-end}
+.lgsw.hd button{background:transparent;border:2px solid transparent;border-radius:8px;padding:2px 3px;min-height:36px;min-width:36px;display:grid;place-items:center;opacity:.65}
+.lgsw.hd button svg{display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.lgsw.hd button[aria-pressed="true"]{opacity:1;border-color:var(--petrol-ink);background:rgba(255,255,255,.12)}
+.lgsw:not(.hd) button{padding:3px 6px;min-height:40px;min-width:44px;display:grid;place-items:center}
+body:not(.gate) main .lgsw:not(.hd){display:none}
+@media(max-width:380px){.top .bn+.sub,.top .sub{display:none}}
 </style>
 </head><body>
 <div class="splash" id="splash" role="button" tabindex="0" aria-label="New Project"><div><img class="spl" src="logo-dark.png" alt="New Project Bakery &amp; Cafe"><p class="tap" id="tap">Touchez pour entrer</p></div></div>
 <script>(function(){var sp=document.getElementById("splash"),lg="fr";try{lg=localStorage.getItem("npb_lg")||"fr";if(sessionStorage.getItem("npb_ent")||sessionStorage.getItem("npb_in")){sp.remove();return}}catch(e){}var fine=window.matchMedia&&matchMedia("(pointer:fine)").matches;document.getElementById("tap").textContent=(fine?{fr:"Cliquez pour entrer",en:"Click to enter",ar:"انقر للدخول"}:{fr:"Touchez pour entrer",en:"Tap to enter",ar:"المس للدخول"})[lg]||"Touchez pour entrer";function go(){try{sessionStorage.setItem("npb_ent","1")}catch(e){}sp.classList.add("out");setTimeout(function(){sp.remove()},600)}sp.onclick=go;sp.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}})()</script>
-<header class="top"><button type="button" class="back" id="back" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><img class="logo mk" src="mark.png" alt=""><b><i class="bn">New Project Bakery</i><span class="sub" id="sub">Espace partenaires</span></b><button type="button" class="thm" id="thm"></button></header>
+<header class="top"><button type="button" class="back" id="back" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><img class="logo mk" src="mark.png" alt=""><b><i class="bn">New Project Bakery</i><span class="sub" id="sub">Espace partenaires</span></b><div class="lgsw hd" role="group" aria-label="Langue"></div><button type="button" class="thm" id="thm"></button></header>
 <div class="shell">
 <nav class="side" id="side" aria-label="Rubriques"></nav>
 <main>
@@ -819,7 +827,8 @@ th:['الرواتب','مبيعات/شهر','مبيعات/يوم','المواد/�
 rule:'قاعدة الإيجار: في المطاعم يُستهدف عادةً 8% من المبيعات، ويُتجنب تجاوز 10 إلى 12%. وما فوق ذلك يصعب على المتجر تحقيق الربح. هذه قاعدة متعارف عليها وتُؤكد بعروض إيجار فعلية. أقصى إيجار شهري هو ما تتحمله المبيعات المطلوبة.',
 n:'الرواتب = الأجور الأساسية للفريق المقترح (صفحة الموارد البشرية) + الإقامة (9,600 ريال سنوياً لكل وافد) + التأمين الصحي (800 ريال سنوياً لكل شخص) + التكاليف الإضافية من المؤشر (صفر افتراضياً). متوسط الفاتورة والساعات وأيام البيع وحصة B2B (20% قيمة مرجعية) فرضيات تُستبدل. التكاليف الأخرى: الطاقة والتغليف والتسويق والتوصيل والإهلاك.',gs:'من يتحمل ماذا: الإنتاج في المطبخ المركزي، والتشطيب والبار في المتجر',gsp:'كل الإنتاج في المطبخ المركزي، والمتجر يقتصر على التشطيب والبار. لذلك تُوزَّع الرواتب حسب الموقع.',sg:['المقر','المطبخ المركزي','المتجر (تشطيب وبار)'],th5:['الموقع','الفريق','الرواتب/شهر','حصة الرواتب','أدنى مبيعات إذا كانت رواتبه = '],shopmin:'أدنى مبيعات يومية للمتجر إذا تحمّل رواتبه بنفسه',ckrest:'ما يجب أن يبيعه المطبخ المركزي (B2B) للباقي، يومياً',ckpart:'أي حصة B2B قدرها',ckask:'المتجر وحده لا يكفي: على المطبخ المركزي البيع للشركات، أو البيع للمتجر بسعر تحويل يُحدَّد.',th6:['متوسط الفاتورة','فواتير/يوم (المتجر وحده)','فواتير/يوم (حسب حصة B2B)'],per:'/ يوم',unit:'ريال',mo:'شهر'}};
 const COOP=45000;
-let CV={surf:200,fit:5000,lab:0,coo:0,sal:21,food:20,rent:8,net:20,ext:0,b2b:20,hrs:14,days:30,tk:40};
+let CV={surf:200,fit:5000,lab:0,coo:0,sal:21,food:20,rent:8,net:20,ext:0,b2b:20,hrs:14,days:30,tk:40};try{const o=JSON.parse(localStorage.getItem('npb_cv')||'{}');Object.keys(CV).forEach(k=>{if(typeof o[k]==='number'&&isFinite(o[k]))CV[k]=o[k]})}catch(_){}
+document.addEventListener('input',e=>{if(e.target.type==='range'||e.target.id==='r-coo')setTimeout(()=>{try{localStorage.setItem('npb_cv',JSON.stringify(CV))}catch(_){}},0)});document.addEventListener('change',e=>{if(e.target.id==='r-coo')setTimeout(()=>{try{localStorage.setItem('npb_cv',JSON.stringify(CV))}catch(_){}},0)});
 function payroll(rows,ext,sa0){const n=rows.reduce((a,r)=>a+r[2],0),b=rows.reduce((a,r)=>a+r[2]*r[3],0),sa=sa0===undefined?Math.ceil(n*.2):sa0;return b*(1+ext/100)+((n-sa)*9600+n*800)/12+CV.coo*COOP}
 function ca(){const X=CAX[LG],T=document.getElementById('caBody');
 const P2=payroll(RR,CV.ext),P1=payroll(RR.filter(r=>r[0]!=='g3'),CV.ext,0);
@@ -1177,7 +1186,7 @@ function applyLang(){const T=TX[LG];document.documentElement.lang=LG;document.do
 const set=(i,v)=>{const e=document.getElementById(i);if(e)e.textContent=v};
 set('wSal',T.sal);set('wEy',T.ey);set('wP',T.p);set('wWho',T.who);set('wInst',T.inst);set('ios',T.ios);set('aEy',T.aey);set('aLead',T.lead);set('chg',T.chg);
 set('gEy',T.gey);set('gT',T.gt);set('gL',T.gl);set('gN',T.gn);
-document.querySelectorAll('.lgsw').forEach(e=>e.innerHTML=[['fr','FR'],['en','EN'],['ar','عربي']].map(([k,l])=>`<button type="button" data-lg="${k}" aria-pressed="${k===LG}">${l}</button>`).join(''));
+const FLG={"fr": "<svg viewBox=\"0 0 30 20\" width=\"26\" height=\"18\" aria-hidden=\"true\"><rect width=\"10\" height=\"20\" fill=\"#1f3f9a\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"#fff\"/><rect x=\"20\" width=\"10\" height=\"20\" fill=\"#d9262e\"/></svg>", "en": "<svg viewBox=\"0 0 30 20\" width=\"26\" height=\"18\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" fill=\"#1f3f7a\"/><path d=\"M0 0L30 20M30 0L0 20\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M0 0L30 20M30 0L0 20\" stroke=\"#d9262e\" stroke-width=\"1.6\"/><path d=\"M15 0V20M0 10H30\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M15 0V20M0 10H30\" stroke=\"#d9262e\" stroke-width=\"3.4\"/></svg>", "ar": "<svg viewBox=\"0 0 30 20\" width=\"26\" height=\"18\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" rx=\"1\" fill=\"#1b7a43\"/><text x=\"15\" y=\"15.5\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" font-family=\"Amiri,Noto Naskh Arabic,serif\">\u0639</text></svg>"};document.querySelectorAll('.lgsw').forEach(e=>e.innerHTML=[['fr','Français'],['en','English'],['ar','العربية']].map(([k,l])=>`<button type="button" data-lg="${k}" aria-pressed="${k===LG}" aria-label="${l}" title="${l}">${FLG[k]}</button>`).join(''));
 nav();whoR();gantt();rh();ca();apps();capex();resume();finds();equipe();ecosysteme();planR();inventaire();prix();if(typeof route==='function')route();trAll()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(!b)return;LG=b.dataset.lg;try{localStorage.setItem('npb_lg',LG)}catch(_){}applyLang()});
 addEventListener('hashchange',route);addEventListener('hashchange',()=>{if(location.hash==='#equipe'){EQS=null;EQT='cv';equipe()}});document.addEventListener('click',e=>{const a=e.target.closest('a[href="#equipe"]');if(a){EQS=null;EQT='cv';equipe();window.scrollTo(0,0)}});applyLang();
