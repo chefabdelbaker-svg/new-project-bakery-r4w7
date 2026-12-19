@@ -2,7 +2,7 @@
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>New Project Bakery</title>
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0f3d4c">
+<script>try{var _t=localStorage.getItem("npb_th");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0f3d4c">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="mark.png?v=4"><link rel="apple-touch-icon" href="icon-192.png?v=4">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="New Project Bakery"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="New Project Bakery"><meta property="og:description" content="Espace privé des partenaires du projet."><meta property="og:type" content="website">
@@ -11,6 +11,7 @@
 <style>
 :root{--bg:#f6f2ea;--panel:#fffdf8;--fg:#1c2b33;--mute:#5d6b72;--line:#e1d9c9;--petrol:#0f3d4c;--petrol-ink:#f6f2ea;--copper:#b0693a;--ok:#2f6b4f;--warn:#9a6a14;--todo:#6b7a82;--serif:'Lora',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--bar:64px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a20;--panel:#162a33;--fg:#ece6d8;--mute:#9db0b8;--line:#2b4955;--petrol:#0e3644;--petrol-ink:#ece6d8;--copper:#d38a58;--ok:#6fbf98;--warn:#e0b25a;--todo:#8fa3ac;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a20;--panel:#162a33;--fg:#ece6d8;--mute:#9db0b8;--line:#2b4955;--petrol:#0e3644;--petrol-ink:#ece6d8;--copper:#d38a58;--ok:#6fbf98;--warn:#e0b25a;--todo:#8fa3ac;color-scheme:dark}
 [hidden]{display:none!important}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--petrol)}
@@ -189,6 +190,8 @@ main section h2::after{content:"";position:absolute;top:6px;inset-inline:38px 0;
 [dir=rtl] .rhk>div:first-child::after{-webkit-mask-position:0 100%;mask-position:0 100%}
 .rht th{font-size:10.5px;letter-spacing:.06em}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dn .sl[stroke="var(--petrol)"]{stroke:#2f7389}:root:not([data-theme="light"]) .dn .sl[stroke="var(--todo)"]{stroke:#9fb2ba}}
+:root[data-theme="dark"] .dn .sl[stroke="var(--petrol)"]{stroke:#2f7389}:root[data-theme="dark"] .dn .sl[stroke="var(--todo)"]{stroke:#9fb2ba}
+.top .thm{width:40px;height:40px;border-radius:12px;border:0;background:none;color:inherit;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}.top .thm:active{background:rgba(255,255,255,.14)}.top .thm:focus-visible{outline:2px solid var(--gold)}.top .thm small{position:absolute;bottom:3px;inset-inline-end:3px;font:700 8px var(--sans);letter-spacing:.04em;color:var(--gold)}.top .thm{position:relative}
 @media (max-width:899px){
 .tabs{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:0 8px 24px rgba(15,61,76,.2);padding:6px}
 @supports (backdrop-filter:blur(1px)){.tabs{background:color-mix(in srgb,var(--panel) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
@@ -229,7 +232,7 @@ header.top .logo.mk{width:34px;height:34px;border-radius:8px;object-fit:cover;ba
 @media (min-width:600px){.dn{max-width:560px}.dn .lgi{grid-template-columns:12px minmax(0,1fr) auto}.dn .lgi em{grid-column:auto;margin-top:0}}
 #bienvenue{position:relative;overflow:hidden}#bienvenue>*:not(.wm){position:relative;z-index:1}
 .wm{position:absolute!important;z-index:0;right:-120px;top:620px;width:440px;max-width:none;opacity:.17;transform:rotate(-14deg);pointer-events:none;filter:saturate(.8);mix-blend-mode:multiply}
-@media (prefers-color-scheme:dark){.wm{mix-blend-mode:screen;opacity:.1}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wm{mix-blend-mode:screen;opacity:.1}}:root[data-theme="dark"] .wm{mix-blend-mode:screen;opacity:.1}
 @media (min-width:900px){.wm{right:-60px;top:560px;width:560px}}
 .cva h5{font:600 15px var(--serif);margin:6px 0 4px}.cva ul{margin:0 0 6px;padding-inline-start:18px;font-size:13px;line-height:1.5}.cva .pay{margin-top:6px!important}.cva .pay b{text-transform:none;letter-spacing:0;font:600 13px var(--sans);color:var(--fg)}
 .ecx{max-width:520px;margin:6px auto 0;display:flex;flex-direction:column;align-items:stretch;gap:6px}
@@ -271,7 +274,7 @@ header.top .logo.mk{width:34px;height:34px;border-radius:8px;object-fit:cover;ba
 </head><body>
 <div class="splash" id="splash" role="button" tabindex="0" aria-label="New Project"><div><img class="spl" src="logo-dark.png" alt="New Project Bakery &amp; Cafe"><p class="tap" id="tap">Touchez pour entrer</p></div></div>
 <script>(function(){var sp=document.getElementById("splash"),lg="fr";try{lg=localStorage.getItem("npb_lg")||"fr";if(sessionStorage.getItem("npb_ent")||sessionStorage.getItem("npb_in")){sp.remove();return}}catch(e){}document.getElementById("tap").textContent={fr:"Touchez pour entrer",en:"Tap to enter",ar:"المس للدخول"}[lg]||"Touchez pour entrer";function go(){try{sessionStorage.setItem("npb_ent","1")}catch(e){}sp.classList.add("out");setTimeout(function(){sp.remove()},600)}sp.onclick=go;sp.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}})()</script>
-<header class="top"><button type="button" class="back" id="back" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><img class="logo mk" src="mark.png" alt=""><b><i class="bn">New Project Bakery</i><span class="sub" id="sub">Espace partenaires</span></b></header>
+<header class="top"><button type="button" class="back" id="back" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><img class="logo mk" src="mark.png" alt=""><b><i class="bn">New Project Bakery</i><span class="sub" id="sub">Espace partenaires</span></b><button type="button" class="thm" id="thm"></button></header>
 <div class="shell">
 <nav class="side" id="side" aria-label="Rubriques"></nav>
 <main>
@@ -530,7 +533,7 @@ document.getElementById('tabs').innerHTML=TABS.map((t,i)=>`<a href="#${t[0]}" da
 document.getElementById('tiles').innerHTML=S.slice(1).map(([id])=>{const[t,d,c,l]=q(id);return `<a class="tile" href="#${id}"><span class="ic">${ic(id)}</span><b>${t}</b><p>${d}</p><span class="pill ${c}">${l}</span></a>`}).join('');
 const PG={fr:['Projet','Chiffres','Juridique','Idées et marque'],en:['Project','Figures','Legal','Ideas and brand'],ar:['المشروع','الأرقام','القانون','الأفكار والعلامة']},PGI=[['resume','equipe','ecosysteme','attentes','gantt','rh'],['ca','capex'],['legal','contrats'],['b2b','apps','chocolat','noms']];
 document.getElementById('more').innerHTML=PGI.map((g,k)=>`<div class="mg">${PG[LG][k]}</div><div class="mgrid">`+g.map(id=>{const[t,d]=q(id);return `<a class="tile mt" href="#${id}"><span class="ic">${ic(id)}</span><b>${t}</b><p>${d}</p><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>`}).join('')+`</div>`).join('');
-const BK={fr:'Retour',en:'Back',ar:'رجوع'};document.getElementById('back').setAttribute('aria-label',BK[LG])}
+const BK={fr:'Retour',en:'Back',ar:'رجوع'};document.getElementById('back').setAttribute('aria-label',BK[LG]);thmR()}
 for(const k in DOCS){document.getElementById('docs-'+k).innerHTML=DOCS[k].map(x=>`<a class="row" href="${x.u}" target="_blank" rel="noopener"><div><b>${x.t}</b><span class="d">${x.d}</span></div><span class="go">Consulter</span></a>`).join('')}
 
 // ---- B2B
@@ -601,6 +604,13 @@ document.getElementById('sub').textContent=(id==='accueil'||id==='bienvenue')?TX
 const prev=CUR,isBack=HS.length>1&&HS[HS.length-2]===id;if(isBack)HS.pop();else if(HS[HS.length-1]!==id)HS.push(id);CUR=id;
 document.querySelector('.top').classList.toggle('hasback',!ROOT.includes(id));
 if(id!==prev)window.scrollTo(0,isBack?(SC[id]||0):0)}
+
+const THL={fr:{auto:'Thème : auto',light:'Thème : clair',dark:'Thème : sombre'},en:{auto:'Theme: auto',light:'Theme: light',dark:'Theme: dark'},ar:{auto:'المظهر: تلقائي',light:'المظهر: فاتح',dark:'المظهر: داكن'}};
+const THI={auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 010 16z" fill="currentColor" stroke="none"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',dark:'<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>'};
+const thm=()=>{try{const t=localStorage.getItem('npb_th');return t==='light'||t==='dark'?t:'auto'}catch(_){return 'auto'}};
+function thmR(){const b=document.getElementById('thm');if(!b)return;const t=thm();b.innerHTML=`<svg class="i" viewBox="0 0 24 24">${THI[t]}</svg>`;b.setAttribute('aria-label',THL[LG][t]);b.title=THL[LG][t]}
+document.getElementById('thm').onclick=()=>{const n={auto:'light',light:'dark',dark:'auto'}[thm()];try{n==='auto'?localStorage.removeItem('npb_th'):localStorage.setItem('npb_th',n)}catch(_){}
+if(n==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',n);thmR()};
 document.getElementById('back').onclick=()=>{if(HS.length>1)history.back();else location.hash=CUR&&CUR.startsWith('nom-')?'#noms':(MORE.includes(CUR)?'#plus':'#accueil')};
 
 const GD=[['g',{fr:'Cadrage',en:'Foundations',ar:'التأسيس'}],
