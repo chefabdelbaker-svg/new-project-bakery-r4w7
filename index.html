@@ -307,6 +307,9 @@ select,.gpi{min-height:40px}
 .lgsw:not(.hd) button{padding:3px 6px;min-height:40px;min-width:44px;display:grid;place-items:center}
 body:not(.gate) main .lgsw:not(.hd){display:none}
 @media(max-width:380px){.top .bn+.sub,.top .sub{display:none}}
+
+.lgo{display:grid;place-items:center;background:#2b1a14;border-radius:12px;padding:14px;margin:0 0 14px}.lgo img{max-width:min(320px,80%);max-height:150px;display:block}.lgo.lgl{background:#fff;border:1px solid var(--line)}
+.ic.th{padding:0;overflow:hidden;background:none}.ic.th img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
 </style>
 </head><body>
 <div class="splash" id="splash" role="button" tabindex="0" aria-label="New Project"><div><img class="spl" src="logo-dark.png" alt="New Project Bakery &amp; Cafe"><p class="tap" id="tap">Touchez pour entrer</p></div></div>
@@ -524,9 +527,9 @@ body:not(.gate) main .lgsw:not(.hd){display:none}
 <div class="eyebrow">Projets</div><h1>Projets chocolat</h1>
 <p class="lead">Les marques de chocolat étudiées. LEVORIA est le projet retenu pour avancer ; les autres noms servent de comparaison et de noms de gammes.</p>
 <h2>Projet retenu</h2>
-<div class="cards"><div class="card"><h3>LEVORIA</h3><p>Maison de chocolat haut de gamme, couverture Valrhona. Lancement autour des coffrets du Ramadan. Premier du classement (7,8 / 10) à l'audit design, nom, marketing et stratégie. Ancien nom : Soleil à Chocolat.</p><span class="pill p-wip">En construction</span></div></div>
+<div class="cards"><a class="card nomc" href="#nom-levoria"><img src="docs/brandbook-levoria/img/dark-box.jpg" alt="" loading="lazy" style="height:190px"><div><h3>LEVORIA</h3><p>Maison de chocolat haut de gamme, couverture Valrhona. Lancement autour des coffrets du Ramadan. Premier du classement (7,8 / 10) à l'audit design, nom, marketing et stratégie. Ancien nom : Soleil à Chocolat.</p><span class="pill p-wip">En construction</span><p style="margin:8px 0 0;color:var(--copper);font-weight:600">Ouvrir la fiche : logo, packaging et photos →</p></div></a>
 <h2>Gammes envisagées sous LEVORIA</h2>
-<div class="cards"><div class="card"><h3>Collection Vendôme</h3><p>Gamme de prestige.</p><span class="pill p-todo">Idée</span></div><div class="card"><h3>Écrins</h3><p>Coffrets et écrins cadeaux.</p><span class="pill p-todo">Idée</span></div><div class="card"><h3>Encore</h3><p>Gamme gourmande, « one is never enough ».</p><span class="pill p-todo">Idée</span></div></div>
+<div class="cards"><div class="card nomc"><img src="docs/brandbook-levoria/img/dark-box.jpg" alt="" loading="lazy"><div><h3>Collection Vendôme</h3><p>Gamme de prestige.</p><span class="pill p-todo">Idée</span></div></div><div class="card nomc"><img src="docs/brandbook-levoria/img/drawer-box.jpg" alt="" loading="lazy"><div><h3>Écrins</h3><p>Coffrets et écrins cadeaux.</p><span class="pill p-todo">Idée</span></div></div><div class="card nomc"><img src="docs/brandbook-levoria/img/assortiment.jpg" alt="" loading="lazy"><div><h3>Encore</h3><p>Gamme gourmande, « one is never enough ».</p><span class="pill p-todo">Idée</span></div></div></div>
 <h2>Autres noms comparés</h2>
 <div class="chips"><span>OHLALA</span><span>BIJOU</span><span>OPÉRA</span><span>VENDÔME</span><span>BISOU</span><span>ENCORE</span></div>
 <div class="ph">Les noms et leurs conflits possibles ont été vérifiés par recherche web, ce qui ne remplace pas une vérification officielle de marque.</div>
@@ -581,12 +584,13 @@ function nav(){const q=(i)=>tr(i);
 
 document.getElementById('tabs').innerHTML=TABS.map((t,i)=>`<a href="#${t[0]}" data-tab="${t[0]}">${ic(t[0])}<span>${TL[LG][i]}</span></a>`).join('');
 const PG={fr:['Projet','Chiffres','Juridique','Idées et marque'],en:['Project','Figures','Legal','Ideas and brand'],ar:['المشروع','الأرقام','القانون','الأفكار والعلامة']},PGI=[['resume','equipe','ecosysteme','attentes','gantt','rh'],['ca','capex','inventaire','prix'],['legal','contrats'],['b2b','apps','chocolat','noms']];
+const THUMB={chocolat:'docs/brandbook-levoria/img/thumb.jpg',noms:'docs/brandbook-aveline/img/c9b8e5e16d0c6a24486a1a79e4ac73b4.jpg'},icx=(id)=>THUMB[id]?`<span class="ic th"><img src="${THUMB[id]}" alt="" loading="lazy"></span>`:`<span class="ic">${ic(id)}</span>`;
 const AG=[{fr:'Le projet',en:'The project',ar:'المشروع'},{fr:'Les chiffres',en:'The figures',ar:'الأرقام'},{fr:'Le cadre légal',en:'Legal framework',ar:'الإطار القانوني'},{fr:'Plus tard : idées et marque',en:'Later: ideas and brand',ar:'لاحقاً: أفكار وعلامة'}],AI=[['resume','equipe','ecosysteme','scenario','flagship','gantt'],['plan','capex','inventaire','prix','ca','rh'],['legal','contrats'],['b2b','apps','chocolat','noms']];
 const SG=[[UT[LG][0],['attentes']]].concat(AI.map((g,k)=>[AG[k][LG],g]));
 document.getElementById('side').innerHTML=`<a href="#accueil" data-id="accueil">${ic('accueil')}${TL[LG][0]}</a>`+SG.map(([t,g],k)=>k===0?`<a class="sh" href="#attentes" data-id="attentes"><span class="pn">1</span>${t}</a>`:`<div class="sh"><span class="pn">${k+1}</span>${t}</div>`+g.map(id=>`<a href="#${id}" data-id="${id}">${ic(id)}${q(id)[0]}</a>`).join('')).join('');
-document.getElementById('aGroups').innerHTML=AI.map((g,k)=>`<details class="pri"><summary><span class="pn">${k+2}</span><b>${AG[k][LG]}</b><span class="pc">${g.length}</span></summary><div class="arows">`+g.map(id=>{const[t,d]=q(id);return `<a class="arow" href="#${id}"><span class="ic">${ic(id)}</span><span><b>${t}</b><small>${d}</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>`}).join('')+`</div></details>`).join('');
+document.getElementById('aGroups').innerHTML=AI.map((g,k)=>`<details class="pri"><summary><span class="pn">${k+2}</span><b>${AG[k][LG]}</b><span class="pc">${g.length}</span></summary><div class="arows">`+g.map(id=>{const[t,d]=q(id);return `<a class="arow" href="#${id}">${icx(id)}<span><b>${t}</b><small>${d}</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>`}).join('')+`</div></details>`).join('');
 urgR();
-document.getElementById('more').innerHTML=PGI.map((g,k)=>`<div class="mg">${PG[LG][k]}</div><div class="mgrid">`+g.map(id=>{const[t,d]=q(id);return `<a class="tile mt" href="#${id}"><span class="ic">${ic(id)}</span><b>${t}</b><p>${d}</p><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>`}).join('')+`</div>`).join('');
+document.getElementById('more').innerHTML=PGI.map((g,k)=>`<div class="mg">${PG[LG][k]}</div><div class="mgrid">`+g.map(id=>{const[t,d]=q(id);return `<a class="tile mt" href="#${id}">${icx(id)}<b>${t}</b><p>${d}</p><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>`}).join('')+`</div>`).join('');
 const BK={fr:'Retour',en:'Back',ar:'رجوع'};document.getElementById('back').setAttribute('aria-label',BK[LG]);thmR()}
 for(const k in DOCS){document.getElementById('docs-'+k).innerHTML=DOCS[k].map(x=>`<a class="row" href="${x.u}" target="_blank" rel="noopener"><div><b>${x.t}</b><span class="d">${x.d}</span></div><span class="go">Consulter</span></a>`).join('')}
 
@@ -624,21 +628,24 @@ try{P=await unlock(document.getElementById('code').value.trim());document.getEle
 
 // ---- Fiches des noms
 const NOMS=[
-{k:'nabate',n:'NABATE',st:['p-wip','Choix en cours'],t:"Nom candidat, prononcé « Nabat ». Ivoire, bleu pétrole et cuivre.",sl:"",img:null,
- docs:[]},
+{k:'nabate',n:'NABATE',st:['p-wip','Choix en cours'],t:"Nom candidat, prononcé « Nabat ». « Maison NABATE · Bakery & Café ». Ivoire, noir et or, avec une version arabe du nom. Une maison de pain et de pâtisserie élégante, lumineuse et chaleureuse.",sl:"",logo:'logo-light.png',pics:[['hero.jpg','Ambiance du lieu'],['share.jpg','Enseigne et marque']],thumb:'hero.jpg'},
 {k:'aveline',n:'AVELINE',st:['p-wip','Finaliste'],t:"Aveline est le prénom ancien d'une variété de noisette : une douceur, une origine, une élégance. Une maison de pain et de pâtisserie françaises installée à Riyad, du petit-déjeuner à la fermeture. Univers botanique : arche blanche, vert sauge et laiton.",sl:"Every morning, beautifully baked.",ids:['c9b8e5e16d0c6a24486a1a79e4ac73b4','23643f7734a53ca5f703e3b6fc59221a','680ab017eed844fed5085a04617276e8']},
 {k:'noisette',n:'NOISETTE',st:['p-wip','Finaliste'],t:"Noisette, c'est la couleur du beurre noisette et le goût de la croûte dorée. Une boulangerie-café française chaleureuse, caramel et crème. Le « o » en noisette fendue, bois et kraft.",sl:"Golden, the way it should be.",ids:['ce224c21f4c8b8856a3dae28c2898869','94ff2ac742156290e4ee2a897265597b','ef67585f29ae78b4baa5ae50733f8972']},
 {k:'otto',n:'OTTO',st:['p-wip','Finaliste'],t:"Otto se lit à l'endroit comme à l'envers : un nom symétrique, pensé pour l'enseigne bilingue, de gauche à droite comme de droite à gauche. Une boulangerie contemporaine, nette et architecturale. Carré de lettres OT / TO. Risque à tester à l'oral : « auto » en arabe.",sl:"Baked with patience. Same love, both ways.",ids:['eb79b52ebd7d34f4137beb8533bcd4df','1fdd6caaabd9ed8971edc2e3ac855bb3','20e767daa77132982d5e713d7b91f43b']},
-{k:'bonbec',n:'BONBEC',st:['p-wip','Finaliste'],t:"« Avoir bon bec » : aimer bien manger. La boulangerie joyeuse et accessible, rouge brique et kraft, petit bec d'oiseau dans le B. Risque : fait penser à une confiserie.",sl:"Made for food lovers.",ids:['ce8b208baf40db5265023cff0eb415ce','448fc2e8202810af58d5d4164206ff88','81223a3baa03566ddd9fc0cee3ebb5f4']}];
+{k:'bonbec',n:'BONBEC',st:['p-wip','Finaliste'],t:"« Avoir bon bec » : aimer bien manger. La boulangerie joyeuse et accessible, rouge brique et kraft, petit bec d'oiseau dans le B. Risque : fait penser à une confiserie.",sl:"Made for food lovers.",ids:['ce8b208baf40db5265023cff0eb415ce','448fc2e8202810af58d5d4164206ff88','81223a3baa03566ddd9fc0cee3ebb5f4']},
+{k:'levoria',n:'LEVORIA',choc:1,st:['p-wip','En construction'],t:"Maison de chocolat haut de gamme, couverture Valrhona. Lancement autour des coffrets du Ramadan : huit recettes, trois boxes et une offre entreprise. Rose poudré, cacao et or. Les visuels sont générés, à remplacer plus tard par de vraies photos.",sl:"",logo:'logo-or.svg',pics:[['dark-box.jpg','Coffret cacao, ruban rose'],['rose-box.jpg','Coffret rose, ruban chocolat'],['drawer-box.jpg','Coffret à tiroirs'],['ramadan.jpg','Coffret Ramadan'],['box16.jpg','Box de seize chocolats'],['boudoir.jpg','Ambiance boudoir'],['dattes-safran.jpg','Dattes et safran'],['amande.jpg','Datte à l’amande'],['safran.jpg','Ganache safran'],['assortiment.jpg','Assortiment'],['iftar.jpg','Table d’iftar'],['mains.jpg','Le cadeau']],thumb:'thumb.jpg'}];
 const LAB=['Ambiance et façade','La marque','Packaging'];
-document.getElementById('nomcards').innerHTML=NOMS.map(x=>`<a class="card nomc" href="#nom-${x.k}">${x.ids?`<img src="docs/brandbook-${x.k}/img/${x.ids[0]}.jpg" alt="" loading="lazy">`:''}<div><h3>${x.n}</h3><p>${x.t.split('. ')[0]}.</p><span class="pill ${x.st[0]}">${x.st[1]}</span></div></a>`).join('');
+document.getElementById('nomcards').innerHTML=NOMS.filter(x=>!x.choc).map(x=>`<a class="card nomc" href="#nom-${x.k}">${x.ids?`<img src="docs/brandbook-${x.k}/img/${x.ids[0]}.jpg" alt="" loading="lazy">`:x.thumb?`<img src="docs/brandbook-${x.k}/img/${x.thumb}" alt="" loading="lazy">`:''}<div><h3>${x.n}</h3><p>${x.t.split('. ')[0]}.</p><span class="pill ${x.st[0]}">${x.st[1]}</span></div></a>`).join('');
 const mainEl=document.querySelector('main');
 NOMS.forEach(x=>{const sec=document.createElement('section');sec.id='nom-'+x.k;sec.hidden=true;const base='docs/brandbook-'+x.k+'/';
-sec.innerHTML=`<a class="crumb" href="#noms">← Noms de bakery</a><div class="eyebrow" style="margin-top:10px">Marques</div><h1>${x.n}</h1><span class="pill ${x.st[0]}">${x.st[1]}</span>`+
-(x.ids?`<img class="nhero" src="${base}img/${x.ids[0]}.jpg" alt="${x.n}">`:'')+
+const crumb=x.choc?['#chocolat','← Projets chocolat','Projet chocolat']:['#noms','← Noms de bakery','Marques'];
+const lg=x.logo?`<div class="lgo ${/light/.test(x.logo)?'lgl':''}"><img src="${base}img/${x.logo}" alt="Logo ${x.n}"></div>`:'';
+const hero=x.ids?`<img class="nhero" src="${base}img/${x.ids[0]}.jpg" alt="${x.n}">`:(x.pics?`<img class="nhero" src="${base}img/${x.pics[0][0]}" alt="${x.n}">`:'');
+sec.innerHTML=`<a class="crumb" href="${crumb[0]}">${crumb[1]}</a><div class="eyebrow" style="margin-top:10px">${crumb[2]}</div><h1>${x.n}</h1><span class="pill ${x.st[0]}">${x.st[1]}</span>`+hero+lg+
 `<p class="lead">${x.t}</p>`+(x.sl?`<div class="slog">« ${x.sl} »</div><div class="ph" style="margin-top:6px">Slogan en anglais, avec sa version arabe à valider par un locuteur natif.</div>`:'')+
 (x.ids?`<h2>Brand book</h2><a class="bk" href="${base}" target="_blank" rel="noopener">Ouvrir le brand book complet →</a><h2>Photos et visuels</h2><div class="gal">${x.ids.map((id,i)=>`<a href="${base}img/${id}.jpg" target="_blank" rel="noopener"><img src="${base}img/${id}.jpg" alt="${LAB[i]}" loading="lazy"><span>${LAB[i]}</span></a>`).join('')}</div>`:'')+
-(x.docs?`<h2>Site et documents</h2><div class="list">${x.docs.map(d=>`<a class="row" href="${d[1]}" target="_blank" rel="noopener"><div><b>${d[0]}</b></div><span class="go">Consulter</span></a>`).join('')}</div>`:'');
+(x.pics?`<h2>Photos et visuels</h2><div class="gal">${x.pics.slice(1).map(p=>`<a href="${base}img/${p[0]}" target="_blank" rel="noopener"><img src="${base}img/${p[0]}" alt="${p[1]}" loading="lazy"><span>${p[1]}</span></a>`).join('')}</div>`:'')+
+(x.docs&&x.docs.length?`<h2>Site et documents</h2><div class="list">${x.docs.map(d=>`<a class="row" href="${d[1]}" target="_blank" rel="noopener"><div><b>${d[0]}</b></div><span class="go">Consulter</span></a>`).join('')}</div>`:'');
 mainEl.appendChild(sec)});
 const WHO=[['Abdelhafid','Abdelhafid Arbi','AA'],['Turki','Turki','T'],['Salah','Salah','S']];
 function whoR(){document.getElementById('who').innerHTML=`<button type="button" class="btn" data-w="partner">${TX[LG].go}<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14m0 0l-5-5m5 5l-5 5"/></svg></button>`}
@@ -666,7 +673,7 @@ const thm=()=>{try{const t=localStorage.getItem('npb_th');return t==='light'||t=
 function thmR(){const b=document.getElementById('thm');if(!b)return;const t=thm();b.innerHTML=`<svg class="i" viewBox="0 0 24 24">${THI[t]}</svg>`;b.setAttribute('aria-label',THL[LG][t]);b.title=THL[LG][t]}
 document.getElementById('thm').onclick=()=>{const n={auto:'light',light:'dark',dark:'auto'}[thm()];try{n==='auto'?localStorage.removeItem('npb_th'):localStorage.setItem('npb_th',n)}catch(_){}
 if(n==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',n);thmR()};
-document.getElementById('back').onclick=()=>{if(HS.length>1)history.back();else location.hash=CUR&&CUR.startsWith('nom-')?'#noms':(MORE.includes(CUR)?'#plus':'#accueil')};
+document.getElementById('back').onclick=()=>{if(HS.length>1)history.back();else location.hash=CUR==='nom-levoria'?'#chocolat':CUR&&CUR.startsWith('nom-')?'#noms':(MORE.includes(CUR)?'#plus':'#accueil')};
 
 const GD=[['g',{fr:'Cadrage',en:'Foundations',ar:'التأسيس'}],
 ['t','12-21','01-08',{fr:'Valider le scénario de cuisine et le site du flagship',en:'Validate the kitchen scenario and the flagship site',ar:'اعتماد سيناريو المطبخ وموقع المتجر الرئيسي'}],
