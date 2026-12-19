@@ -211,6 +211,9 @@ main{padding-bottom:calc(var(--bar) + 60px + env(safe-area-inset-bottom,0px))}
 .pxh{font:600 15px var(--serif);margin:22px 0 8px}.pxt td.n{white-space:nowrap}.gpi{width:92px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:500 14px var(--sans)}.gpi:focus{outline:2px solid var(--copper);outline-offset:1px}
 .gc b{display:block}.gok{color:var(--ok)}.gwr{color:var(--warn)}.gl2{display:block;font-size:11px;color:var(--mute)}.gmute{color:var(--mute)}
 .sbbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0;font-size:13px}.sbbar select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:500 14px var(--sans)}
+.afeat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:18px 0 6px}.afeat .tile{background:linear-gradient(135deg,color-mix(in srgb,var(--copper) 10%,var(--panel)),var(--panel))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}.chip2{padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--fg);text-decoration:none;font-size:13.5px;font-weight:500}.chip2:hover{border-color:var(--copper)}
+.todo label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;width:100%}.todo input.urgc{width:20px;height:20px;margin-top:1px;accent-color:var(--copper);flex:none}.todo li.dn2 span{color:var(--mute);text-decoration:line-through}.todo li.dn2 em{text-decoration:none;display:inline-block}
 </style><style>
 header.top .logo.mk{width:34px;height:34px;border-radius:8px;object-fit:cover;background:var(--petrol)}
 .who{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:6px 0 14px}
@@ -310,14 +313,12 @@ header.top .logo.mk{width:34px;height:34px;border-radius:8px;object-fit:cover;ba
 <div class="eyebrow" id="aEy"></div>
 <h1 id="hello">Salam alaikum</h1>
 <p class="lead"><span id="aLead"></span> <a href="#bienvenue" id="chg" hidden style="color:var(--copper);font-weight:600;text-decoration:none"></a></p>
+<h2 id="aUrgT"></h2>
+<div class="sbbar"></div>
+<ul class="todo" id="urg"></ul>
+<div class="afeat" id="afeat"></div>
 <h2 id="aRub"></h2>
-<div class="grid" id="tiles"></div>
-<h2 id="aNext"></h2>
-<ul class="todo">
-<li><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>Valider le scénario d'aménagement de la cuisine centrale.</span></li>
-<li><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>Choisir le site du flagship parmi les trois premiers.</span></li>
-<li><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>Rassembler les contrats et le cadre légal.</span></li>
-</ul>
+<div id="tiles"></div>
 </section>
 
 <section id="scenario" hidden>
@@ -545,11 +546,19 @@ gey:'Planning',gt:'From start-up to opening',gl:'The central kitchen starts work
 ar:{sal:'السلام عليكم ورحمة الله',ey:'أهلاً وسهلاً',p:'أهلاً بشركائي الكرام في مساحة مشروعنا. نبنيه معاً، ويتابع كل واحد منا التقدم هنا في مكان واحد.',who:'من أنت؟',go:'الدخول إلى التطبيق',par:'شريك',inst:'تثبيت التطبيق',ios:'على الآيفون: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».',hello:'السلام عليكم',aey:'فضاء الشركاء',lead:'هذا تقدّم المشروع. اضغط على أي قسم لفتحه.',chg:'تغيير الشريك',rub:'الأقسام',next:'الخطوات القادمة',sub:'فضاء الشركاء',more:'المزيد',open:'فتح',
 gey:'الجدول الزمني',gt:'من الانطلاق إلى الافتتاح',gl:'ينطلق عمل المطبخ المركزي نهاية يناير 2027، ويُفتتح أول متجر رئيسي في 1 أبريل 2027.',gn:'مخطط أولي نحسّنه معاً. نقطة انتباه: خمسة أسابيع للأشغال في المتجر الرئيسي مدة ضيقة، نؤكدها فور اختيار الموقع.',today:'اليوم',mon:['يناير','فبراير','مارس','أبريل','مايو']}};
 const WA={Abdelhafid:'عبد الحفيظ عربي',Turki:'تركي',Salah:'صلاح'};
+let TD={};try{TD=JSON.parse(localStorage.getItem('npb_td')||'{}')}catch(_){}
+const UR=[['u1',{fr:'Confirmer le loyer de la Central Kitchen',en:'Confirm the Central Kitchen rent',ar:'تأكيد إيجار المطبخ المركزي'}],['u2',{fr:'Recevoir l’offre officielle de partenariat',en:'Receive the official partnership offer',ar:'استلام عرض الشراكة الرسمي'}],['u3',{fr:'Saisir les prix du groupe de l’hôtel',en:'Enter the hotel group’s prices',ar:'إدخال أسعار مجموعة الفندق'}],['u4',{fr:'Cocher l’inventaire : équipements disponibles et manquants',en:'Tick the inventory: equipment available and missing',ar:'تعليم الجرد: المعدات المتوفرة والناقصة'}],['u5',{fr:'Valider le scénario d’aménagement de la Central Kitchen',en:'Validate the Central Kitchen layout scenario',ar:'اعتماد سيناريو تجهيز المطبخ المركزي'}],['u6',{fr:'Choisir le site du flagship parmi les trois',en:'Choose the flagship site among the three',ar:'اختيار موقع المتجر الرئيسي من بين الثلاثة'}]];
+const UT={fr:['À faire en urgence','Tout le dossier','fait'],en:['Urgent to do','The whole file','done'],ar:['عاجل: المطلوب الآن','كل الملف','تم']};
+function urgR(){try{const T=UT[LG];document.getElementById('aUrgT').textContent=T[0];document.getElementById('aRub').textContent=T[1];
+document.getElementById('urg').innerHTML=UR.map(([id,t])=>{const on=!!TD[id],w=REM['td:'+id];return `<li class="${on?'dn2':''}"><label><input type="checkbox" class="urgc" data-id="${id}" ${on?'checked':''}><span>${t[LG]}${on&&w?` <em class="inos">· ${T[2]} ${w.who}</em>`:''}</span></label></li>`}).join('')}catch(_){}}
+document.addEventListener('change',e=>{const c=e.target.closest('.urgc');if(!c)return;const id=c.dataset.id;if(c.checked)TD[id]=1;else delete TD[id];try{localStorage.setItem('npb_td',JSON.stringify(TD))}catch(_){}sbPush('td:'+id,c.checked?1:null);urgR()});
 function nav(){const q=(i)=>tr(i);
 document.getElementById('side').innerHTML=S.map(s=>`<a href="#${s[0]}" data-id="${s[0]}">${ic(s[0])}${s[0]==='accueil'?TL[LG][0]:q(s[0])[0]}</a>`).join('');
 document.getElementById('tabs').innerHTML=TABS.map((t,i)=>`<a href="#${t[0]}" data-tab="${t[0]}">${ic(t[0])}<span>${TL[LG][i]}</span></a>`).join('');
-document.getElementById('tiles').innerHTML=S.slice(1).map(([id])=>{const[t,d,c,l]=q(id);return `<a class="tile" href="#${id}"><span class="ic">${ic(id)}</span><b>${t}</b><p>${d}</p><span class="pill ${c}">${l}</span></a>`}).join('');
 const PG={fr:['Projet','Chiffres','Juridique','Idées et marque'],en:['Project','Figures','Legal','Ideas and brand'],ar:['المشروع','الأرقام','القانون','الأفكار والعلامة']},PGI=[['resume','equipe','ecosysteme','attentes','gantt','rh'],['ca','capex','inventaire','prix'],['legal','contrats'],['b2b','apps','chocolat','noms']];
+document.getElementById('afeat').innerHTML=['attentes','resume'].map(id=>{const[t,d]=q(id);return `<a class="tile mt" href="#${id}"><span class="ic">${ic(id)}</span><b>${t}</b><p>${d}</p><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>`}).join('');
+document.getElementById('tiles').innerHTML=PGI.map((g,k)=>`<div class="mg">${PG[LG][k]}</div><div class="chips">`+g.map(id=>`<a class="chip2" href="#${id}">${q(id)[0]}</a>`).join('')+`</div>`).join('');
+urgR();
 document.getElementById('more').innerHTML=PGI.map((g,k)=>`<div class="mg">${PG[LG][k]}</div><div class="mgrid">`+g.map(id=>{const[t,d]=q(id);return `<a class="tile mt" href="#${id}"><span class="ic">${ic(id)}</span><b>${t}</b><p>${d}</p><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>`}).join('')+`</div>`).join('');
 const BK={fr:'Retour',en:'Back',ar:'رجوع'};document.getElementById('back').setAttribute('aria-label',BK[LG]);thmR()}
 for(const k in DOCS){document.getElementById('docs-'+k).innerHTML=DOCS[k].map(x=>`<a class="row" href="${x.u}" target="_blank" rel="noopener"><div><b>${x.t}</b><span class="d">${x.d}</span></div><span class="go">Consulter</span></a>`).join('')}
@@ -1055,14 +1064,14 @@ let SWHO='';try{SWHO=localStorage.getItem('npb_who')||''}catch(_){}
 let REM={},SBOK=null;
 const sbH={apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'};
 async function sbPull(){try{const r=await fetch(SBU+'?select=k,v,who,updated_at',{headers:sbH});if(!r.ok)throw 0;const a=await r.json();REM={};a.forEach(x=>REM[x.k]=x);SBOK=true;
-HV={};GP={};a.forEach(x=>{if(x.k.startsWith('inv:'))HV[x.k.slice(4)]=1;else if(x.k.startsWith('gp:'))GP[x.k.slice(3)]=x.v});
-try{localStorage.setItem('npb_inv',JSON.stringify(HV));localStorage.setItem('npb_gp',JSON.stringify(GP))}catch(_){}
-const a2=document.activeElement;if(!(a2&&a2.classList&&a2.classList.contains('gpi'))){if(CUR==='inventaire')inventaire();if(CUR==='prix')prix()}}catch(_){SBOK=false}sbBar()}
+HV={};GP={};TD={};a.forEach(x=>{if(x.k.startsWith('td:'))TD[x.k.slice(3)]=1;else if(x.k.startsWith('inv:'))HV[x.k.slice(4)]=1;else if(x.k.startsWith('gp:'))GP[x.k.slice(3)]=x.v});
+try{localStorage.setItem('npb_inv',JSON.stringify(HV));localStorage.setItem('npb_gp',JSON.stringify(GP));localStorage.setItem('npb_td',JSON.stringify(TD))}catch(_){}
+const a2=document.activeElement;if(!(a2&&a2.classList&&a2.classList.contains('gpi'))){if(CUR==='inventaire')inventaire();if(CUR==='prix')prix();if(CUR==='accueil')urgR()}}catch(_){SBOK=false}sbBar()}
 async function sbPush(k,v){if(!SWHO){return}try{if(v==null||v===''){await fetch(SBU+'?k=eq.'+encodeURIComponent(k),{method:'DELETE',headers:sbH});delete REM[k]}else{await fetch(SBU+'?on_conflict=k',{method:'POST',headers:{...sbH,Prefer:'resolution=merge-duplicates'},body:JSON.stringify({k,v:String(v),who:SWHO,updated_at:new Date().toISOString()})});REM[k]={k,v:String(v),who:SWHO}}SBOK=true}catch(_){SBOK=false}sbBar()}
 function sbBar(){document.querySelectorAll('.sbbar').forEach(el=>{const L={fr:['Qui es-tu ?','Choisis ton prénom pour partager','Partagé entre les trois partenaires','Hors ligne : enregistré sur cet appareil'],en:['Who are you?','Pick your name to share','Shared between the three partners','Offline: saved on this device'],ar:['من أنت؟','اختر اسمك للمشاركة','مشترك بين الشركاء الثلاثة','دون اتصال: محفوظ على هذا الجهاز']}[LG];
 el.innerHTML=`<label>${L[0]} <select class="sbwho"><option value="">–</option>${['Abdelhafid','Turki','Salah'].map(n=>`<option ${n===SWHO?'selected':''}>${n}</option>`).join('')}</select></label><span class="${SBOK===false||!SWHO?'gwr':'gok'}">${!SWHO?L[1]:SBOK===false?L[3]:L[2]}</span>`})}
-document.addEventListener('change',e=>{const w=e.target.closest('.sbwho');if(!w)return;SWHO=w.value;try{localStorage.setItem('npb_who',SWHO)}catch(_){}sbBar();if(SWHO){Object.keys(HV).forEach(n=>{if(HV[n]&&!REM['inv:'+n])sbPush('inv:'+n,1)});Object.keys(GP).forEach(n=>{if(GP[n]&&!REM['gp:'+n])sbPush('gp:'+n,GP[n])})}});
-sbPull();setInterval(()=>{if(!document.hidden&&(CUR==='inventaire'||CUR==='prix'))sbPull()},15000);
+document.addEventListener('change',e=>{const w=e.target.closest('.sbwho');if(!w)return;SWHO=w.value;try{localStorage.setItem('npb_who',SWHO)}catch(_){}sbBar();if(SWHO){Object.keys(HV).forEach(n=>{if(HV[n]&&!REM['inv:'+n])sbPush('inv:'+n,1)});Object.keys(GP).forEach(n=>{if(GP[n]&&!REM['gp:'+n])sbPush('gp:'+n,GP[n])});Object.keys(TD).forEach(n=>{if(!REM['td:'+n])sbPush('td:'+n,1)})}});
+sbPull();setInterval(()=>{if(!document.hidden&&(CUR==='inventaire'||CUR==='prix'||CUR==='accueil'))sbPull()},15000);
 function cvSl(k,v){CV[k]=+v;const sc=window.scrollY;try{planR();capex();resume()}catch(_){}window.scrollTo(0,sc)}
 function planR(){const T=document.getElementById('planBody');if(!T)return;const R=Math.round,f=fm;
 const P0=payroll(RR,CV.ext)-CV.coo*COOP,Pc=P0+COOP,P1=payroll(RR.filter(r=>r[0]!=='g3'),CV.ext)-CV.coo*COOP;
@@ -1136,7 +1145,7 @@ function trAll(){trTree(document.body)}
 new MutationObserver(ms=>{if(LG==='fr')return;ms.forEach(m=>m.addedNodes.forEach(trTree))}).observe(document.body,{childList:true,subtree:true});
 function applyLang(){const T=TX[LG];document.documentElement.lang=LG;document.documentElement.dir=LG==='ar'?'rtl':'ltr';document.body.classList.toggle('ar',LG==='ar');
 const set=(i,v)=>{const e=document.getElementById(i);if(e)e.textContent=v};
-set('wSal',T.sal);set('wEy',T.ey);set('wP',T.p);set('wWho',T.who);set('wInst',T.inst);set('ios',T.ios);set('aEy',T.aey);set('aLead',T.lead);set('chg',T.chg);set('aRub',T.rub);set('aNext',T.next);
+set('wSal',T.sal);set('wEy',T.ey);set('wP',T.p);set('wWho',T.who);set('wInst',T.inst);set('ios',T.ios);set('aEy',T.aey);set('aLead',T.lead);set('chg',T.chg);
 set('gEy',T.gey);set('gT',T.gt);set('gL',T.gl);set('gN',T.gn);
 document.querySelectorAll('.lgsw').forEach(e=>e.innerHTML=[['fr','FR'],['en','EN'],['ar','عربي']].map(([k,l])=>`<button type="button" data-lg="${k}" aria-pressed="${k===LG}">${l}</button>`).join(''));
 nav();whoR();gantt();rh();ca();apps();capex();resume();finds();equipe();ecosysteme();planR();inventaire();prix();if(typeof route==='function')route();trAll()}
