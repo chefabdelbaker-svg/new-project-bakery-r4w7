@@ -48,7 +48,14 @@ open:['Ouvert','Open','مفتوح'],hours:['Horaires','Hours','الساعات'],
 locked:['Cet écran n’est pas ouvert à votre rôle.','This screen is not available for your role.','هذه الشاشة غير متاحة لدورك.'],
 sites_n:['Les deux sites du projet. Touchez le sélecteur en haut pour changer de site.','The two sites of the project. Use the selector at the top to switch.','موقعا المشروع. استخدم المحدد في الأعلى للتبديل.'],
 days:[['Sam','Dim','Lun','Mar','Mer','Jeu','Ven'],['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],['سبت','أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة']],
-sar:['SAR','SAR','ر.س']
+sar:['SAR','SAR','ر.س'],as:['Voir en tant que','View as','عرض كـ'],me:['Moi','Me','أنا'],quick:['Saisie rapide','Quick entry','إدخال سريع'],q1:['Déclarer une perte','Log waste','تسجيل هدر'],q2:['Compter un stock','Count stock','جرد مخزون'],q3:['Voir le pointage','See clock-in','عرض الحضور'],
+bism:['Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux','In the name of Allah, the Most Gracious, the Most Merciful','بسم الله الرحمن الرحيم'],welcome:['Bienvenue chez New Project Management','Welcome to New Project Management','مرحباً بكم في New Project Management'],trio:['Du fournil à la vitrine · Une équipe · Un seul tableau de bord','From bakehouse to shopfront · One team · One dashboard','من المخبز إلى الواجهة · فريق واحد · لوحة واحدة'],
+v0:['« Avec la difficulté vient la facilité. »','“With hardship comes ease.”','«مع العسر يسراً»'],vs0:['Sourate Ash-Sharh, 94:5','Surah Ash-Sharh, 94:5','سورة الشرح، 94:5'],vm0:['Chaque étape difficile du lancement nous rapproche de l’ouverture.','Every hard step of the launch brings us closer to opening day.','كل خطوة صعبة في الانطلاق تقرّبنا من يوم الافتتاح.'],
+v1:['« Et dis : Seigneur, accrois ma science. »','“And say: My Lord, increase me in knowledge.”','«وقل ربّ زدني علماً»'],vs1:['Sourate Ta-Ha, 20:114','Surah Ta-Ha, 20:114','سورة طه، 20:114'],vm1:['Nous apprenons chaque jour, ensemble, pour bien servir nos clients.','We learn every day, together, to serve our guests well.','نتعلّم كل يوم معاً لنخدم عملاءنا على أفضل وجه.'],
+tap:['Toucher pour continuer','Tap to continue','المس للمتابعة'],pick:['Choisis ton profil','Choose your profile','اختر ملفك'],touch:['Touche un visage','Tap a face','المس وجهاً'],g0:['Tous','All','الكل'],vw1:['Roue','Wheel','عجلة'],vw2:['Cartes','Cards','بطاقات'],
+hero_o:['{a} en retard · {b} stocks sous le minimum · {c} commande B2B à valider','{a} late · {b} items below minimum · {c} B2B order to approve','{a} متأخرون · {b} أصناف دون الحد · {c} طلب شركات للموافقة'],
+alert_t:['Nouveaux signalements du matin','New reports this morning','بلاغات الصباح'],alert_s:['Four à sole n°2 : température instable · Rahim','Deck oven no. 2: unstable temperature · Rahim','فرن رقم 2: حرارة غير مستقرة · رحيم'],alert_u:['1 urgent','1 urgent','1 عاجل'],
+late:['Retards du pointage','Late clock-ins','تأخر الحضور'],relaunch:['Relancer tous','Remind all','تذكير الجميع'],reminded:['Rappels envoyés (exemple)','Reminders sent (example)','تم إرسال التذكيرات (مثال)'],all:['Tout voir ›','See all ›','عرض الكل ›']
 };
 function t(k,v){var a=T[k];if(!a)return k;var s=a[X()];if(v)for(var i in v)s=s.replace('{'+i+'}',v[i]);return s}
 function nf(n){return Math.round(n).toLocaleString(LG==='ar'?'ar-SA':'fr-FR').replace(/\u202f|\u00a0/g,' ')}
@@ -64,8 +71,8 @@ var SALES7=[14200,15800,13900,17300,16600,21100,18420];
 var TOPS=[['Croissant','Croissant','كرواسون',412],['Pain au levain','Sourdough','خبز العجين المخمر',146],['Café latte','Latte','لاتيه',131],['Pain au chocolat','Pain au chocolat','بان أو شوكولا',118],['Sandwich du jour','Sandwich of the day','ساندويتش اليوم',64]];
 var MARG=[['Croissant','Croissant','كرواسون',9,2.3],['Pain au chocolat','Pain au chocolat','بان أو شوكولا',11,3.1],['Pain au levain','Sourdough','خبز العجين المخمر',18,4.2],['Baguette tradition','Traditional baguette','باغيت تقليدي',6,1.2],['Cookie','Cookie','كوكي',10,2.6],['Café latte','Latte','لاتيه',16,3.4],['Sandwich du jour','Sandwich of the day','ساندويتش اليوم',28,9.8],['Box chocolat','Chocolate box','علبة شوكولا',85,31]];
 /* ---------- état ---------- */
-var S={user:null,site:'ck',sel:null,clock:false,tasks:{},ordered:false,closed:false,prod:JSON.parse(JSON.stringify(PROD)),stock:JSON.parse(JSON.stringify(STOCK)),waste:JSON.parse(JSON.stringify(WASTE))};
-var IC={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',prod:'<path d="M7 14a4 4 0 112-7.7A4 4 0 0116 6.3 4 4 0 117 14zM7 14v6h10v-6"/>',stock:'<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>',sales:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',team:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M17 14.5c2.4 0 4 1.8 4 4.5"/>',costs:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',store:'<path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M9 20v-6h6v6"/>',check:'<path d="M5 12l5 5 9-10"/>'};
+var S={splash:true,real:null,real_id:null,fab:false,user:null,site:'ck',sel:null,clock:false,tasks:{},ordered:false,closed:false,prod:JSON.parse(JSON.stringify(PROD)),stock:JSON.parse(JSON.stringify(STOCK)),waste:JSON.parse(JSON.stringify(WASTE))};
+var IC={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',prod:'<path d="M7 14a4 4 0 112-7.7A4 4 0 0116 6.3 4 4 0 117 14zM7 14v6h10v-6"/>',stock:'<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>',sales:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',team:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M17 14.5c2.4 0 4 1.8 4 4.5"/>',costs:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',store:'<path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M9 20v-6h6v6"/>',check:'<path d="M5 12l5 5 9-10"/>',moon:'<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>',bell:'<path d="M6 17V11a6 6 0 1112 0v6l1.5 2h-15zM10 21h4"/>',wrench:'<path d="M14.7 6.3a4 4 0 005 5L21 13l-8 8-4-4 8-8zM3 21l4-4"/>',out:'<path d="M10 4H5v16h5M16 8l4 4-4 4M20 12H9"/>'};
 function ic(n){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','ico');s.setAttribute('aria-hidden','true');s.innerHTML=IC[n]||'';return s}
 var MODS=[{k:'home',ic:'home',l:'m_home',r:'omk',subs:[['day','s_day']]},{k:'prod',ic:'prod',l:'m_prod',r:'omk',subs:[['day','s_day'],['waste','s_waste']]},{k:'stock',ic:'stock',l:'m_stock',r:'om',subs:[['inv','s_inv'],['ord','s_ord']]},{k:'sales',ic:'sales',l:'m_sales',r:'o',subs:[['day','s_day'],['week','s_week']]},{k:'team',ic:'team',l:'m_team',r:'omk',subs:[['staff','s_staff'],['att','s_att'],['plan','s_plan'],['pay','s_pay']]},{k:'costs',ic:'costs',l:'m_costs',r:'o',subs:[['margins','m_costs']]},{k:'set',ic:'set',l:'m_set',r:'omk',subs:[['disp','s_disp'],['shops','s_shops'],['acc','s_acc']]}];
 function role(){return S.user?S.user[2]:null}
@@ -89,7 +96,10 @@ function head(title,sub){return h('div',{class:'hd'},h('h1',{text:title}),sub?h(
 function prodDone(){var a=S.prod[S.site];return[a.reduce(function(x,r){return x+r[4]},0),a.reduce(function(x,r){return x+r[3]},0)]}
 function screenHome(){var r=role(),hr=new Date().getHours(),g=hr<12?'hi1':hr<18?'hi2':'hi3',d=prodDone(),pp=pct(d[0],d[1]),n=S.clock||r!=='k'?17:16,sales=SALES7[6],tgt=23700;
 var c=h('div',{});var msg=r==='o'?t('sum_o',{p:pct(sales,tgt),n:17}):r==='m'?t('sum_m',{p:pp,n:site().id==='ck'?9:8}):t('sum_k');
-c.appendChild(h('div',{class:'hello'},h('h1',{text:t(g)+', '+S.user[1]}),h('p',{text:msg})));
+var hl=r==='o'?t('hero_o',{a:2,b:lowN(),c:1}):msg;
+c.appendChild(h('div',{class:'hero'},h('img',{class:'hl',src:'../../mark.png',alt:''}),h('small',{text:'NEW PROJECT BAKERY · '+nm(site().n).toUpperCase()}),h('h1',{text:t(g)+', '+S.user[1]}),h('em',{text:S.user[3][X()]}),h('p',{text:hl}),h('i',{class:'grad'})));
+if(r!=='k'){c.appendChild(h('a',{class:'alr',href:'#team-att'},ic('wrench'),h('div',{},h('b',{text:t('alert_t')+' · ⚠ '+t('alert_u')}),h('small',{text:t('alert_s')})),h('span',{text:'›'})));
+ c.appendChild(h('div',{class:'card',style:'margin-bottom:14px'},h('div',{class:'cth'},h('h3',{text:t('late')}),h('a',{class:'btn sm',href:'#team-att',text:t('all')})),h('div',{class:'chp'},['Rahim','Yousef'].map(function(n){return h('span',{class:'lt'},ic('bell'),n,h('b',{text:n==='Rahim'?'12':'25'}))}),h('button',{class:'btn pri sm',type:'button',onclick:function(){toast(t('reminded'))},text:t('relaunch')}))))}
 if(r==='k')return c.appendChild(kitchenHome())&&c;
 var avg=SALES7.slice(0,6).reduce(function(a,b){return a+b},0)/6,diff=Math.round((sales/avg-1)*100);
 if(r==='o')c.appendChild(h('div',{class:'grid g4'},fig(t('k_sales'),nf(sales)+' '+t('sar'),(diff>=0?'▲ +':'▼ ')+diff+' % '+t('vs'),diff>=0?'up':'dn'),fig(t('k_target'),nf(tgt)+' '+t('sar'),pct(sales,tgt)+' %'),fig(t('k_margin'),'61 %','▲ +2 pts','up'),fig(t('k_team'),'17 / 22',null)));
@@ -135,19 +145,63 @@ if(s==='shops'){c.appendChild(h('p',{style:'color:var(--mute)',text:t('sites_n')
 c.appendChild(h('div',{class:'card'},h('p',{style:'margin:0 0 4px;color:var(--mute)',text:t('acc_t')}),h('h3',{text:S.user[1]+' · '+S.user[3][X()]}),h('div',{style:'margin-top:14px'},h('button',{class:'btn',type:'button',onclick:logout,text:t('logout')}))));return c}
 /* ---------- coque ---------- */
 function applyTheme(){var th=LS.g('npb_mth')||'a',r=document.documentElement;if(th==='a')r.removeAttribute('data-theme');else r.setAttribute('data-theme',th==='d'?'dark':'light');r.classList.toggle('kitchen',LS.g('npb_mk')==='1')}
-function logout(){S.user=null;S.sel=null;render()}
+function logout(){S.user=null;S.sel=null;S.splash=true;render()}
+function lowN(){return S.stock.filter(function(q){return q[3]<q[4]}).length}
+function badge(k){var n=k==='stock'?lowN():k==='prod'?(S.closed?0:2):k==='team'?2:0;return n?h('b',{class:'bdg',text:String(n)}):null}
+function clk(){var d=new Date();return d.toLocaleTimeString(LG==='ar'?'ar-SA':'fr-FR',{hour:'2-digit',minute:'2-digit'})}
+function utilBar(){
+ var th=LS.g('npb_mth')||'a';
+ var sel=null;
+ if(S.real==='o'){sel=h('select',{class:'who','aria-label':t('as'),onchange:function(e){var a=ACC.filter(function(z){return z[0]===e.target.value})[0];S.user=a;S.site=a[4];go('home','day');render()}},ACC.map(function(a){return h('option',{value:a[0],selected:a[0]===S.user[0]},(a[0]===S.real_id?t('me')+' (':'')+a[1]+(a[0]===S.real_id?')':''))}))}
+ return h('div',{class:'ut'},
+  h('div',{class:'clk'},h('b',{id:'clk',text:clk()}),h('small',{text:new Date().toLocaleDateString(LG==='ar'?'ar-SA':LG==='en'?'en-GB':'fr-FR',{weekday:'short',day:'numeric',month:'short'})})),
+  h('div',{class:'seg sm'},[['fr','FR'],['en','EN'],['ar','عربي']].map(function(l){return h('button',{type:'button','aria-pressed':String(LG===l[0]),text:l[1],onclick:function(){LG=l[0];LS.s('npb_lg',LG);render()}})})),
+  h('button',{class:'ib',type:'button','aria-label':t('theme'),onclick:function(){LS.s('npb_mth',th==='d'?'l':'d');applyTheme();render()}},ic('moon')),
+  h('button',{class:'ib',type:'button','aria-label':'Notifications',onclick:function(){go('home','day')}},ic('bell'),h('b',{class:'bdg',text:String(lowN()+3)})),
+  sel,
+  h('button',{class:'ib out',type:'button','aria-label':t('logout'),onclick:logout},ic('out')))}
+function fab(){var wrap=h('div',{});wrap.appendChild(h('button',{class:'fab',type:'button','aria-label':'+','aria-expanded':String(!!S.fab),onclick:function(){S.fab=!S.fab;render(true)},text:S.fab?'×':'+'}));
+ if(S.fab){var acts=[['q1','prod','waste'],['q2','stock','inv'],['q3','team','att']];wrap.appendChild(h('div',{class:'sheet',role:'dialog'},h('h3',{text:t('quick')}),acts.map(function(a){return h('a',{class:'row',href:'#'+a[1]+'-'+a[2],onclick:function(){S.fab=false}},h('b',{text:t(a[0])}),h('span',{text:'›'}))})))}
+ return wrap}
 function shell(){var rt=route(),m=rt.m,mods=MODS.filter(allowed);
 if(!allowed(m)){go(mods[0].k);return h('div')}
 var body;if(m.k==='home')body=screenHome();else if(m.k==='prod')body=screenProd(rt.s);else if(m.k==='stock')body=screenStock(rt.s);else if(m.k==='sales')body=screenSales(rt.s);else if(m.k==='team')body=screenTeam(rt.s);else if(m.k==='costs')body=screenCosts();else body=screenSet(rt.s);
-var side=h('aside',{class:'side'},h('div',{class:'lgo'},h('img',{src:'../../logo-dark.png',alt:'New Project'})),mods.map(function(x){var on=x.k===m.k;var subs=subsFor(x);return h('div',{},h('a',{class:'m'+(on?' on':''),href:'#'+x.k+'-'+(subs[0]?subs[0][0]:'')},ic(x.ic),t(x.l)),on&&subs.length>1?h('div',{class:'sub'},subs.map(function(s){return h('a',{href:'#'+x.k+'-'+s[0],class:s[0]===rt.s?'on':'',text:t(s[1])})})):null)}),h('div',{class:'foot'},h('a',{href:'../../',text:t('back')})));
 var sh=site(),many=role()!=='k';
-var top=h('header',{class:'top'},h('div',{class:'mk'},h('img',{src:'../../mark.png',alt:''})),h('button',{class:'shopb',type:'button',disabled:!many,onclick:function(){S.site=S.site==='ck'?'fl':'ck';render()}},ic('store'),h('span',{},h('b',{text:nm(sh.n)}),h('small',{},h('i',{class:'dot'}),t('open')+' · '+sh.hr))),h('button',{class:'usr',type:'button',onclick:function(){go('set','acc')}},h('i',{text:S.user[1].replace(/^Chef /,'').charAt(0)}),h('span',{},h('b',{text:S.user[1]}),h('small',{text:S.user[3][X()]}))));
-var bot=h('nav',{class:'bot'},mods.slice(0,5).map(function(x){return h('a',{href:'#'+x.k+'-'+(subsFor(x)[0]||[''])[0],class:x.k===m.k?'on':''},ic(x.ic),h('span',{text:t(x.l)}))}));
-var mn=h('main',{},body);
-return h('div',{class:'shell'},side,h('div',{},h('div',{class:'demo',text:t('demo')}),top,mn),bot)}
-function login(){var g=function(r,k){return h('div',{class:'acc-g'},h('span',{text:t(k)}),h('div',{class:'acc-l'},ACC.filter(function(a){return a[2]===r}).map(function(a){return h('button',{class:'acc'+(S.sel===a[0]?' on':''),type:'button',onclick:function(){S.sel=a[0];render()}},h('i',{text:a[1].replace(/^Chef /,'').charAt(0)}),h('b',{text:a[1]}),h('em',{text:a[3][X()]}))})))};
-return h('div',{class:'lg'},h('div',{class:'lg1'},h('img',{src:'../../logo-dark.png',alt:'New Project Bakery & Cafe'}),h('h1',{text:t('brand')}),h('p',{text:t('tag')}),h('ul',{},['f1','f2','f3','f4'].map(function(k){return h('li',{},ic('check'),t(k))}))),
-h('div',{class:'lg2'},h('a',{class:'back',href:'../../',text:t('back')}),h('h2',{text:t('lt')}),h('div',{class:'field'},h('label',{text:t('lc')}),h('div',{class:'code',text:S.sel?'••••••':'······'})),h('button',{class:'btn pri',type:'button',disabled:!S.sel,onclick:function(){var a=ACC.filter(function(x){return x[0]===S.sel})[0];S.user=a;S.site=a[4];location.hash='#home-day';render()},text:t('le')}),h('p',{style:'margin:6px 0 0;color:var(--mute);font-size:.88rem',text:t('lh')}),g('o','g1'),g('m','g2'),g('k','g3'),h('div',{class:'seg',style:'align-self:flex-start;margin-top:8px'},[['fr','FR'],['en','EN'],['ar','AR']].map(function(l){return h('button',{type:'button','aria-pressed':String(LG===l[0]),text:l[1],onclick:function(){LG=l[0];LS.s('npb_lg',LG);render()}})}))))}
+var top=h('header',{class:'tp'},
+ h('div',{class:'tp1'},h('div',{class:'bk'},h('img',{src:'../../mark.png',alt:''}),h('b',{text:t('brand')})),
+  h('button',{class:'shopb dk',type:'button',disabled:!many,onclick:function(){S.site=S.site==='ck'?'fl':'ck';render()}},ic('store'),h('span',{},h('b',{text:nm(sh.n)}),h('small',{},h('i',{class:'dot'}),t('open')+' · '+sh.hr))),
+  utilBar()),
+ h('nav',{class:'tabs2'},mods.map(function(x){var subs=subsFor(x);return h('a',{href:'#'+x.k+'-'+(subs[0]?subs[0][0]:''),class:x.k===m.k?'on':''},ic(x.ic),h('span',{text:t(x.l)}),badge(x.k))})));
+var bot=h('nav',{class:'bot'},mods.slice(0,5).map(function(x){return h('a',{href:'#'+x.k+'-'+(subsFor(x)[0]||[''])[0],class:x.k===m.k?'on':''},ic(x.ic),h('span',{text:t(x.l)}),badge(x.k))}));
+return h('div',{class:'shell2'},top,h('div',{class:'demo',text:t('demo')}),h('main',{},many?h('button',{class:'shopb mb',type:'button',onclick:function(){S.site=S.site==='ck'?'fl':'ck';render()}},ic('store'),h('span',{},h('b',{text:nm(sh.n)}),h('small',{},h('i',{class:'dot'}),t('open')+' · '+sh.hr))):null,body),fab(),bot)}
+var AR=[0,0,0,0,0,0,0,0];
+function avatar(a,cls){return h('i',{class:'av '+(cls||''),'data-r':a[2],text:a[1].replace(/^Chef /,'').charAt(0)})}
+function splash(){var p=h('div',{class:'sp',role:'button',tabindex:'0',onclick:function(){S.splash=false;render()},onkeydown:function(e){if(e.key==='Enter'||e.key===' '){S.splash=false;render()}}},
+ h('div',{class:'spl'},[['fr','FR'],['en','EN'],['ar','عربي']].map(function(l){return h('button',{type:'button','aria-pressed':String(LG===l[0]),text:l[1],onclick:function(e){e.stopPropagation();LG=l[0];LS.s('npb_lg',LG);render()}})})),
+ h('div',{class:'ar1',lang:'ar',dir:'rtl',text:'بسم الله الرحمن الرحيم'}),h('p',{class:'tr1',text:t('bism')}),
+ h('img',{class:'splogo',src:'../../logo-dark.png',alt:'New Project Bakery & Cafe'}),
+ h('h1',{text:t('welcome')}),h('p',{class:'trio',text:t('trio')}),
+ h('div',{class:'vs'},[0,1].map(function(i){return h('div',{class:'vc'},h('div',{class:'va',lang:'ar',dir:'rtl',text:i?'وَقُل رَّبِّ زِدْنِي عِلْمًا':'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا'}),h('p',{text:t('v'+i)}),h('small',{text:t('vs'+i)}),h('em',{text:t('vm'+i)}))})),
+ h('div',{class:'tap',text:t('tap')}));return p}
+function login(){
+ if(S.splash)return splash();
+ var tabF=S.tab||'all';var groups=[['all','g0'],['o','g1'],['m','g2'],['k','g3']];
+ var cur=ACC.filter(function(a){return a[0]===S.sel})[0];
+ var view=S.view||'wheel';
+ var core=null;
+ if(view==='wheel'){var n=ACC.length;core=h('div',{class:'wh'},ACC.map(function(a,i){var ang=(-90+i*360/n)*Math.PI/180,xx=50+41*Math.cos(ang),yy=50+41*Math.sin(ang);var dim=tabF!=='all'&&a[2]!==tabF;return h('button',{type:'button',class:'wa'+(S.sel===a[0]?' on':'')+(dim?' dim':''),style:'left:'+xx.toFixed(2)+'%;top:'+yy.toFixed(2)+'%','aria-label':a[1]+', '+a[3][X()],onclick:function(){S.sel=a[0];render()}},avatar(a),h('span',{text:a[1].replace(/^Chef /,'Chef ')}))}),
+  h('div',{class:'hub'},cur?[avatar(cur,'big'),h('h2',{text:cur[1]}),h('p',{text:cur[3][X()]}),h('button',{class:'btn pri',type:'button',onclick:function(){S.user=cur;S.real=cur[2];S.real_id=cur[0];S.site=cur[4];S.fab=false;location.hash='#home-day';render()},text:t('le')})]:[h('b',{class:'hub1',text:'NEW PROJECT'}),h('h2',{text:t('pick')}),h('p',{text:t('touch')})]))}
+ else core=h('div',{class:'cards'},ACC.filter(function(a){return tabF==='all'||a[2]===tabF}).map(function(a){return h('button',{type:'button',class:'pc'+(S.sel===a[0]?' on':''),onclick:function(){S.sel=a[0];render()}},avatar(a,'big'),h('b',{text:a[1]}),h('em',{text:a[3][X()]}))}));
+ var enter=(view==='cards'&&cur)?h('button',{class:'btn pri big',type:'button',style:'max-width:360px;margin:16px auto 0',onclick:function(){S.user=cur;S.real=cur[2];S.real_id=cur[0];S.site=cur[4];location.hash='#home-day';render()},text:t('le')+' · '+cur[1]}):null;
+ return h('div',{class:'lg2'},
+  h('a',{class:'bk2',href:'../../',text:t('back')}),
+  h('div',{class:'lgh'},h('img',{src:'../../logo-dark.png',alt:'New Project'}),
+   h('div',{class:'seg sm'},[['fr','FR'],['en','EN'],['ar','عربي']].map(function(l){return h('button',{type:'button','aria-pressed':String(LG===l[0]),text:l[1],onclick:function(){LG=l[0];LS.s('npb_lg',LG);render()}})}))),
+  h('div',{class:'chips'},groups.map(function(g){return h('button',{type:'button',class:'chip'+(tabF===g[0]?' on':''),text:t(g[1]),onclick:function(){S.tab=g[0];render()}})})),
+  core,enter,
+  h('div',{class:'chips vw'},[['wheel','vw1'],['cards','vw2']].map(function(v){return h('button',{type:'button',class:'chip'+(view===v[0]?' on':''),text:t(v[1]),onclick:function(){S.view=v[0];render()}})})),
+  h('p',{class:'dm',text:t('lh')}))}
+setInterval(function(){var e=document.getElementById('clk');if(e)e.textContent=clk()},20000);
 var firstRender=true;
 function render(keep){var y=window.scrollY;document.documentElement.lang=LG;document.documentElement.dir=LG==='ar'?'rtl':'ltr';applyTheme();var a=$('#app');a.innerHTML='';a.appendChild(S.user?shell():login());document.title=t('brand')+' · '+(S.user?S.user[1]:'')+(S.user?'':'New Project Bakery');if(keep)window.scrollTo(0,y)}
 window.addEventListener('hashchange',function(){if(S.user)render()});
