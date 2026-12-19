@@ -380,6 +380,10 @@ a.nomc.lvh img.lg{aspect-ratio:1.5;height:auto}@media(min-width:900px){a.nomc.lv
 .mp{display:grid!important;grid-template-columns:1fr auto;row-gap:8px}.mpr{grid-column:1/-1;height:8px;background:color-mix(in srgb,var(--fg) 10%,transparent);border-radius:99px;overflow:hidden}.mpr i{display:block;height:100%;background:var(--copper);border-radius:99px}
 .mcd{display:flex;flex-direction:column;gap:14px;align-items:flex-start}.mgb2{background:var(--copper);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:600 15px var(--sans);cursor:pointer}.mgb2.ok{background:#2f7d5b}.mtk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.mtk li{border:1px solid var(--line);border-radius:12px;padding:12px}.mtk label{display:flex;gap:10px;align-items:center;cursor:pointer}.mtk input{width:20px;height:20px}
 .mal li{text-transform:none;letter-spacing:0;font:400 14px/1.6 var(--sans);color:var(--fg)}
+.evn{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}.evn span{border:1px solid var(--copper);border-radius:999px;padding:5px 14px;font:600 13.5px var(--sans);background:var(--panel)}
+.ni{width:20px;height:20px;flex:none;stroke:var(--copper);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-inline-end:10px;vertical-align:middle}.tr .en>span{display:flex;align-items:center}
+#ecosysteme .eyebrow,#ecosysteme h1,#ecosysteme .lead{text-align:center;margin-inline:auto;max-width:100%;text-wrap:balance}#ecosysteme .lgsw{justify-content:center}
+#eqBody:has(.st2w){display:block}
 </style>
 </head><body>
 <div class="splash" id="splash" role="button" tabindex="0" aria-label="New Project"><div><img class="spl" src="logo-dark.png" alt="New Project Bakery &amp; Cafe"><p class="tap" id="tap">Touchez pour entrer</p></div></div>
@@ -635,7 +639,7 @@ ar:{sal:'السلام عليكم ورحمة الله',ey:'أهلاً وسهلا�
 gey:'الجدول الزمني',gt:'من الانطلاق إلى الافتتاح',gl:'ينطلق عمل المطبخ المركزي نهاية يناير 2027، ويُفتتح أول متجر رئيسي في 1 أبريل 2027.',gn:'مخطط أولي نحسّنه معاً. نقطة انتباه: خمسة أسابيع للأشغال في المتجر الرئيسي مدة ضيقة، نؤكدها فور اختيار الموقع.',today:'اليوم',mon:['يناير','فبراير','مارس','أبريل','مايو']}};
 const WA={Abdelhafid:'عبد الحفيظ عربي',Turki:'تركي',Salah:'صلاح'};
 let TD={};try{TD=JSON.parse(localStorage.getItem('npb_td')||'{}')}catch(_){}
-const UR=[[{fr:'Priorité',en:'Priority',ar:'أولوية'},[['u0',{fr:'Me transférer vers la société : effectif le 27 janvier 2027 à 00h01, avant le démarrage de la cuisine centrale',en:'Transfer me to the company: effective 27 January 2027 at 00:01, before the central kitchen starts',ar:'نقلي إلى الشركة: ساري في 27 يناير 2027 الساعة 00:01، قبل انطلاق المطبخ المركزي'}]]],
+const UR=[[{fr:'Priorité',en:'Priority',ar:'أولوية'},[['u0',{fr:'Me transférer vers la société : effectif le 27 décembre 2026 à 00h01. Prise de fonction officielle le 1er janvier 2027, avant le démarrage de la cuisine centrale le 28 janvier',en:'Transfer me to the company: effective 27 December 2026 at 00:01. Official start of duties on 1 January 2027, before the central kitchen starts on 28 January',ar:'نقلي إلى الشركة: ساري في 27 ديسمبر 2026 الساعة 00:01. مباشرة المهام رسمياً في 1 يناير 2027، قبل انطلاق المطبخ المركزي في 28 يناير'}]]],
 [{fr:'Légal',en:'Legal',ar:'قانوني'},[['u1',{fr:'Recevoir l’offre officielle de partenariat',en:'Receive the official partnership offer',ar:'استلام عرض الشراكة الرسمي'}],['u2',{fr:'Signer le contrat d’actionnaires (pacte d’associés)',en:'Sign the shareholder agreement',ar:'توقيع اتفاقية المساهمين'}],['u3',{fr:'Fixer la structure légale de la nouvelle société',en:'Set the legal structure of the new company',ar:'تحديد الهيكل القانوني للشركة الجديدة'}]]],
 [{fr:'Opérationnel',en:'Operations',ar:'تشغيلي'},[['u4',{fr:'Confirmer le scénario d’aménagement de la Central Kitchen',en:'Confirm the Central Kitchen layout scenario',ar:'تأكيد سيناريو تجهيز المطبخ المركزي'}],['u5',{fr:'Choisir le site du prochain flagship',en:'Choose the next flagship site',ar:'اختيار موقع المتجر الرئيسي القادم'}],['u6',{fr:'Confirmer le loyer de la Central Kitchen',en:'Confirm the Central Kitchen rent',ar:'تأكيد إيجار المطبخ المركزي'}],['u7',{fr:'Saisir les prix du groupe de l’hôtel',en:'Enter the hotel group’s prices',ar:'إدخال أسعار مجموعة الفندق'}]]],
 [{fr:'Technique',en:'Technical',ar:'تقني'},[['u8',{fr:'Recevoir la liste des équipements disponibles sur place',en:'Receive the list of equipment available on site',ar:'استلام قائمة المعدات المتوفرة في الموقع'}],['u9',{fr:'Cocher l’inventaire : disponible ou manquant',en:'Tick the inventory: available or missing',ar:'تعليم الجرد: متوفر أو ناقص'}],['u10',{fr:'Valider les raccordements eau, gaz et électricité',en:'Validate water, gas and electricity connections',ar:'اعتماد توصيلات المياه والغاز والكهرباء'}]]]];
@@ -651,9 +655,9 @@ document.getElementById('akp').innerHTML=t(a>0?a+' '+K.d:K.cur,K.ck,K.ckd)+t(b>0
 function nav(){const q=(i)=>tr(i);
 
 document.getElementById('tabs').innerHTML=TABS.map((t,i)=>`<a href="#${t[0]}" data-tab="${t[0]}">${ic(t[0])}<span>${TL[LG][i]}</span></a>`).join('');
-const PG={fr:['Projet','Chiffres','Juridique','Idées et marque'],en:['Project','Figures','Legal','Ideas and brand'],ar:['المشروع','الأرقام','القانون','الأفكار والعلامة']},PGI=[['resume','equipe','ecosysteme','attentes','gantt','rh'],['ca','capex','inventaire','prix'],['legal','contrats'],['b2b','apps','chocolat','noms','lieux']];
+const PG={fr:['Projet','Chiffres','Juridique','Idées et marque'],en:['Project','Figures','Legal','Ideas and brand'],ar:['المشروع','الأرقام','القانون','الأفكار والعلامة']},PGI=[['resume','equipe','ecosysteme','attentes','gantt','rh','management'],['ca','capex','inventaire','prix'],['legal','contrats'],['b2b','apps','chocolat','noms','lieux']];
 const THUMB={chocolat:'docs/brandbook-levoria/img/thumb.jpg',noms:'docs/brandbook-aveline/img/c9b8e5e16d0c6a24486a1a79e4ac73b4.jpg'},icx=(id)=>THUMB[id]?`<span class="ic th"><img src="${THUMB[id]}" alt="" loading="lazy"></span>`:`<span class="ic">${ic(id)}</span>`;
-const AG=[{fr:'Le projet',en:'The project',ar:'المشروع'},{fr:'Les chiffres',en:'The figures',ar:'الأرقام'},{fr:'Le cadre légal',en:'Legal framework',ar:'الإطار القانوني'},{fr:'Plus tard : idées et marque',en:'Later: ideas and brand',ar:'لاحقاً: أفكار وعلامة'}],AI=[['resume','equipe','ecosysteme','scenario','flagship','gantt'],['plan','capex','inventaire','prix','ca','rh'],['legal','contrats'],['b2b','apps','chocolat','noms','lieux']];
+const AG=[{fr:'Le projet',en:'The project',ar:'المشروع'},{fr:'Les chiffres',en:'The figures',ar:'الأرقام'},{fr:'Le cadre légal',en:'Legal framework',ar:'الإطار القانوني'},{fr:'Plus tard : idées et marque',en:'Later: ideas and brand',ar:'لاحقاً: أفكار وعلامة'}],AI=[['resume','equipe','ecosysteme','scenario','flagship','gantt','management'],['plan','capex','inventaire','prix','ca','rh'],['legal','contrats'],['b2b','apps','chocolat','noms','lieux']];
 const SG=[[UT[LG][0],['attentes']]].concat(AI.map((g,k)=>[AG[k][LG],g]));
 document.getElementById('side').innerHTML=`<a href="#accueil" data-id="accueil">${ic('accueil')}${TL[LG][0]}</a>`+SG.map(([t,g],k)=>k===0?`<a class="sh" href="#attentes" data-id="attentes"><span class="pn">1</span>${t}</a>`:`<div class="sh"><span class="pn">${k+1}</span>${t}</div>`+g.map(id=>`<a href="#${id}" data-id="${id}">${ic(id)}${q(id)[0]}</a>`).join('')).join('');
 const LBN=['linear-gradient(135deg,#0f3d4c,#25708a)','linear-gradient(135deg,#7a4a2a,#b0693a)','linear-gradient(135deg,#2f4f3f,#2f6b4f)','linear-gradient(135deg,#4a2a3a,#8a3a52)'],LBI=['hotel.jpg',null,null,'docs/brandbook-levoria/img/thumb.jpg'];
@@ -835,6 +839,8 @@ if(n==='auto')document.documentElement.removeAttribute('data-theme');else docume
 document.getElementById('back').onclick=()=>{if(HS.length>1)history.back();else location.hash=CUR==='nom-levoria'?'#chocolat':CUR&&CUR.startsWith('nom-')?(NOMS.some(x=>'nom-'+x.k===CUR&&x.lieu)?'#lieux':'#noms'):(MORE.includes(CUR)?'#plus':'#accueil')};
 
 const GD=[['g',{fr:'Cadrage',en:'Foundations',ar:'التأسيس'}],
+['m','12-27',{fr:'Mon transfert vers la société',en:'My transfer to the company',ar:'نقلي إلى الشركة'},1],
+['m','01-01',{fr:'Prise de fonction officielle',en:'Official start of duties',ar:'مباشرة المهام رسمياً'},1],
 ['t','12-21','01-08',{fr:'Valider le scénario de cuisine et le site du flagship',en:'Validate the kitchen scenario and the flagship site',ar:'اعتماد سيناريو المطبخ وموقع المتجر الرئيسي'}],
 ['t','12-21','01-22',{fr:'Choix du nom et dépôt de marque',en:'Name choice and trademark filing',ar:'اختيار الاسم وتسجيل العلامة'}],
 ['t','12-28','01-22',{fr:'Accords entre partenaires et société',en:'Partner agreements and company set-up',ar:'الاتفاقيات بين الشركاء وتأسيس الشركة'}],
@@ -1114,7 +1120,7 @@ const BK={fr:'← Retour',en:'← Back',ar:'← رجوع'}[LG];
 let h;
 if(EQS!==null&&STF&&STF[EQS])h=`<button class="bk" type="button" data-b="1">${BK}</button>`+cvCard(STF[EQS],X);
 else{const tl=(k,o)=>{const kp=(o.kpi||[]).slice(0,3).map(q=>`<span class="kc"><b>${esc(q[0])}</b> ${esc(q[1])}</span>`).join('');return `<button class="st2${k===0?' lead0':''}" type="button" data-k="${k}"><img src="${o.photo}" alt="${esc(o.n)}"><div class="st2t"><span class="bd2">${k===0?X.pil:X.bd}</span><b>${esc(o.n)}</b><em>${esc(o.role.replace(/ \(proposé\)/,''))}</em><p>${esc(o.head||'')}</p><div class="kcs">${kp}</div><i>${X.vp}</i></div></button>`};
-h=STF?`<div class="st2g">${STF.map((o,i)=>tl(i,o)).join('')}</div><h3 class="vt">${X.vt}</h3><div class="vg">${X.v.map(q=>`<div><b>${q[0]}</b><span>${q[1]}</span></div>`).join('')}</div><p class="gnote">${X.nx}</p>`:''}
+h=STF?`<div class="st2w"></div><div class="st2g">${STF.map((o,i)=>tl(i,o)).join('')}</div><h3 class="vt">${X.vt}</h3><div class="vg">${X.v.map(q=>`<div><b>${q[0]}</b><span>${q[1]}</span></div>`).join('')}</div><p class="gnote">${X.nx}</p>`:''}
 T.innerHTML=h;
 T.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{EQS=+x.dataset.k;EQT='cv';equipe();window.scrollTo(0,0)});
 T.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{EQS=null;equipe();window.scrollTo(0,0)});
@@ -1131,9 +1137,9 @@ let ECS=null;
 function ecosysteme(){const X=EC[LG],M=document.getElementById('ecoMap');if(!M)return;
 document.getElementById('ecEy').textContent=X.ey;document.getElementById('ecT').textContent=X.t;document.getElementById('ecL').textContent=X.l;
 const ph=STF&&STF[0]?`<img src="${STF[0].photo}" alt="">`:'';
-const nd=i=>`<li><button type="button" class="en${i>4?' k':''}${i<4?' r':''}${ECS===i?' on':''}" data-i="${i}"><span>${X.ns[i][0]}</span><small>${X.ns[i][1]}</small></button></li>`;
+const ECI=["<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6\"/><circle cx=\"17\" cy=\"9\" r=\"2.3\"/><path d=\"M17 14.5c2.4 0 4 1.8 4 4.5\"/>", "<path d=\"M3 10v4h4l8 5V5L7 10z\"/><path d=\"M18 9a4 4 0 010 6\"/>", "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V5h6v2M3 13h18\"/>", "<path d=\"M12 3v18M5 21h14M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z\"/>", "<path d=\"M7 14a4 4 0 112-7.7A4 4 0 0116 6.3 4 4 0 117 14zM7 14v6h10v-6\"/>", "<path d=\"M3 9l1.5-5h15L21 9M3 9v11h18V9M9 20v-6h6v6\"/>"];const nd=i=>`<li><button type="button" class="en${i>4?' k':''}${i<4?' r':''}${ECS===i?' on':''}" data-i="${i}"><span><svg class="ni" viewBox="0 0 24 24" aria-hidden="true">${ECI[i]}</svg>${X.ns[i][0]}</span><small>${X.ns[i][1]}</small></button></li>`;
 const ar='<div class="ea" aria-hidden="true">↓</div>';
-M.innerHTML=`<div class="ev"><b>${X.vis}</b><small>${X.visd}</small><div class="evp"><span>AA</span><span>T</span><span>S</span></div></div>${ar}
+M.innerHTML=`<div class="ev"><b>${X.vis}</b><small>${X.visd}</small><div class="evn">${(LG==='ar'?[WA.Abdelhafid,'تركي','صلاح']:['Abdelhafid','Turki','Salah']).map(n=>`<span>${n}</span>`).join('')}</div></div>${ar}
 <div class="ed">${ph}<div><b>${LG==='ar'?WA.Abdelhafid:'Abdelhafid'}</b><small>${X.dr} · ${X.drd}</small></div></div>${ar}
 <div class="ee"><h4>${X.ecs}</h4><ul class="tr">${[0,1,2,3,4].map(nd).join('')}</ul>${ar}<h4>${X.ops}</h4><ul class="tr">${[5,6].map(nd).join('')}</ul></div>${ar}
 <div class="ek"><b>${X.kpi}</b><small>${X.kpid}</small></div>`;
