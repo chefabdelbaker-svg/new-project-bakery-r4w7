@@ -323,6 +323,11 @@ body:not(.gate) main .lgsw:not(.hd){display:none}
 @media(min-width:760px){.strat{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sc h3{font-size:15px;margin:0 0 6px;color:var(--petrol)}.sc p{margin:0 0 6px;font-size:14px;line-height:1.5}.sc p:last-child{margin:0}
 .strat-h{margin-top:22px}.card.sc{display:block}.card.sc a.btn{display:inline-block;padding:10px 14px;border:1px solid var(--copper);border-radius:10px;color:var(--copper);font-weight:600;text-decoration:none}.card.sc>*{grid-column:auto}
+
+#cf{display:grid;gap:10px;max-width:340px}.cdl{font-size:13px;color:var(--mute);font-weight:600}
+.cdi{font:600 20px/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--fg);min-height:48px}
+.cdi:focus{outline:2px solid var(--copper);outline-offset:1px}.cdm{margin:0;color:#a33;font-size:14px}.cdi::placeholder{letter-spacing:0;text-transform:none;font-weight:400}
+#suivi .row .sub{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 </style>
 </head><body>
 <div class="splash" id="splash" role="button" tabindex="0" aria-label="New Project"><div><img class="spl" src="logo-dark.png" alt="New Project Bakery &amp; Cafe"><p class="tap" id="tap">Touchez pour entrer</p></div></div>
@@ -524,6 +529,7 @@ body:not(.gate) main .lgsw:not(.hd){display:none}
 <p class="lead">La liste complète du scénario 2, avec les prix. Coche ce qui est déjà disponible dans la cuisine de l’hôtel. Ce qui reste décoché manque.</p>
 <div id="invBody"></div>
 </section>
+<section id="suivi" hidden></section>
 <section id="prix" hidden>
 <div class="eyebrow">Achats</div><h1>Nos futurs prix</h1>
 <p class="lead">Les prix d’achat déjà négociés, à comparer avec les prix que le groupe de l’hôtel peut obtenir en achetant ensemble.</p>
@@ -665,12 +671,36 @@ sec.innerHTML=`<a class="crumb" href="${crumb[0]}">${crumb[1]}</a><div class="ey
 (x.pics?`<h2>Photos et visuels</h2><div class="gal">${x.pics.slice(1).map(p=>`<a href="${base}img/${p[0]}" target="_blank" rel="noopener"><img src="${base}img/${p[0]}" alt="${p[1]}" loading="lazy"><span>${p[1]}</span></a>`).join('')}</div>`:'')+
 (x.docs&&x.docs.length?`<h2>Site et documents</h2><div class="list">${x.docs.map(d=>`<a class="row" href="${d[1]}" target="_blank" rel="noopener"><div><b>${d[0]}</b></div><span class="go">Consulter</span></a>`).join('')}</div>`:'');
 mainEl.appendChild(sec)});
+
+const UAK=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'ordi';let TLAST='',TT=0;
+function track(p,e){const c=lsg('npb_code');if(!c||!lsg('npb_name'))return;const n=Date.now();if(e==='view'&&p===TLAST&&n-TT<2500)return;if(e==='view'){TLAST=p;TT=n}rpc('npb_log',{c,pg:p,e,u:UAK},true).catch(()=>{})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&CUR&&CUR!=='bienvenue'&&CUR!=='suivi')track(CUR,'leave')});
+const RYD=d=>new Date(d).toLocaleString('fr-FR',{timeZone:'Asia/Riyadh',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+nm.suivi='Suivi';const PGN=id=>id==='entree'?'Connexion':(nm[id]||(S.find(x=>x[0]===id)||[])[1]||id);
+async function suivi(){const el=document.getElementById('suivi');if(lsg('npb_adm')!=='1'){location.hash='#accueil';return}
+el.innerHTML='<div class="eyebrow">Réservé</div><h1>Suivi des visites</h1><p class="lead">Chargement…</p>';
+try{const d=await rpc('npb_admin',{c:lsg('npb_code'),lim:400});if(!d)throw 0;
+const dur=[];const rv=d.recent.slice().reverse();for(let i=0;i<rv.length;i++){const x=rv[i];if(x.ev!=='view')continue;const nx=rv.slice(i+1).find(y=>y.name===x.name);const t=nx?(new Date(nx.at)-new Date(x.at))/1000:0;dur.push({...x,sec:t>0&&t<1800?Math.round(t):0})}
+const fm=s=>s?(s<60?s+' s':Math.round(s/60)+' min'):'';
+el.innerHTML='<div class="eyebrow">Réservé</div><h1>Suivi des visites</h1><p class="lead">Qui est entré, quelles pages, quand. Visible seulement avec votre code.</p>'+
+'<h2>Par personne</h2><div class="list">'+d.partners.map(p=>`<div class="row"><div><b>${p.name}</b><span class="sub">${p.last_seen?'Dernière visite : '+RYD(p.last_seen):'Jamais venu'}</span></div><span class="go">${p.logins} entrées · ${p.views} pages</span></div>`).join('')+'</div>'+
+'<h2>Pages les plus vues</h2><div class="list">'+d.pages.map(p=>`<div class="row"><div><b>${p.name}</b><span class="sub">${PGN(p.page)}</span></div><span class="go">${p.views}×</span></div>`).join('')+'</div>'+
+'<h2>Journal récent</h2><div class="list">'+(d.recent.filter(x=>x.ev!=='leave').length?dur.slice().reverse().slice(0,150).map(x=>`<div class="row"><div><b>${x.name}</b><span class="sub">${RYD(x.at)} · ${x.ua||''}</span></div><span class="go">${PGN(x.page)} ${fm(x.sec)}</span></div>`).join('')+d.recent.filter(x=>x.ev==='login').slice(0,0).join(''):'<p class="gnote">Aucune visite pour le moment.</p>')+'</div><p class="gnote">Heures de Riyad. La durée est estimée entre deux pages consécutives.</p>'}catch(_){el.innerHTML='<div class="eyebrow">Réservé</div><h1>Suivi des visites</h1><p class="lead">Impossible de charger le journal. Réessayez.</p>'}}
 const WHO=[['Abdelhafid','Abdelhafid Arbi','AA'],['Turki','Turki','T'],['Salah','Salah','S']];
-function whoR(){document.getElementById('who').innerHTML=`<button type="button" class="btn" data-w="partner">${TX[LG].go}<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14m0 0l-5-5m5 5l-5 5"/></svg></button>`}
-const H0=location.hash;document.getElementById('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{sessionStorage.setItem('npb_in',b.dataset.w)}catch(_){window.__in=b.dataset.w}location.hash=(H0&&H0.length>1&&H0!=='#bienvenue'&&H0!=='#accueil')?H0:'#accueil';route()};
-document.getElementById('chg').onclick=()=>{try{sessionStorage.removeItem('npb_in')}catch(_){window.__in=null}};
+const CTX={fr:{ph:'Votre code personnel',bad:'Code incorrect. Vérifiez et réessayez.',net:'Connexion impossible. Réessayez dans un instant.',lbl:'Code personnel'},en:{ph:'Your personal code',bad:'Incorrect code. Check and try again.',net:'Could not connect. Please try again shortly.',lbl:'Personal code'},ar:{ph:'رمزك الشخصي',bad:'الرمز غير صحيح. تحقق وحاول مجدداً.',net:'تعذر الاتصال. حاول بعد قليل.',lbl:'الرمز الشخصي'}};
+const RPC='https://dseeuxxfnqqyfxibhtzm.supabase.co/rest/v1/rpc/';
+const lsg=k=>{try{return localStorage.getItem(k)}catch(_){return null}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+async function rpc(n,b,keep){const r=await fetch(RPC+n,{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:!!keep});if(!r.ok)throw 0;return r.json()}
+function whoR(){document.getElementById('who').innerHTML=`<form id="cf" autocomplete="off"><label for="cd" class="cdl">${CTX[LG].lbl}</label><input id="cd" class="cdi" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="12" placeholder="${CTX[LG].ph}" dir="ltr" required><button type="submit" class="btn" id="cgo">${TX[LG].go}<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14m0 0l-5-5m5 5l-5 5"/></svg></button><p class="cdm" id="cm" role="alert" hidden></p></form>`;
+const f=document.getElementById('cf');f.onsubmit=e=>{e.preventDefault();doLogin(document.getElementById('cd').value.trim())};
+const sv=lsg('npb_code');if(sv&&!window.__noauto)doLogin(sv,true)}
+function enterApp(nm,adm,code){lss('npb_code',code);lss('npb_name',nm);lss('npb_adm',adm?'1':'0');lss('npb_who',nm);SWHO=nm;try{sessionStorage.setItem('npb_in',nm)}catch(_){window.__in=nm}document.body.classList.remove('gate');location.hash=(H0&&H0.length>1&&H0!=='#bienvenue'&&H0!=='#accueil')?H0:'#accueil';route()}
+async function doLogin(code,silent){const m=document.getElementById('cm'),b=document.getElementById('cgo');if(b)b.disabled=true;if(m)m.hidden=true;
+try{const r=await rpc('npb_login',{c:code});if(!r){if(silent){try{localStorage.removeItem('npb_code')}catch(_){}}else if(m){m.textContent=CTX[LG].bad;m.hidden=false}if(b)b.disabled=false;return}
+const p=String(r).split('|');enterApp(p[0],p[1]==='admin',code.toUpperCase())}catch(_){const nm=lsg('npb_name');if(silent&&nm&&lsg('npb_code')){enterApp(nm,lsg('npb_adm')==='1',lsg('npb_code'))}else{if(m&&!silent){m.textContent=CTX[LG].net;m.hidden=false}if(b)b.disabled=false}}}
+const H0=location.hash;document.getElementById('chg').onclick=()=>{try{sessionStorage.removeItem('npb_in')}catch(_){window.__in=null}['npb_code','npb_name','npb_adm'].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});window.__noauto=1;whoR()};
 const who=()=>{try{return sessionStorage.getItem('npb_in')}catch(_){return window.__in||null}};
-const ids=['bienvenue'].concat(S.map(s=>s[0])).concat(['plus']).concat(NOMS.map(x=>'nom-'+x.k));NOMS.forEach(x=>nm['nom-'+x.k]=x.n);
+const ids=['bienvenue','suivi'].concat(S.map(s=>s[0])).concat(['plus']).concat(NOMS.map(x=>'nom-'+x.k));NOMS.forEach(x=>nm['nom-'+x.k]=x.n);
 let CUR=null,SC={},HS=[];const ROOT=['accueil','bienvenue','scenario','flagship','plan','plus'];
 function route(){if(CUR)SC[CUR]=window.scrollY;let id=ids.includes(location.hash.slice(1))?location.hash.slice(1):"accueil";
 if(!who())id='bienvenue';
@@ -683,7 +713,7 @@ document.querySelectorAll('#side a').forEach(a=>a.dataset.id===id?a.setAttribute
 document.getElementById('sub').textContent=(id==='accueil'||id==='bienvenue')?TX[LG].sub:(id==='gantt'?tr('gantt')[0]:(S.some(x=>x[0]===id)?tr(id)[0]:(nm[id]||TX[LG].more)));
 const prev=CUR,isBack=HS.length>1&&HS[HS.length-2]===id;if(isBack)HS.pop();else if(HS[HS.length-1]!==id)HS.push(id);CUR=id;
 document.querySelector('.top').classList.toggle('hasback',!ROOT.includes(id));
-if(id!==prev)window.scrollTo(0,isBack?(SC[id]||0):0)}
+if(id!==prev)window.scrollTo(0,isBack?(SC[id]||0):0);if(id!=='bienvenue'&&id!=='suivi')track(id,'view');if(id==='suivi')suivi()}
 
 const THL={fr:{auto:'Thème : auto',light:'Thème : clair',dark:'Thème : sombre'},en:{auto:'Theme: auto',light:'Theme: light',dark:'Theme: dark'},ar:{auto:'المظهر: تلقائي',light:'المظهر: فاتح',dark:'المظهر: داكن'}};
 const THI={auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 010 16z" fill="currentColor" stroke="none"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',dark:'<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>'};
