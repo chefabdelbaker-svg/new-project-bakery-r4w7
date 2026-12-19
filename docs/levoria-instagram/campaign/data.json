@@ -1,0 +1,342 @@
+{
+  "photos": [
+    {
+      "id": "signature",
+      "title": "The signature",
+      "ar": "الشوكولاتة المميزة",
+      "caption": "A cocoa-inspired shape, a delicate rose accent and a pistachio praline concept.",
+      "caption_ar": "شكل مستوحى من حبة الكاكاو، ولمسة وردية وحشوة برالينيه بالفستق.",
+      "status": "new",
+      "src": "campaign/signature.jpg"
+    },
+    {
+      "id": "lifestyle",
+      "title": "The gesture",
+      "ar": "فن الإهداء",
+      "caption": "An invitation to share, inspired by the warmth of Saudi hospitality.",
+      "caption_ar": "دعوة للمشاركة، من وحي دفء الضيافة السعودية.",
+      "status": "new",
+      "src": "campaign/brand-lifestyle.jpg"
+    },
+    {
+      "id": "craft",
+      "title": "Craft in motion",
+      "ar": "فن الصنع",
+      "caption": "Precision begins with the individual bonbon mould. A visual concept of professional production.",
+      "caption_ar": "تبدأ الدقة بقالب كل قطعة شوكولاتة. تصور بصري للإنتاج الاحترافي.",
+      "status": "new",
+      "src": "campaign/craft.jpg"
+    },
+    {
+      "id": "coffret",
+      "title": "The iconic coffret",
+      "ar": "العلبة المميزة",
+      "caption": "Powder pink and deep burgundy, a gift imagined to be treasured before it is opened.",
+      "caption_ar": "الوردي البودري والعنابي العميق، هدية يُحتفى بها قبل فتحها.",
+      "status": "new",
+      "src": "campaign/brand-coffret.jpg"
+    },
+    {
+      "id": "bonbons",
+      "title": "The collection",
+      "ar": "التشكيلة",
+      "caption": "A study in sculptural shapes and beautiful contrasts.",
+      "caption_ar": "دراسة في الأشكال الفنية والتباينات الجميلة.",
+      "status": "existing",
+      "src": "assets/post1.jpg"
+    },
+    {
+      "id": "rosebox",
+      "title": "The powder-pink box",
+      "ar": "العلبة الوردية",
+      "caption": "A refined gifting concept with a touch of champagne gold.",
+      "caption_ar": "تصور راقٍ للإهداء بلمسة ذهبية.",
+      "status": "existing",
+      "src": "campaign/brand-rosebox.jpg"
+    },
+    {
+      "id": "caramel",
+      "title": "Texture",
+      "ar": "القوام",
+      "caption": "A delicate shell and a rich, layered centre.",
+      "caption_ar": "قشرة رقيقة وقلب غني متعدد الطبقات.",
+      "status": "existing",
+      "src": "assets/post3.jpg"
+    },
+    {
+      "id": "coffee",
+      "title": "Saudi hospitality",
+      "ar": "الضيافة السعودية",
+      "caption": "A moment of coffee, chocolate and connection.",
+      "caption_ar": "لحظة تجمع القهوة والشوكولاتة والمودة.",
+      "status": "existing",
+      "src": "assets/post5.jpg"
+    },
+    {
+      "id": "praline",
+      "title": "The heart of praliné",
+      "ar": "قلب البرالينيه",
+      "caption": "A nutty, generous filling imagined for our future collection.",
+      "caption_ar": "حشوة غنية بالمكسرات ضمن تصور مجموعتنا القادمة.",
+      "status": "existing",
+      "src": "assets/post7.jpg"
+    },
+    {
+      "id": "cacao",
+      "title": "From the cacao",
+      "ar": "من الكاكاو",
+      "caption": "Every collection begins with attention to the ingredient.",
+      "caption_ar": "تبدأ كل تشكيلة بالاهتمام بالمكونات.",
+      "status": "existing",
+      "src": "assets/post8.jpg"
+    },
+    {
+      "id": "color",
+      "title": "Colour and flavour",
+      "ar": "اللون والنكهة",
+      "caption": "A playful exploration of contrasts, to be refined in product development.",
+      "caption_ar": "استكشاف للتباينات سيُطوّر خلال مرحلة تطوير المنتجات.",
+      "status": "existing",
+      "src": "assets/post9.jpg"
+    },
+    {
+      "id": "openbox",
+      "title": "The opening ritual",
+      "ar": "لحظة فتح الهدية",
+      "caption": "The joy of discovering what is inside.",
+      "caption_ar": "متعة اكتشاف ما في الداخل.",
+      "status": "existing",
+      "src": "campaign/brand-openbox.jpg"
+    }
+  ],
+  "stories": [
+    {
+      "title": "A new maison",
+      "ar": "دار جديدة",
+      "src": "campaign/brand-story-01.jpg",
+      "week": 1
+    },
+    {
+      "title": "French savoir-faire",
+      "ar": "الإتقان الفرنسي",
+      "src": "campaign/brand-story-02.jpg",
+      "week": 1
+    },
+    {
+      "title": "Saudi elegance",
+      "ar": "الأناقة السعودية",
+      "src": "campaign/brand-story-03.jpg",
+      "week": 1
+    },
+    {
+      "title": "From the cacao",
+      "ar": "من الكاكاو",
+      "src": "campaign/brand-story-04.jpg",
+      "week": 1
+    },
+    {
+      "title": "Coming to Riyadh",
+      "ar": "قريبًا في الرياض",
+      "src": "campaign/brand-story-05.jpg",
+      "week": 1
+    },
+    {
+      "title": "The signature",
+      "ar": "الشوكولاتة المميزة",
+      "src": "campaign/brand-story-06.jpg",
+      "week": 3
+    },
+    {
+      "title": "The collection",
+      "ar": "التشكيلة",
+      "src": "campaign/brand-story-07.jpg",
+      "week": 3
+    },
+    {
+      "title": "A heart of praliné",
+      "ar": "قلب البرالينيه",
+      "src": "campaign/brand-story-08.jpg",
+      "week": 3
+    },
+    {
+      "title": "The craft",
+      "ar": "فن الصنع",
+      "src": "campaign/brand-story-09.jpg",
+      "week": 3
+    },
+    {
+      "title": "The iconic coffret",
+      "ar": "العلبة المميزة",
+      "src": "campaign/brand-story-10.jpg",
+      "week": 3
+    },
+    {
+      "title": "The art of giving",
+      "ar": "فن الإهداء",
+      "src": "campaign/brand-story-11.jpg",
+      "week": 5
+    },
+    {
+      "title": "The powder-pink box",
+      "ar": "العلبة الوردية",
+      "src": "campaign/brand-story-12.jpg",
+      "week": 5
+    },
+    {
+      "title": "A moment to share",
+      "ar": "لحظة للمشاركة",
+      "src": "campaign/brand-story-13.jpg",
+      "week": 5
+    },
+    {
+      "title": "Discover the collection",
+      "ar": "اكتشف التشكيلة",
+      "src": "campaign/brand-story-14.jpg",
+      "week": 5
+    },
+    {
+      "title": "Be among the first",
+      "ar": "كن من الأوائل",
+      "src": "campaign/brand-story-15.jpg",
+      "week": 5
+    }
+  ],
+  "carousels": [
+    {
+      "title": "The Maison",
+      "ar": "الدار",
+      "slides": [
+        "campaign/brand-carousel-1-1.jpg",
+        "campaign/brand-carousel-1-2.jpg",
+        "campaign/brand-carousel-1-3.jpg",
+        "campaign/brand-carousel-1-4.jpg"
+      ],
+      "caption": "French savoir-faire. Saudi elegance. Discover the vision behind LEVORIA.",
+      "caption_ar": "الإتقان الفرنسي والأناقة السعودية. اكتشفوا رؤية ليفوريا."
+    },
+    {
+      "title": "From origin to signature",
+      "ar": "من الأصل إلى التوقيع",
+      "slides": [
+        "campaign/brand-carousel-2-1.jpg",
+        "campaign/brand-carousel-2-2.jpg",
+        "campaign/brand-carousel-2-3.jpg",
+        "campaign/brand-carousel-2-4.jpg"
+      ],
+      "caption": "From cacao to a signature bonbon: a creative journey in form, texture and flavour.",
+      "caption_ar": "من الكاكاو إلى قطعة شوكولاتة مميزة: رحلة إبداعية في الشكل والقوام والنكهة."
+    },
+    {
+      "title": "The art of giving",
+      "ar": "فن الإهداء",
+      "slides": [
+        "campaign/brand-carousel-3-1.jpg",
+        "campaign/brand-carousel-3-2.jpg",
+        "campaign/brand-carousel-3-3.jpg",
+        "campaign/brand-carousel-3-4.jpg"
+      ],
+      "caption": "An object of desire. A gesture of generosity. A moment to remember.",
+      "caption_ar": "هدية مرغوبة. لفتة كرم. لحظة لا تُنسى."
+    }
+  ],
+  "reels": [
+    {
+      "title": "The signature",
+      "ar": "الشوكولاتة المميزة",
+      "src": "campaign/signature.jpg",
+      "prompt": "6 s — macro dolly on stationary cocoa-shaped bonbon. Hold cut side in focus; light shifts subtly, absolutely no melting.",
+      "caption": "A signature in the making.",
+      "caption_ar": "توقيع قيد الإبداع.",
+      "status": "À produire"
+    },
+    {
+      "title": "The moulding craft",
+      "ar": "فن القولبة",
+      "src": "campaign/craft.jpg",
+      "prompt": "6 s — clear mould advances continuously on conveyor under individually metered nozzles; one row fills then indexes; no overflow or connected cavities.",
+      "caption": "Precision in every detail.",
+      "caption_ar": "الدقة في كل تفصيل.",
+      "status": "À produire"
+    },
+    {
+      "title": "The gesture",
+      "ar": "فن الإهداء",
+      "src": "campaign/brand-lifestyle.jpg",
+      "prompt": "6 s — two women exchange the closed box gently; box and hands stay geometrically consistent; candid smile.",
+      "caption": "A moment worth sharing.",
+      "caption_ar": "لحظة تستحق المشاركة.",
+      "status": "À produire"
+    },
+    {
+      "title": "The iconic coffret",
+      "ar": "العلبة المميزة",
+      "src": "campaign/brand-coffret.jpg",
+      "prompt": "6 s — restrained camera orbit of two closed boxes, identical design, no changing logos, no moving lids.",
+      "caption": "An object of desire.",
+      "caption_ar": "هدية تلفت الأنظار.",
+      "status": "À produire"
+    },
+    {
+      "title": "The reveal",
+      "ar": "لحظة الاكتشاف",
+      "src": "campaign/brand-rosebox.jpg",
+      "prompt": "6 s — one rigid lid carefully lifted, reveals exactly individual chocolate bonbons in compartments; no morphing.",
+      "caption": "Discover what is inside.",
+      "caption_ar": "اكتشف ما في الداخل.",
+      "status": "À produire"
+    },
+    {
+      "title": "Riyadh, coming soon",
+      "ar": "قريبًا في الرياض",
+      "src": "campaign/brand-coffret.jpg",
+      "prompt": "6 s — static box held against Riyadh skyline at dusk; subtle focus pull, no invented signage; title added in edit.",
+      "caption": "Coming soon in Riyadh.",
+      "caption_ar": "قريبًا في الرياض.",
+      "status": "À produire"
+    }
+  ],
+  "calendar": [
+    [
+      "Semaine −4",
+      "The Maison (carrousel)",
+      "The signature (photo)",
+      "The gesture (photo)"
+    ],
+    [
+      "Semaine −3",
+      "From the cacao (photo)",
+      "The moulding craft (Reel)",
+      "The powder-pink box (photo)"
+    ],
+    [
+      "Semaine −2",
+      "From origin to signature (carrousel)",
+      "The signature (Reel)",
+      "Texture (photo)"
+    ],
+    [
+      "Semaine −1",
+      "The iconic coffret (photo)",
+      "The iconic coffret (Reel)",
+      "Saudi hospitality (photo)"
+    ],
+    [
+      "Lancement",
+      "Film principal + The reveal (Reel)",
+      "The art of giving (carrousel)",
+      "The collection (photo)"
+    ],
+    [
+      "Semaine +1",
+      "The gesture (Reel)",
+      "The heart of praliné (photo)",
+      "The opening ritual (photo)"
+    ],
+    [
+      "Semaine +2",
+      "Riyadh (Reel)",
+      "Colour and flavour (photo)",
+      "Craft in motion (photo)"
+    ]
+  ]
+}
