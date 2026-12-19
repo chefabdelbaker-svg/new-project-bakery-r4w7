@@ -210,6 +210,7 @@ main{padding-bottom:calc(var(--bar) + 60px + env(safe-area-inset-bottom,0px))}
 
 .pxh{font:600 15px var(--serif);margin:22px 0 8px}.pxt td.n{white-space:nowrap}.gpi{width:92px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:500 14px var(--sans)}.gpi:focus{outline:2px solid var(--copper);outline-offset:1px}
 .gc b{display:block}.gok{color:var(--ok)}.gwr{color:var(--warn)}.gl2{display:block;font-size:11px;color:var(--mute)}.gmute{color:var(--mute)}
+.sbbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0;font-size:13px}.sbbar select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:500 14px var(--sans)}
 </style><style>
 header.top .logo.mk{width:34px;height:34px;border-radius:8px;object-fit:cover;background:var(--petrol)}
 .who{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:6px 0 14px}
@@ -940,23 +941,23 @@ const CKI=CKN.concat(OTH.map(r=>[r[0],r[1],r[2],r[3],r[4]]));
 let HV={};try{HV=JSON.parse(localStorage.getItem('npb_inv')||'{}')}catch(_){}
 const hv=r=>!!HV[r[0]];
 const haveSum=()=>0;
-function hvSet(n,v){HV[n]=v?1:0;try{localStorage.setItem('npb_inv',JSON.stringify(HV))}catch(_){}const sc=window.scrollY;try{inventaire()}catch(_){}window.scrollTo(0,sc)}
+function hvSet(n,v){HV[n]=v?1:0;if(typeof sbPush==='function')sbPush('inv:'+n,v?1:null);try{localStorage.setItem('npb_inv',JSON.stringify(HV))}catch(_){}const sc=window.scrollY;try{inventaire()}catch(_){}window.scrollTo(0,sc)}
 let INF='all';
 
 function inventaire(){const T=document.getElementById('invBody');if(!T)return;const f=fm,n=CKI.length,ok=CKI.filter(hv).length;
 const list=CKI.map((r,i)=>[r,i]).filter(([r])=>INF==='all'||(INF==='have'?hv(r):!hv(r)));
 const pct=Math.round(ok/n*100);
 let h=`<div class="rhk"><div><b>${ok} / ${n}</b><span>équipements disponibles</span></div><div><b>${n-ok}</b><span>équipements manquants</span></div></div><div class="invb" role="img" aria-label="${pct} %"><i style="width:${pct}%"></i></div>`;
-h+=`<div class="invf">${[['all','Tous'],['have','Disponibles'],['miss','Manquants']].map(([k,l])=>`<button type="button" data-inf="${k}" aria-pressed="${INF===k}">${l}</button>`).join('')}</div>`;
-h+=`<div class="rhw"><table class="rht cxt"><tr><th>Équipement</th><th>Prix (SAR)</th><th>Disponible</th></tr>${list.map(([r,i])=>`<tr class="${hv(r)?'have':''}"><td>${r[0]}${r[2]>1?' <span class="q">×'+r[2]+'</span>':''}<br><span class="inos">${hv(r)?'Disponible':'Manque'}</span></td><td class="n">${f(r[1])}</td><td><input type="checkbox" class="hvc" data-i="${i}" ${hv(r)?'checked':''} aria-label="${r[0].replace(/"/g,'')}"></td></tr>`).join('')}<tr class="sub"><td>Total scénario 2</td><td class="n">${f(CKEQ)}</td><td></td></tr></table></div>`;
-h+=`<p class="gnote">Ton choix est gardé sur cet appareil. Il ne change aucun montant du plan de financement.</p>`;
-T.innerHTML=h;trAll()}
+h+=`<div class="sbbar"></div><div class="invf">${[['all','Tous'],['have','Disponibles'],['miss','Manquants']].map(([k,l])=>`<button type="button" data-inf="${k}" aria-pressed="${INF===k}">${l}</button>`).join('')}</div>`;
+h+=`<div class="rhw"><table class="rht cxt"><tr><th>Équipement</th><th>Prix (SAR)</th><th>Disponible</th></tr>${list.map(([r,i])=>`<tr class="${hv(r)?'have':''}"><td>${r[0]}${r[2]>1?' <span class="q">×'+r[2]+'</span>':''}<br><span class="inos">${hv(r)?'Disponible'+(REM['inv:'+r[0]]?' · '+REM['inv:'+r[0]].who:''):'Manque'}</span></td><td class="n">${f(r[1])}</td><td><input type="checkbox" class="hvc" data-i="${i}" ${hv(r)?'checked':''} aria-label="${r[0].replace(/"/g,'')}"></td></tr>`).join('')}<tr class="sub"><td>Total scénario 2</td><td class="n">${f(CKEQ)}</td><td></td></tr></table></div>`;
+h+=`<p class="gnote">Les coches sont partagées entre les trois partenaires. Elles ne changent aucun montant du plan de financement.</p>`;
+T.innerHTML=h;sbBar();trAll()}
 document.addEventListener('change',e=>{const c=e.target.closest('.hvc');if(c)hvSet(CKI[+c.dataset.i][0],c.checked)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-inf]');if(!b)return;INF=b.dataset.inf;const sc=window.scrollY;inventaire();window.scrollTo(0,sc)});
 const PXU={fr:{kg:'kg',l:'L',p:'pièce'},en:{kg:'kg',l:'L',p:'piece'},ar:{kg:'كجم',l:'لتر',p:'قطعة'}};
-const PXT={fr:{n:'produits',c:'comparés au groupe',g:'écart moyen du groupe',h:['Produit','Unité','Notre prix','Prix du groupe','Groupe / nous'],ph:'à saisir',less:'Groupe moins cher',more:'Nous moins chers',nt:'Prix en SAR, hors TVA, déjà négociés. Les prix du groupe de l’hôtel (achats mutualisés) se saisissent à la main dans la colonne « Prix du groupe » : l’écart se calcule tout seul. La saisie est gardée sur cet appareil. Pour les emballages, le prix dépend de la quantité commandée, indiquée sous chaque produit.',egg:'unité à confirmer'},
-en:{n:'products',c:'compared with the group',g:'average group gap',h:['Product','Unit','Our price','Group price','Group / us'],ph:'to enter',less:'Group cheaper',more:'We are cheaper',nt:'Prices in SAR, excluding VAT, already negotiated. The hotel group’s prices (pooled purchasing) are typed in by hand in the “Group price” column: the gap is calculated automatically. What you type is kept on this device. For packaging, the price depends on the quantity ordered, shown under each product.',egg:'unit to confirm'},
-ar:{n:'منتجاً',c:'تمت مقارنتها بالمجموعة',g:'متوسط فرق المجموعة',h:['المنتج','الوحدة','سعرنا','سعر المجموعة','المجموعة / نحن'],ph:'للإدخال',less:'المجموعة أرخص',more:'نحن أرخص',nt:'الأسعار بالريال دون ضريبة، وقد تم التفاوض عليها. أسعار مجموعة الفندق (المشتريات المشتركة) تُدخل يدوياً في عمود «سعر المجموعة» ويُحسب الفرق تلقائياً. ما تدخله يُحفظ على هذا الجهاز. بالنسبة للتغليف، يتوقف السعر على الكمية المطلوبة المذكورة تحت كل منتج.',egg:'الوحدة للتأكيد'}};
+const PXT={fr:{n:'produits',c:'comparés au groupe',g:'écart moyen du groupe',h:['Produit','Unité','Notre prix','Prix du groupe','Groupe / nous'],ph:'à saisir',less:'Groupe moins cher',more:'Nous moins chers',nt:'Prix en SAR, hors TVA, déjà négociés. Les prix du groupe de l’hôtel (achats mutualisés) se saisissent à la main dans la colonne « Prix du groupe » : l’écart se calcule tout seul. La saisie est partagée entre les partenaires. Pour les emballages, le prix dépend de la quantité commandée, indiquée sous chaque produit.',egg:'unité à confirmer'},
+en:{n:'products',c:'compared with the group',g:'average group gap',h:['Product','Unit','Our price','Group price','Group / us'],ph:'to enter',less:'Group cheaper',more:'We are cheaper',nt:'Prices in SAR, excluding VAT, already negotiated. The hotel group’s prices (pooled purchasing) are typed in by hand in the “Group price” column: the gap is calculated automatically. What you type is shared between the partners. For packaging, the price depends on the quantity ordered, shown under each product.',egg:'unit to confirm'},
+ar:{n:'منتجاً',c:'تمت مقارنتها بالمجموعة',g:'متوسط فرق المجموعة',h:['المنتج','الوحدة','سعرنا','سعر المجموعة','المجموعة / نحن'],ph:'للإدخال',less:'المجموعة أرخص',more:'نحن أرخص',nt:'الأسعار بالريال دون ضريبة، وقد تم التفاوض عليها. أسعار مجموعة الفندق (المشتريات المشتركة) تُدخل يدوياً في عمود «سعر المجموعة» ويُحسب الفرق تلقائياً. ما تدخله مشترك بين الشركاء. بالنسبة للتغليف، يتوقف السعر على الكمية المطلوبة المذكورة تحت كل منتج.',egg:'الوحدة للتأكيد'}};
 const PXG=[
 [{fr:'Farines',en:'Flours',ar:'الدقيق'},[
 ['Farine T55 (sac de 25 kg)','Flour T55 (25 kg bag)','دقيق T55 (كيس 25 كجم)','kg',6.48],
@@ -1038,10 +1039,25 @@ const pxf=v=>v.toFixed(2).replace('.',LG==='fr'?',':'.');
 function pxGap(our,k){const g=+GP[k];if(!g)return '<span class="gmute">–</span>';const d=(g-our)/our*100;return `<b class="${d<0?'gok':'gwr'}">${d>0?'+':''}${d.toFixed(1).replace('.',LG==='fr'?',':'.')} %</b><span class="gl2">${d<0?PXT[LG].less:PXT[LG].more}</span>`}
 function pxKpi(){const T=PXT[LG];let n=0,c=0,s=0;PXG.forEach(g=>g[1].forEach(r=>{n++;const v=+GP[r[0]];if(v){c++;s+=(v-r[4])/r[4]*100}}));const el=document.getElementById('pxK');if(el)el.innerHTML=`<div><b>${n}</b><span>${T.n}</span></div><div><b>${c}</b><span>${T.c}</span></div><div><b>${c?(s/c>0?'+':'')+(s/c).toFixed(1).replace('.',LG==='fr'?',':'.')+' %':'–'}</b><span>${T.g}</span></div>`}
 function prix(){const T=document.getElementById('prixBody');if(!T)return;const X=PXT[LG],L=LG==='fr'?0:LG==='en'?1:2,idx=LG==='fr'?0:LG==='en'?1:2;
-let h=`<div class="rhk" id="pxK"></div><p class="gnote">${X.nt}</p>`;
+let h=`<div class="sbbar"></div><div class="rhk" id="pxK"></div><p class="gnote">${X.nt}</p>`;
 PXG.forEach(g=>{h+=`<h3 class="pxh">${g[0][LG]}</h3><div class="rhw"><table class="rht pxt"><tr><th>${X.h[0]}</th><th>${X.h[1]}</th><th>${X.h[2]}</th><th>${X.h[3]}</th><th>${X.h[4]}</th></tr>`+g[1].map(r=>`<tr><td>${r[idx]}${r[5]?` <span class="inos">${X[r[5]]}</span>`:''}</td><td>${PXU[LG][r[3]]}</td><td class="n">${pxf(r[4])}</td><td><input type="number" class="gpi" inputmode="decimal" step="0.01" min="0" placeholder="${X.ph}" data-k="${r[0].replace(/"/g,'&quot;')}" value="${GP[r[0]]||''}" aria-label="${X.h[3]} : ${r[idx].replace(/"/g,'')}"></td><td class="n gc" data-o="${r[4]}">${pxGap(r[4],r[0])}</td></tr>`).join('')+`</table></div>`});
-T.innerHTML=h;pxKpi()}
-document.addEventListener('input',e=>{const i=e.target.closest('.gpi');if(!i)return;const k=i.dataset.k;if(i.value)GP[k]=i.value;else delete GP[k];try{localStorage.setItem('npb_gp',JSON.stringify(GP))}catch(_){}const c=i.closest('tr').querySelector('.gc');c.innerHTML=pxGap(+c.dataset.o,k);pxKpi()});
+T.innerHTML=h;pxKpi();if(typeof sbBar==='function')sbBar()}
+document.addEventListener('input',e=>{const i=e.target.closest('.gpi');if(!i)return;const k=i.dataset.k;if(i.value)GP[k]=i.value;else delete GP[k];try{localStorage.setItem('npb_gp',JSON.stringify(GP))}catch(_){}clearTimeout(window._gt&&window._gt[k]);(window._gt=window._gt||{})[k]=setTimeout(()=>sbPush('gp:'+k,GP[k]),700);const c=i.closest('tr').querySelector('.gc');c.innerHTML=pxGap(+c.dataset.o,k);pxKpi()});
+
+/* partage Supabase (tables npb_shared) */
+const SBU='https://dseeuxxfnqqyfxibhtzm.supabase.co/rest/v1/npb_shared',SBK='sb_publishable_4r9h_23EI_by8mbvN9-Bmg_EGN4giCz';
+let SWHO='';try{SWHO=localStorage.getItem('npb_who')||''}catch(_){}
+let REM={},SBOK=null;
+const sbH={apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'};
+async function sbPull(){try{const r=await fetch(SBU+'?select=k,v,who,updated_at',{headers:sbH});if(!r.ok)throw 0;const a=await r.json();REM={};a.forEach(x=>REM[x.k]=x);SBOK=true;
+HV={};GP={};a.forEach(x=>{if(x.k.startsWith('inv:'))HV[x.k.slice(4)]=1;else if(x.k.startsWith('gp:'))GP[x.k.slice(3)]=x.v});
+try{localStorage.setItem('npb_inv',JSON.stringify(HV));localStorage.setItem('npb_gp',JSON.stringify(GP))}catch(_){}
+const a2=document.activeElement;if(!(a2&&a2.classList&&a2.classList.contains('gpi'))){if(CUR==='inventaire')inventaire();if(CUR==='prix')prix()}}catch(_){SBOK=false}sbBar()}
+async function sbPush(k,v){if(!SWHO){return}try{if(v==null||v===''){await fetch(SBU+'?k=eq.'+encodeURIComponent(k),{method:'DELETE',headers:sbH});delete REM[k]}else{await fetch(SBU+'?on_conflict=k',{method:'POST',headers:{...sbH,Prefer:'resolution=merge-duplicates'},body:JSON.stringify({k,v:String(v),who:SWHO,updated_at:new Date().toISOString()})});REM[k]={k,v:String(v),who:SWHO}}SBOK=true}catch(_){SBOK=false}sbBar()}
+function sbBar(){document.querySelectorAll('.sbbar').forEach(el=>{const L={fr:['Qui es-tu ?','Choisis ton prénom pour partager','Partagé entre les trois partenaires','Hors ligne : enregistré sur cet appareil'],en:['Who are you?','Pick your name to share','Shared between the three partners','Offline: saved on this device'],ar:['من أنت؟','اختر اسمك للمشاركة','مشترك بين الشركاء الثلاثة','دون اتصال: محفوظ على هذا الجهاز']}[LG];
+el.innerHTML=`<label>${L[0]} <select class="sbwho"><option value="">–</option>${['Abdelhafid','Turki','Salah'].map(n=>`<option ${n===SWHO?'selected':''}>${n}</option>`).join('')}</select></label><span class="${SBOK===false||!SWHO?'gwr':'gok'}">${!SWHO?L[1]:SBOK===false?L[3]:L[2]}</span>`})}
+document.addEventListener('change',e=>{const w=e.target.closest('.sbwho');if(!w)return;SWHO=w.value;try{localStorage.setItem('npb_who',SWHO)}catch(_){}sbBar();if(SWHO){Object.keys(HV).forEach(n=>{if(HV[n]&&!REM['inv:'+n])sbPush('inv:'+n,1)});Object.keys(GP).forEach(n=>{if(GP[n]&&!REM['gp:'+n])sbPush('gp:'+n,GP[n])})}});
+sbPull();setInterval(()=>{if(!document.hidden&&(CUR==='inventaire'||CUR==='prix'))sbPull()},15000);
 function cvSl(k,v){CV[k]=+v;const sc=window.scrollY;try{planR();capex();resume()}catch(_){}window.scrollTo(0,sc)}
 function planR(){const T=document.getElementById('planBody');if(!T)return;const R=Math.round,f=fm;
 const P0=payroll(RR,CV.ext)-CV.coo*COOP,Pc=P0+COOP,P1=payroll(RR.filter(r=>r[0]!=='g3'),CV.ext)-CV.coo*COOP;
