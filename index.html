@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
 <style>
 :root{--bg:#f6f2ea;--panel:#fffdf8;--fg:#1c2b33;--mute:#5d6b72;--line:#e1d9c9;--petrol:#0f3d4c;--petrol-ink:#f6f2ea;--copper:#b0693a;--ok:#2f6b4f;--warn:#9a6a14;--todo:#6b7a82;--serif:'Lora',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--bar:64px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a20;--panel:#13242c;--fg:#ece6d8;--mute:#9db0b8;--line:#25404b;--petrol:#0a2a35;--petrol-ink:#ece6d8;--copper:#d38a58;--ok:#6fbf98;--warn:#e0b25a;--todo:#8fa3ac;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a20;--panel:#162a33;--fg:#ece6d8;--mute:#9db0b8;--line:#2b4955;--petrol:#0e3644;--petrol-ink:#ece6d8;--copper:#d38a58;--ok:#6fbf98;--warn:#e0b25a;--todo:#8fa3ac;color-scheme:dark}}
 [hidden]{display:none!important}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--petrol)}
@@ -146,6 +146,60 @@ body.ar{font-family:'Noto Naskh Arabic','Inter',system-ui,sans-serif}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}.ctl label{display:flex;flex-direction:column;gap:6px;font:500 13px var(--sans)}.ctl label b{font:600 15px var(--serif);color:var(--copper)}.ctl input[type=range]{width:100%;accent-color:var(--copper)}
 .cc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}.cc h3{font:600 15px var(--serif);margin:0 0 4px}.cc p{font-size:13px;color:var(--mute);margin:0 0 8px}.cc svg{width:100%;height:auto;display:block}
 .cc text{fill:var(--fg);font:11px var(--sans)}.cc .m{fill:var(--mute)}.cc .ax{stroke:var(--line)}.cc .wh{fill:#fff;font-weight:600}
+
+/* v44 visuel */
+:root{--dome:url(dome.png);--gold:#e0b48c}
+main section{scroll-margin-top:70px}
+.top{background:linear-gradient(180deg,color-mix(in srgb,var(--petrol) 84%,#fff),var(--petrol));overflow:hidden}
+.top>*{position:relative;z-index:1}
+.top::before{content:"";position:absolute;z-index:0;inset-block:0;inset-inline-end:6px;width:130px;background:var(--gold);opacity:.2;-webkit-mask:var(--dome) 100% 100%/contain no-repeat;mask:var(--dome) 100% 100%/contain no-repeat;pointer-events:none}
+[dir=rtl] .top::before{-webkit-mask-position:0 100%;mask-position:0 100%}
+.top::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:36%;height:2px;background:var(--copper)}
+header.top .logo.mk{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.16)}
+.top b{display:flex;flex-direction:column-reverse;line-height:1.2}
+.top b>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top .bn{font:600 9.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-style:normal}
+.top .sub{font:600 18px var(--serif);letter-spacing:0;text-transform:none;color:var(--petrol-ink);display:block}
+.top .back{width:40px;height:40px;margin-inline-start:-8px;border-radius:12px;align-items:center;justify-content:center;flex:none}
+.top.hasback .back{display:flex}.top.hasback .logo{display:none}
+.top .back:active{background:rgba(255,255,255,.14)}.top .back:focus-visible{outline:2px solid var(--gold)}
+[dir=rtl] .back svg,[dir=rtl] .chev{transform:scaleX(-1)}
+.tile .chev{position:absolute;inset-inline-end:10px;top:14px;width:16px;height:16px;stroke:var(--copper)}
+.tile.mt{position:relative;padding-inline-end:30px}
+.mg{margin:22px 0 10px;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--copper)}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile .ic{background:linear-gradient(135deg,color-mix(in srgb,var(--copper) 22%,transparent),color-mix(in srgb,var(--copper) 8%,transparent))}
+#plus::after{content:"";display:block;width:96px;height:40px;margin:28px auto 0;background:var(--copper);opacity:.3;-webkit-mask:var(--dome) center/contain no-repeat;mask:var(--dome) center/contain no-repeat}
+#accueil{position:relative;overflow:hidden}#accueil>*{position:relative}
+#accueil::before{content:"";position:absolute!important;inset-inline-end:-40px;top:50px;width:300px;height:126px;background:var(--copper);opacity:.1;transform:rotate(-12deg);-webkit-mask:var(--dome) center/contain no-repeat;mask:var(--dome) center/contain no-repeat;pointer-events:none}
+main section h2{position:relative;padding-top:18px;margin-top:22px}
+main section h2::before{content:"";position:absolute;top:0;inset-inline-start:0;width:30px;height:13px;background:var(--copper);-webkit-mask:var(--dome) 0 100%/contain no-repeat;mask:var(--dome) 0 100%/contain no-repeat}
+main section h2::after{content:"";position:absolute;top:6px;inset-inline:38px 0;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+[dir=rtl] main section h2::after{background:linear-gradient(270deg,var(--line),transparent)}
+[dir=rtl] main section h2::before{-webkit-mask-position:100% 100%;mask-position:100% 100%}
+.card h2,.tile h2,details h2,#bienvenue h2{padding-top:0;margin-top:0}
+.card h2::before,.card h2::after,.tile h2::before,.tile h2::after,details h2::before,details h2::after,#bienvenue h2::before,#bienvenue h2::after{display:none}
+.ph{position:relative;overflow:hidden}
+.ph::after{content:"";position:absolute;inset-inline-end:8px;bottom:-3px;width:72px;height:30px;background:var(--copper);opacity:.14;-webkit-mask:var(--dome) center/contain no-repeat;mask:var(--dome) center/contain no-repeat;pointer-events:none}
+.rhk>div:first-child{grid-column:1/-1;position:relative;overflow:hidden;background:var(--petrol);color:var(--petrol-ink);border-color:transparent;padding:16px 18px}
+.rhk>div:first-child>*{position:relative;z-index:1}
+.rhk>div:first-child b{font-size:34px}
+.rhk>div:first-child span{color:color-mix(in srgb,var(--petrol-ink) 78%,transparent)}
+.rhk>div:first-child::after{content:"";position:absolute;inset-inline-end:-8px;bottom:-6px;width:180px;height:76px;background:var(--gold);opacity:.2;-webkit-mask:var(--dome) 100% 100%/contain no-repeat;mask:var(--dome) 100% 100%/contain no-repeat}
+[dir=rtl] .rhk>div:first-child::after{-webkit-mask-position:0 100%;mask-position:0 100%}
+.rht th{font-size:10.5px;letter-spacing:.06em}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dn .sl[stroke="var(--petrol)"]{stroke:#2f7389}:root:not([data-theme="light"]) .dn .sl[stroke="var(--todo)"]{stroke:#9fb2ba}}
+@media (max-width:899px){
+.tabs{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:0 8px 24px rgba(15,61,76,.2);padding:6px}
+@supports (backdrop-filter:blur(1px)){.tabs{background:color-mix(in srgb,var(--panel) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
+.tabs a{position:relative;isolation:isolate;transition:color .2s}
+.tabs a[aria-current="page"]{color:var(--fg);font-weight:600}
+.tabs a[aria-current="page"]::before{content:"";position:absolute;inset:0 4px;border-radius:16px;background:color-mix(in srgb,var(--copper) 16%,transparent);z-index:-1;animation:pop .22s ease-out}
+.tabs a[aria-current="page"] svg{stroke:var(--copper);stroke-width:2;fill:color-mix(in srgb,var(--copper) 22%,transparent)}
+main{padding-bottom:calc(var(--bar) + 60px + env(safe-area-inset-bottom,0px))}
+}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tabs a::before{animation:none!important}}
 </style><style>
 header.top .logo.mk{width:34px;height:34px;border-radius:8px;object-fit:cover;background:var(--petrol)}
 .who{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:6px 0 14px}
@@ -163,7 +217,7 @@ header.top .logo.mk{width:34px;height:34px;border-radius:8px;object-fit:cover;ba
 @media (max-width:380px){.dn{grid-template-columns:1fr}}
 .dn svg{width:150px;height:150px;display:block;margin:0 auto;overflow:visible}
 .dn .sl{cursor:pointer;transition:opacity .2s,stroke-width .2s;outline:none}.dn .sl:focus-visible{stroke:var(--fg)}
-.dn.has .sl:not(.sel){opacity:.28}.dn .sl.sel{stroke-width:32}
+.dn.has .sl:not(.sel){opacity:.28}.dn .sl.sel{stroke-width:26}
 .dn .c1{font:600 17px var(--serif);fill:var(--fg);text-anchor:middle}.dn .c1.sm{font-size:13px}.dn .c2{font:500 9.5px var(--sans);fill:var(--mute);text-anchor:middle}
 .dn .lg{display:flex;flex-direction:column;gap:4px}
 .dn .lgi{display:grid;grid-template-columns:12px minmax(0,1fr);gap:8px;align-items:center;text-align:start;background:none;border:1px solid transparent;border-radius:8px;padding:5px 7px;font:inherit;font-size:12.5px;color:var(--fg);cursor:pointer}
@@ -217,7 +271,7 @@ header.top .logo.mk{width:34px;height:34px;border-radius:8px;object-fit:cover;ba
 </head><body>
 <div class="splash" id="splash" role="button" tabindex="0" aria-label="New Project"><div><img class="spl" src="logo-dark.png" alt="New Project Bakery &amp; Cafe"><p class="tap" id="tap">Touchez pour entrer</p></div></div>
 <script>(function(){var sp=document.getElementById("splash"),lg="fr";try{lg=localStorage.getItem("npb_lg")||"fr";if(sessionStorage.getItem("npb_ent")||sessionStorage.getItem("npb_in")){sp.remove();return}}catch(e){}document.getElementById("tap").textContent={fr:"Touchez pour entrer",en:"Tap to enter",ar:"المس للدخول"}[lg]||"Touchez pour entrer";function go(){try{sessionStorage.setItem("npb_ent","1")}catch(e){}sp.classList.add("out");setTimeout(function(){sp.remove()},600)}sp.onclick=go;sp.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}})()</script>
-<header class="top"><img class="logo mk" src="mark.png" alt=""><b>New Project Bakery<span class="sub" id="sub">Espace partenaires</span></b></header>
+<header class="top"><button type="button" class="back" id="back" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><img class="logo mk" src="mark.png" alt=""><b><i class="bn">New Project Bakery</i><span class="sub" id="sub">Espace partenaires</span></b></header>
 <div class="shell">
 <nav class="side" id="side" aria-label="Rubriques"></nav>
 <main>
@@ -357,7 +411,7 @@ header.top .logo.mk{width:34px;height:34px;border-radius:8px;object-fit:cover;ba
 
 <section id="plus" hidden>
 <div class="eyebrow">Toutes les rubriques</div><h1>Plus</h1>
-<div class="list" id="more"></div>
+<div id="more"></div>
 </section>
 
 <section id="legal" hidden>
@@ -450,10 +504,10 @@ header.top .logo.mk{width:34px;height:34px;border-radius:8px;object-fit:cover;ba
 <nav class="tabs" id="tabs" aria-label="Navigation"></nav>
 <script src="tr.js"></script>
 <script>
-const I={attentes:'<path d="M7 3h8l4 4v14H7zM14 3v5h5M10 14l2 2 3-4"/>',ecosysteme:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="1.8"/><circle cx="12" cy="20" r="1.8"/><circle cx="4" cy="12" r="1.8"/><circle cx="20" cy="12" r="1.8"/><path d="M12 9V5.8M12 15v3.2M9 12H5.8M15 12h3.2"/>',equipe:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.9.2 5 2.4 5 5.3"/>',resume:'<path d="M12 3a9 9 0 109 9h-9z"/><path d="M15 3.5A9 9 0 0120.5 9H15z"/>',accueil:'<path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/>',scenario:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10"/>',flagship:'<path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9a3 3 0 006 0 3 3 0 006 0 3 3 0 004 0M10 20v-5h4v5"/>',plan:'<path d="M4 20V10m6 10V4m6 16v-7m4 7H3"/>',plus:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',legal:'<path d="M12 3v18M6 21h12M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/>',contrats:'<path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/>',capex:'<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9M12 12l-6.4 6.4"/>',apps:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2M9.5 7.5h5M9.5 11h5"/>',b2b:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 14h18"/>',noms:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',ca:'<path d="M4 19V9m5 10V5m5 14v-8m5 8V7"/><path d="M3 21h18"/>',rh:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0112 0v1M16 5a3 3 0 010 6M21 20v-1a5 5 0 00-4-5"/>',gantt:'<path d="M3 5h10M7 10h12M5 15h9M9 20h12"/>',chocolat:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9h14M5 15h14M12 3v18"/>'};
+const I={attentes:'<path d="M7 3h8l4 4v14H7zM14 3v5h5M10 14l2 2 3-4"/>',ecosysteme:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="1.8"/><circle cx="12" cy="20" r="1.8"/><circle cx="4" cy="12" r="1.8"/><circle cx="20" cy="12" r="1.8"/><path d="M12 9V5.8M12 15v3.2M9 12H5.8M15 12h3.2"/>',equipe:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.9.2 5 2.4 5 5.3"/>',resume:'<path d="M12 3a9 9 0 109 9h-9z"/><path d="M15 3.5A9 9 0 0120.5 9H15z"/>',accueil:'<path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/>',scenario:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10"/>',flagship:'<path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9a3 3 0 006 0 3 3 0 006 0 3 3 0 004 0M10 20v-5h4v5"/>',plan:'<path d="M4 20V10m6 10V4m6 16v-7m4 7H3"/>',plus:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.7"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.7"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.7"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.7"/>',legal:'<path d="M12 3v18M6 21h12M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/>',contrats:'<path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/>',capex:'<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9M12 12l-6.4 6.4"/>',apps:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2M9.5 7.5h5M9.5 11h5"/>',b2b:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 14h18"/>',noms:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',ca:'<path d="M4 19V9m5 10V5m5 14v-8m5 8V7"/><path d="M3 21h18"/>',rh:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0112 0v1M16 5a3 3 0 010 6M21 20v-1a5 5 0 00-4-5"/>',gantt:'<path d="M3 5h10M7 10h12M5 15h9M9 20h12"/>',chocolat:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9h14M5 15h14M12 3v18"/>'};
 const ic=k=>`<svg class="i" viewBox="0 0 24 24">${I[k]}</svg>`;
 const S=[["accueil","Accueil","",""],["resume","Résumé du projet","Vue d'ensemble et chiffres clés","p-ok|Disponible"],["equipe","Premier staff","Les trois premières personnes","p-wip|À compléter"],["ecosysteme","Écosystème","Qui pilote quoi autour du projet","p-wip|À compléter"],["attentes","Ce que j'attends de vous","Rôles, contrats et pacte d'associés","p-todo|À discuter"],["scenario","Scénario retenu","Cuisine centrale : plan et choix","p-wip|À valider"],["flagship","Flagship","Trois meilleurs sites, distances","p-ok|Disponible"],["gantt","Planning (Gantt)","Du démarrage de la cuisine au 1er avril","p-wip|Ossature"],["rh","Ressources humaines","Équipe, contrats, logement, négociation","p-wip|Ossature"],["ca","Chiffre d'affaires requis","Salaires, matières et ventes à atteindre","p-wip|Ossature"],["plan","Besoins en financement","Investissement, ventes, rentabilité","p-wip|En cours"],["capex","CAPEX et OPEX","Investissements et coûts mensuels","p-wip|En cours"],["legal","Légal","Structure, licences, baux","p-todo|À compléter"],["contrats","Contrats","Accords des parties","p-todo|À compléter"],["b2b","B2B et projets potentiels","Débouchés professionnels et idées","p-todo|Idées"],["apps","Applications de livraison","Commissions et coûts des plateformes","p-wip|Chiffres reçus"],["chocolat","Projets chocolat","LEVORIA et autres gammes","p-wip|En construction"],["noms","Noms de bakery","NABATE, AVELINE, NOISETTE, OTTO…","p-wip|Choix en cours"]];
-const TABS=[["accueil","Accueil"],["scenario","Cuisine"],["flagship","Flagship"],["plan","Business"],["plus","Plus"]];
+const TABS=[["accueil","Accueil"],["scenario","Cuisine"],["flagship","Flagship"],["plan","Finance"],["plus","Plus"]];
 const MORE=["resume","equipe","ecosysteme","attentes","gantt","rh","ca","capex","legal","contrats","b2b","apps","chocolat","noms"];
 // Documents liés : {t,d,u}. Consultation en ligne uniquement.
 const DOCS={scenario:[{t:"Dossier technique, scénario 2",d:"FR",u:"docs/technique-fr/"},{t:"Technical dossier, scenario 2",d:"EN",u:"docs/technique-en/"},{t:"Comparatif des six scénarios",d:"FR",u:"docs/scenarios-fr/"},{t:"Six layout scenarios",d:"EN",u:"docs/scenarios-en/"}],flagship:[{t:"Étude d'emplacement du flagship",d:"FR",u:"docs/flagship-fr/"},{t:"Flagship location study",d:"EN",u:"docs/flagship-en/"}]};
@@ -462,7 +516,7 @@ let LG='fr';try{LG=localStorage.getItem('npb_lg')||'fr'}catch(_){}
 const SL={en:{attentes:['What I expect from you','Roles, contracts, shareholders’ agreement','To discuss'],ecosysteme:['Ecosystem','Who drives what around the project','To complete'],equipe:['First staff','The first three people','To complete'],resume:['Project summary','Overview and key figures','Available'],scenario:['Chosen scenario','Central kitchen: layout and choice','To validate'],flagship:['Flagship','Top three sites, distances','Available'],ca:['Sales needed','Payroll, ingredients and sales to reach','Draft'],rh:['Human resources','Team, contracts, housing, negotiation','Draft'],gantt:['Planning (Gantt)','From kitchen start-up to 1 April','Draft'],plan:['Funding needs','Investment, sales, profitability','In progress'],legal:['Legal','Structure, licences, leases','To complete'],contrats:['Contracts','Agreements between the parties','To complete'],b2b:['B2B and potential projects','Professional outlets and ideas','Ideas'],capex:['CAPEX and OPEX','Investment and monthly costs','In progress'],apps:['Delivery apps','Platform commissions and costs','Figures received'],chocolat:['Chocolate projects','LEVORIA and other ranges','Being built'],noms:['Bakery names','NABATE, AVELINE, NOISETTE, OTTO…','Choice under way']},
 ar:{attentes:['ما أتوقعه منكم','الأدوار والعقود واتفاقية الشركاء','للنقاش'],ecosysteme:['المنظومة','من يقود ماذا حول المشروع','للإكمال'],equipe:['الفريق الأول','الأشخاص الثلاثة الأوائل','للإكمال'],resume:['ملخص المشروع','نظرة عامة وأرقام رئيسية','متاح'],scenario:['السيناريو المختار','المطبخ المركزي: المخطط والاختيار','للاعتماد'],flagship:['المتجر الرئيسي','أفضل ثلاثة مواقع والمسافات','متاح'],ca:['المبيعات المطلوبة','الرواتب والمواد والمبيعات المستهدفة','مسودة'],rh:['الموارد البشرية','الفريق والعقود والسكن والتفاوض','مسودة'],gantt:['الجدول الزمني (غانت)','من انطلاق المطبخ إلى 1 أبريل','مسودة'],plan:['احتياجات التمويل','الاستثمار والمبيعات والربحية','قيد الإنجاز'],legal:['الشؤون القانونية','الهيكل والتراخيص وعقود الإيجار','قيد الإعداد'],contrats:['العقود','الاتفاقيات بين الأطراف','قيد الإعداد'],b2b:['الشركات والمشاريع المحتملة','منافذ البيع للشركات والأفكار','أفكار'],capex:['الاستثمار والتشغيل','الاستثمارات والتكاليف الشهرية','قيد الإنجاز'],apps:['تطبيقات التوصيل','عمولات المنصات وتكاليفها','أرقام مستلمة'],chocolat:['مشاريع الشوكولاتة','LEVORIA وسلاسل أخرى','قيد البناء'],noms:['أسماء المخبز','NABATE وAVELINE وNOISETTE وOTTO…','الاختيار جارٍ']}};
 const tr=id=>{const q=S.find(x=>x[0]===id);if(!q)return[nm[id]||'','','',''];const[c,l]=(q[3]||'|').split('|');const o=LG!=='fr'&&SL[LG][id];return o?[o[0],o[1],c,o[2]]:[q[1],q[2],c,l]};
-const TL={fr:['Accueil','Cuisine','Flagship','Financement','Plus'],en:['Home','Kitchen','Flagship','Funding','More'],ar:['الرئيسية','المطبخ','المتجر','التمويل','المزيد']};
+const TL={fr:['Accueil','Cuisine','Flagship','Finance','Plus'],en:['Home','Kitchen','Flagship','Finance','More'],ar:['الرئيسية','المطبخ','المتجر','المالية','المزيد']};
 const TX={fr:{sal:'السلام عليكم',ey:'Salam alaikum · Bienvenue',p:"Chers partenaires, bienvenue dans l'espace de notre projet. Nous le construisons ensemble, et chacun y suit l'avancement, au même endroit.",who:'Qui êtes-vous ?',go:'Entrer dans l\u2019application',par:'Partenaire',inst:"Installer l'application",ios:'Sur iPhone : touchez Partager, puis « Sur l\'écran d\'accueil ».',hello:'Salam alaikum',aey:'Espace partenaires',lead:"Voici l'avancement du projet. Touche une rubrique pour l'ouvrir.",chg:'Changer de partenaire',rub:'Rubriques',next:'Prochaines étapes',sub:'Espace partenaires',more:'Plus',open:'Ouvrir',
 gey:'Planning',gt:'Du démarrage à l’ouverture',gl:"Début de l'activité de la cuisine centrale fin janvier 2027, ouverture du premier flagship le 1er avril 2027.",gn:"Ossature à affiner ensemble. Point de vigilance : cinq semaines de travaux pour le flagship, c'est serré, à valider dès que le site est choisi.",today:"Aujourd'hui",mon:['Janv.','Févr.','Mars','Avr.','Mai']},
 en:{sal:'السلام عليكم',ey:'Peace be upon you · Welcome',p:'Dear partners, welcome to our project space. We are building it together, and each of us follows the progress here, in one place.',who:'Who are you?',go:'Enter the app',par:'Partner',inst:'Install the app',ios:'On iPhone: tap Share, then “Add to Home Screen”.',hello:'Salam alaikum',aey:'Partners area',lead:'Here is the project progress. Tap a section to open it.',chg:'Switch partner',rub:'Sections',next:'Next steps',sub:'Partners area',more:'More',open:'Open',
@@ -474,7 +528,9 @@ function nav(){const q=(i)=>tr(i);
 document.getElementById('side').innerHTML=S.map(s=>`<a href="#${s[0]}" data-id="${s[0]}">${ic(s[0])}${s[0]==='accueil'?TL[LG][0]:q(s[0])[0]}</a>`).join('');
 document.getElementById('tabs').innerHTML=TABS.map((t,i)=>`<a href="#${t[0]}" data-tab="${t[0]}">${ic(t[0])}<span>${TL[LG][i]}</span></a>`).join('');
 document.getElementById('tiles').innerHTML=S.slice(1).map(([id])=>{const[t,d,c,l]=q(id);return `<a class="tile" href="#${id}"><span class="ic">${ic(id)}</span><b>${t}</b><p>${d}</p><span class="pill ${c}">${l}</span></a>`}).join('');
-document.getElementById('more').innerHTML=MORE.map(id=>{const[t,d]=q(id);return `<a class="row" href="#${id}"><div><b>${t}</b><span class="d">${d}</span></div><span class="go">${TX[LG].open}</span></a>`}).join('')}
+const PG={fr:['Projet','Chiffres','Juridique','Idées et marque'],en:['Project','Figures','Legal','Ideas and brand'],ar:['المشروع','الأرقام','القانون','الأفكار والعلامة']},PGI=[['resume','equipe','ecosysteme','attentes','gantt','rh'],['ca','capex'],['legal','contrats'],['b2b','apps','chocolat','noms']];
+document.getElementById('more').innerHTML=PGI.map((g,k)=>`<div class="mg">${PG[LG][k]}</div><div class="mgrid">`+g.map(id=>{const[t,d]=q(id);return `<a class="tile mt" href="#${id}"><span class="ic">${ic(id)}</span><b>${t}</b><p>${d}</p><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>`}).join('')+`</div>`).join('');
+const BK={fr:'Retour',en:'Back',ar:'رجوع'};document.getElementById('back').setAttribute('aria-label',BK[LG])}
 for(const k in DOCS){document.getElementById('docs-'+k).innerHTML=DOCS[k].map(x=>`<a class="row" href="${x.u}" target="_blank" rel="noopener"><div><b>${x.t}</b><span class="d">${x.d}</span></div><span class="go">Consulter</span></a>`).join('')}
 
 // ---- B2B
@@ -532,7 +588,8 @@ document.getElementById('who').onclick=e=>{const b=e.target.closest('button');if
 document.getElementById('chg').onclick=()=>{try{sessionStorage.removeItem('npb_in')}catch(_){window.__in=null}};
 const who=()=>{try{return sessionStorage.getItem('npb_in')}catch(_){return window.__in||null}};
 const ids=['bienvenue'].concat(S.map(s=>s[0])).concat(['plus']).concat(NOMS.map(x=>'nom-'+x.k));NOMS.forEach(x=>nm['nom-'+x.k]=x.n);
-function route(){let id=ids.includes(location.hash.slice(1))?location.hash.slice(1):"accueil";
+let CUR=null,SC={},HS=[];const ROOT=['accueil','bienvenue','scenario','flagship','plan','plus'];
+function route(){if(CUR)SC[CUR]=window.scrollY;let id=ids.includes(location.hash.slice(1))?location.hash.slice(1):"accueil";
 if(!who())id='bienvenue';
 document.body.classList.toggle('gate',id==='bienvenue');
 if(who())document.getElementById('hello').textContent=TX[LG].hello
@@ -540,7 +597,11 @@ document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==id);
 const tab=(MORE.includes(id)||id.startsWith('nom-'))?'plus':id;
 document.querySelectorAll('#tabs a').forEach(a=>a.dataset.tab===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 document.querySelectorAll('#side a').forEach(a=>a.dataset.id===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-document.getElementById('sub').textContent=(id==='accueil'||id==='bienvenue')?TX[LG].sub:(id==='gantt'?tr('gantt')[0]:(S.some(x=>x[0]===id)?tr(id)[0]:(nm[id]||TX[LG].more)));window.scrollTo(0,0)}
+document.getElementById('sub').textContent=(id==='accueil'||id==='bienvenue')?TX[LG].sub:(id==='gantt'?tr('gantt')[0]:(S.some(x=>x[0]===id)?tr(id)[0]:(nm[id]||TX[LG].more)));
+const prev=CUR,isBack=HS.length>1&&HS[HS.length-2]===id;if(isBack)HS.pop();else if(HS[HS.length-1]!==id)HS.push(id);CUR=id;
+document.querySelector('.top').classList.toggle('hasback',!ROOT.includes(id));
+if(id!==prev)window.scrollTo(0,isBack?(SC[id]||0):0)}
+document.getElementById('back').onclick=()=>{if(HS.length>1)history.back();else location.hash=CUR&&CUR.startsWith('nom-')?'#noms':(MORE.includes(CUR)?'#plus':'#accueil')};
 
 const GD=[['g',{fr:'Cadrage',en:'Foundations',ar:'التأسيس'}],
 ['t','12-21','01-08',{fr:'Valider le scénario de cuisine et le site du flagship',en:'Validate the kitchen scenario and the flagship site',ar:'اعتماد سيناريو المطبخ وموقع المتجر الرئيسي'}],
@@ -761,7 +822,7 @@ document.getElementById('caEy').textContent=X.ey;document.getElementById('caT').
 /* ---- camemberts interactifs ---- */
 const DN={};
 function donut(id,data,unit,center){const tot=data.reduce((a,d)=>a+d[1],0)||1,R=50,C=2*Math.PI*R;DN[id]={data,tot,unit,center};let off=0;
-const seg=data.map((d,i)=>{const len=d[1]/tot*C,o=`<circle class="sl" data-dn="${id}" data-i="${i}" r="${R}" cx="70" cy="70" fill="none" stroke="${d[2]}" stroke-width="26" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)" tabindex="0" role="button" aria-label="${d[0]} : ${fm(Math.round(d[1]))} ${unit}"/>`;off+=len;return o}).join('');
+const seg=data.map((d,i)=>{const len=d[1]/tot*C,o=`<circle class="sl" data-dn="${id}" data-i="${i}" r="${R}" cx="70" cy="70" fill="none" stroke="${d[2]}" stroke-width="20" stroke-dasharray="${Math.max(len-1.6,.4)} ${C-Math.max(len-1.6,.4)}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)" tabindex="0" role="button" aria-label="${d[0]} : ${fm(Math.round(d[1]))} ${unit}"/>`;off+=len;return o}).join('');
 const lg=data.map((d,i)=>`<button type="button" class="lgi" data-dn="${id}" data-i="${i}"><i style="background:${d[2]}"></i><span>${d[0]}</span><em>${fm(Math.round(d[1]))} · ${Math.round(d[1]/tot*100)} %</em></button>`).join('');
 return `<div class="dn" id="dn-${id}"><svg viewBox="0 0 140 140" role="group">${seg}<text class="c1${fm(Math.round(tot)).length>7?' sm':''}" x="70" y="68">${fm(Math.round(tot))}</text><text class="c2" x="70" y="84">${center}</text></svg><div class="lg">${lg}</div></div>`}
 function dnSel(id,i){const o=DN[id],box=document.getElementById('dn-'+id);if(!o||!box)return;
@@ -894,7 +955,7 @@ if(lab)OP.push(['Loyer de la cuisine centrale',lab,'#b08d57']);
 OP.push(['Autres charges (énergie, transport, assurances, marketing)',oth2-lab,'#7a5a8a'],['Bénéfice net visé',B0.tg*CV.net/100,'var(--todo)']);
 const sl=(k,lab2,val,min,max,st,u)=>`<label>${lab2}<b>${val}</b><input type="range" id="q-${k}" min="${min}" max="${max}" step="${st}" value="${CV[k]}"></label>`;
 let h=`<div class="ctl">${sl('surf','Surface du flagship',CV.surf+' m²',120,350,10)}${sl('fit','Aménagement par m²',f(CV.fit)+' SAR',3000,8000,100)}${sl('lab','Loyer de la cuisine centrale par mois',CV.lab?f(CV.lab)+' SAR':'à obtenir',0,150000,5000)}</div>`;
-h+=`<div class="rhk"><div><b>${f(R(fo+fe))}</b><span>Flagship avant ouverture (SAR)</span></div><div><b>${f(CKT-HS)}</b><span>Équipements de la cuisine centrale à acheter (SAR)</span></div><div><b>${f(R(fo+fe+CKT-HS))}</b><span>Total CAPEX, avant vérification de la liste (SAR)</span></div></div>`;
+h+=`<div class="rhk"><div><b>${f(R(fo+fe+CKT-HS))}</b><span>Total CAPEX, avant vérification de la liste (SAR)</span></div><div><b>${f(R(fo+fe))}</b><span>Flagship avant ouverture (SAR)</span></div><div><b>${f(CKT-HS)}</b><span>Équipements de la cuisine centrale à acheter (SAR)</span></div></div>`;
 h+=`<h2>CAPEX du flagship</h2><p class="gnote">Aménagement complet à ${f(CV.fit)} SAR par m² sur ${CV.surf} m², plus les équipements. Prix hors TVA.</p><div class="cc">${donut('cxf',FL.map(g=>[g[0],g[1],g[2]]),'SAR','SAR au total')}</div><div class="cxl">${det('cxf',FL)}</div>`;
 h+=`<h2>CAPEX de la cuisine centrale</h2><p class="gnote">Ce qu’il reste à acheter dans la cuisine centrale : ${f(CKT-HS)} SAR sur ${f(CKT)} SAR d’équipements du scénario 2. Ce qui est coché « déjà là » dans le tableau ci-dessous est retiré.</p><div class="cc">${donut('cxc',CK.map(g=>[g[0],g[1],g[2]]),'SAR','SAR au total')}</div><div class="cxl">${det('cxc',CK)}</div>`;
 h+=`<h2>Tableau des équipements de la cuisine centrale</h2><p class="gnote">Coche « déjà là » pour ce qui existe déjà dans la cuisine de l’hôtel. Le reste est à acheter. Les totaux, les graphiques et le besoin de financement se mettent à jour. Ce choix est gardé sur cet appareil.</p><div class="rhk"><div><b>${f(HS)}</b><span>Déjà sur place (SAR)</span></div><div><b>${f(CKT-HS)}</b><span>À acheter (SAR)</span></div></div><div class="rhw"><table class="rht cxt"><tr><th>Équipement</th><th>SAR</th><th>Déjà là</th></tr>${CKI.map((r,i)=>`<tr class="${hv(r)?'have':''}"><td>${r[0]}${r[2]>1?' <span class="q">×'+r[2]+'</span>':''}</td><td class="n">${f(r[1])}</td><td><input type="checkbox" class="hvc" data-i="${i}" ${hv(r)?'checked':''} aria-label="${r[0].replace(/"/g,'')}"></td></tr>`).join('')}<tr class="sub"><td>Total scénario 2</td><td class="n">${f(CKT)}</td><td></td></tr></table></div>`;
