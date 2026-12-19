@@ -328,6 +328,15 @@ body:not(.gate) main .lgsw:not(.hd){display:none}
 .cdi{font:600 20px/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--fg);min-height:48px}
 .cdi:focus{outline:2px solid var(--copper);outline-offset:1px}.cdm{margin:0;color:#a33;font-size:14px}.cdi::placeholder{letter-spacing:0;text-transform:none;font-weight:400}
 #suivi .row .sub{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+
+#accueil .ahero{position:relative;border-radius:16px;overflow:hidden;padding:26px 20px 22px;margin:2px 0 14px;color:#f6f2ea;background:linear-gradient(100deg,rgba(10,32,42,.92) 0%,rgba(10,32,42,.72) 55%,rgba(10,32,42,.38) 100%),url(hotel.jpg) center/cover}
+#accueil .ahero .eyebrow{color:#e0b48c}#accueil .ahero h1{color:#fff;font-size:clamp(30px,6vw,44px);margin:6px 0 10px}#accueil .ahero .lead{color:#e8e2d4;max-width:640px;margin:0}#accueil .ahero #chg{color:#e0b48c;font-weight:600;text-decoration:none}
+.akp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}@media(min-width:760px){.akp{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kp .kl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--copper)}.kp b{font:600 24px/1.15 var(--serif);color:var(--petrol)}.kp .kd{font-size:13px;color:var(--mute)}
+.alv{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}@media(min-width:900px){.alv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.alv .pri{margin:0}.lvs{color:#fff!important;min-height:78px}.lvs b,.lvs .pc,.lvs .pn{color:#fff}.lvs .pc{background:rgba(255,255,255,.2)}.lvs .pn{background:rgba(255,255,255,.22)}
+.lvs::after{border-color:#fff!important}
 </style>
 </head><body>
 <div class="splash" id="splash" role="button" tabindex="0" aria-label="New Project"><div><img class="spl" src="logo-dark.png" alt="New Project Bakery &amp; Cafe"><p class="tap" id="tap">Touchez pour entrer</p></div></div>
@@ -357,9 +366,10 @@ body:not(.gate) main .lgsw:not(.hd){display:none}
 
 <section id="accueil" hidden>
 <div class="lgsw"></div>
-<div class="eyebrow" id="aEy"></div>
+<div class="ahero"><div class="eyebrow" id="aEy"></div>
 <h1 id="hello">Salam alaikum</h1>
-<p class="lead"><span id="aLead"></span> <a href="#bienvenue" id="chg" hidden style="color:var(--copper);font-weight:600;text-decoration:none"></a></p>
+<p class="lead"><span id="aLead"></span> <a href="#bienvenue" id="chg" hidden></a></p></div>
+<div class="akp" id="akp"></div>
 <details class="pri" id="pr1" open><summary><span class="pn">1</span><b id="aUrgT"></b><span class="pc" id="urgN"></span></summary><div id="urg"></div></details>
 <div id="aGroups"></div>
 </section>
@@ -592,10 +602,14 @@ const UR=[[{fr:'Légal',en:'Legal',ar:'قانوني'},[['u1',{fr:'Recevoir l’o
 [{fr:'Opérationnel',en:'Operations',ar:'تشغيلي'},[['u4',{fr:'Confirmer le scénario d’aménagement de la Central Kitchen',en:'Confirm the Central Kitchen layout scenario',ar:'تأكيد سيناريو تجهيز المطبخ المركزي'}],['u5',{fr:'Choisir le site du prochain flagship',en:'Choose the next flagship site',ar:'اختيار موقع المتجر الرئيسي القادم'}],['u6',{fr:'Confirmer le loyer de la Central Kitchen',en:'Confirm the Central Kitchen rent',ar:'تأكيد إيجار المطبخ المركزي'}],['u7',{fr:'Saisir les prix du groupe de l’hôtel',en:'Enter the hotel group’s prices',ar:'إدخال أسعار مجموعة الفندق'}]]],
 [{fr:'Technique',en:'Technical',ar:'تقني'},[['u8',{fr:'Recevoir la liste des équipements disponibles sur place',en:'Receive the list of equipment available on site',ar:'استلام قائمة المعدات المتوفرة في الموقع'}],['u9',{fr:'Cocher l’inventaire : disponible ou manquant',en:'Tick the inventory: available or missing',ar:'تعليم الجرد: متوفر أو ناقص'}],['u10',{fr:'Valider les raccordements eau, gaz et électricité',en:'Validate water, gas and electricity connections',ar:'اعتماد توصيلات المياه والغاز والكهرباء'}]]]];
 const UT={fr:['Ce que j’attends de vous','Tout le dossier','Voir le détail'],en:['What I expect from you','The whole file','See details'],ar:['ما أنتظره منكم','كل الملف','عرض التفاصيل']};
-function urgR(){try{const T=UT[LG];document.getElementById('aUrgT').textContent=T[0];
+function urgR(){try{kpiR();const T=UT[LG];document.getElementById('aUrgT').textContent=T[0];
 const all=UR.reduce((a,g)=>a.concat(g[1]),[]),dn=all.filter(x=>TD[x[0]]).length;document.getElementById('urgN').textContent=dn+' / '+all.length;
 document.getElementById('urg').innerHTML=UR.map(([gt,items])=>`<div class="mg">${gt[LG]}</div><ul class="todo">`+items.map(([id,t])=>{const on=!!TD[id];return `<li class="${on?'dn2':''}"><label><input type="checkbox" class="urgc" data-id="${id}" ${on?'checked':''}><span>${t[LG]}</span></label></li>`}).join('')+`</ul>`).join('')+`<a class="chip2" href="#attentes" style="display:inline-block;margin-top:8px">${T[2]}</a>`}catch(_){}}
 document.addEventListener('change',e=>{const c=e.target.closest('.urgc');if(!c)return;const id=c.dataset.id;if(c.checked)TD[id]=1;else delete TD[id];try{localStorage.setItem('npb_td',JSON.stringify(TD))}catch(_){}sbPush('td:'+id,c.checked?1:null);urgR()});
+const KP={fr:{ck:'Cuisine centrale',ckd:'Fin janvier 2027',fl:'Flagship',fld:'1er avril 2027',d:'jours',go:'Ouverture dans',pt:'Associés',ptd:'Abdelhafid, Turki, Salah',tk:'Ce que j’attends de vous',tkd:'Points faits',cur:'En cours'},en:{ck:'Central kitchen',ckd:'End of January 2027',fl:'Flagship',fld:'1 April 2027',d:'days',go:'Opening in',pt:'Partners',ptd:'Abdelhafid, Turki, Salah',tk:'What I expect from you',tkd:'Items done',cur:'Started'},ar:{ck:'المطبخ المركزي',ckd:'نهاية يناير 2027',fl:'المتجر الرئيسي',fld:'1 أبريل 2027',d:'يوماً',go:'الافتتاح بعد',pt:'الشركاء',ptd:'عبد الحفيظ، تركي، صلاح',tk:'ما أنتظره منكم',tkd:'نقاط منجزة',cur:'انطلق'}};
+function kpiR(){try{const K=KP[LG],now=new Date(),dd=t=>Math.ceil((new Date(t+'T00:00:00')-now)/864e5),a=dd('2027-01-31'),b=dd('2027-04-01');const all=UR.reduce((x,g)=>x.concat(g[1]),[]),dn=all.filter(x=>TD[x[0]]).length;
+const t=(n,l,d,c)=>`<div class="kp ${c||''}"><span class="kl">${l}</span><b>${n}</b><span class="kd">${d}</span></div>`;
+document.getElementById('akp').innerHTML=t(a>0?a+' '+K.d:K.cur,K.ck,K.ckd)+t(b>0?b+' '+K.d:K.cur,K.fl,K.fld)+t(dn+' / '+all.length,K.tk,K.tkd,'kp2')+t('3',K.pt,K.ptd)}catch(_){}}
 function nav(){const q=(i)=>tr(i);
 
 document.getElementById('tabs').innerHTML=TABS.map((t,i)=>`<a href="#${t[0]}" data-tab="${t[0]}">${ic(t[0])}<span>${TL[LG][i]}</span></a>`).join('');
@@ -604,7 +618,9 @@ const THUMB={chocolat:'docs/brandbook-levoria/img/thumb.jpg',noms:'docs/brandboo
 const AG=[{fr:'Le projet',en:'The project',ar:'المشروع'},{fr:'Les chiffres',en:'The figures',ar:'الأرقام'},{fr:'Le cadre légal',en:'Legal framework',ar:'الإطار القانوني'},{fr:'Plus tard : idées et marque',en:'Later: ideas and brand',ar:'لاحقاً: أفكار وعلامة'}],AI=[['resume','equipe','ecosysteme','scenario','flagship','gantt'],['plan','capex','inventaire','prix','ca','rh'],['legal','contrats'],['b2b','apps','chocolat','noms']];
 const SG=[[UT[LG][0],['attentes']]].concat(AI.map((g,k)=>[AG[k][LG],g]));
 document.getElementById('side').innerHTML=`<a href="#accueil" data-id="accueil">${ic('accueil')}${TL[LG][0]}</a>`+SG.map(([t,g],k)=>k===0?`<a class="sh" href="#attentes" data-id="attentes"><span class="pn">1</span>${t}</a>`:`<div class="sh"><span class="pn">${k+1}</span>${t}</div>`+g.map(id=>`<a href="#${id}" data-id="${id}">${ic(id)}${q(id)[0]}</a>`).join('')).join('');
-document.getElementById('aGroups').innerHTML=AI.map((g,k)=>`<details class="pri"><summary><span class="pn">${k+2}</span><b>${AG[k][LG]}</b><span class="pc">${g.length}</span></summary><div class="arows">`+g.map(id=>{const[t,d]=q(id);return `<a class="arow" href="#${id}">${icx(id)}<span><b>${t}</b><small>${d}</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>`}).join('')+`</div></details>`).join('');
+const LBN=['linear-gradient(135deg,#0f3d4c,#25708a)','linear-gradient(135deg,#7a4a2a,#b0693a)','linear-gradient(135deg,#2f4f3f,#2f6b4f)','linear-gradient(135deg,#4a2a3a,#8a3a52)'],LBI=['hotel.jpg',null,null,'docs/brandbook-levoria/img/thumb.jpg'];
+document.getElementById('aGroups').innerHTML='<div class="alv">'+AI.map((g,k)=>`<details class="pri lvc" ${innerWidth>=900?'open':''}><summary class="lvs" style="background:${LBI[k]?`linear-gradient(rgba(10,30,40,.55),rgba(10,30,40,.72)),url(${LBI[k]}) center/cover`:LBN[k]}"><span class="pn">${k+2}</span><b>${AG[k][LG]}</b><span class="pc">${g.length}</span></summary><div class="arows">`+g.map(id=>{const[t,d]=q(id);return `<a class="arow" href="#${id}">${icx(id)}<span><b>${t}</b><small>${d}</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>`}).join('')+`</div></details>`).join('')+'</div>';
+kpiR();
 urgR();
 document.getElementById('more').innerHTML=PGI.map((g,k)=>`<div class="mg">${PG[LG][k]}</div><div class="mgrid">`+g.map(id=>{const[t,d]=q(id);return `<a class="tile mt" href="#${id}">${icx(id)}<b>${t}</b><p>${d}</p><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>`}).join('')+`</div>`).join('');
 const BK={fr:'Retour',en:'Back',ar:'رجوع'};document.getElementById('back').setAttribute('aria-label',BK[LG]);thmR()}
