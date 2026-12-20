@@ -507,3 +507,5 @@ body.origin{--bg:var(--obs-900)}
 .searchbar input,.tools,.tools>*,.chips{min-width:0;max-width:100%}
 .searchbar .count{flex:none}
 .cat-bar .wrap{grid-template-columns:minmax(0,1fr)}
+@media (max-width:520px){.searchbar{gap:8px}.searchbar .count{font-size:.62rem;letter-spacing:.04em;white-space:normal;max-width:34%;text-align:center}}
+@media (min-width:821px){.prod-grid{padding-inline-end:72px}}

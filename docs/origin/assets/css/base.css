@@ -255,3 +255,4 @@ body.origin .drawer a.m:first-child::before{content:"← ";margin-inline-end:8px
 }
 body.origin .drawer{padding-top:128px}
 /* Bouton de retour vers la Maison NP, sur la première page d'Origin */
+@media (min-width:821px){.dock a,.dock button{width:48px;min-width:48px;min-height:48px;padding:0;gap:0}.dock a span,.dock button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
