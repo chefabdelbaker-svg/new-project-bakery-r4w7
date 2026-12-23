@@ -7,5 +7,5 @@ $('go').onclick=start;$('free').onclick=()=>{open();if(ck.mode()!='walk')$('walk
 const app='../../#scenario';$('home').onclick=()=>location.href=app;$('back').href=app;
 window.onTourEnd=()=>{const h=$('hint');h.textContent=U().yours;h.classList.add('big');h.hidden=false;const off=()=>{h.classList.remove('big');h.textContent=U().hint;removeEventListener('pointerdown',off,true)};setTimeout(()=>addEventListener('pointerdown',off,true),400)};
 if(!window.ck)$('acts').hidden=true
-else{let t=setInterval(()=>{const[a,b]=window.LOADED||[0,1];pc=Math.max(pc,Math.min(99,Math.round(a/Math.max(b,34)*100)));$('go').firstElementChild.style.transform='scaleX('+pc/100+')';if(!ready)paint();if(a>=b&&a>25){clearInterval(t);on()}},300);setTimeout(()=>{clearInterval(t);on()},45000)}
+else{let t=setInterval(()=>{const[a,b]=window.LOADED||[0,1];pc=Math.max(pc,Math.min(99,Math.round(a/Math.max(b,34)*100)));$('go').firstElementChild.style.transform='scaleX('+pc/100+')';if(!ready)paint();if(a>=b&&a>25){clearInterval(t);on()}},300);setTimeout(()=>{clearInterval(t);on()},20000)}
 paint()}
