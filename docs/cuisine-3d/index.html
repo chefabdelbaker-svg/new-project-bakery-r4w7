@@ -29,6 +29,8 @@ header div{flex:1}header h1{margin:0;font-size:clamp(18px,4.4vw,26px);line-heigh
 #intro{position:fixed;inset:0;z-index:5;background:var(--deep) url(hero-m.jpg) 8% 0/cover;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto}
 #lang{display:flex;gap:6px;padding:max(16px,env(safe-area-inset-top)) 16px 0;justify-content:flex-end;direction:ltr}
 #lang button{min-width:52px;padding:0 14px;border-radius:10px;background:#0a2833d9;font-weight:600}#lang [aria-pressed=true]{background:var(--hot);color:var(--on)}
+#lang a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;background:#0a2833d9;color:#fff;font-weight:600;text-decoration:none}#lang a::before{content:'';width:9px;height:9px;border:solid;border-width:0 0 2px 2px;transform:rotate(45deg);margin-right:10px}#lang span{flex:1}
+#hint.big{left:12px;right:12px;max-width:none;bottom:262px;text-align:start;font-size:17px;padding:14px 18px;background:#0a2833f0}
 #panel{padding:120px 24px max(28px,env(safe-area-inset-bottom));background:linear-gradient(to top,#0a2833 0,#0a2833f5 62%,#0a283300)}
 #panel>*{max-width:560px}#panel h2{margin:0;font-size:clamp(34px,9.4vw,60px);line-height:1.04;font-weight:800;letter-spacing:-.02em;text-wrap:balance}[dir=rtl] #panel h2{letter-spacing:0;direction:ltr;text-align:right}
 #panel p{margin:10px 0 0;font-size:18px;color:#e6eff2}#panel .n{font-size:14px;color:var(--soft);margin-top:16px}
@@ -37,7 +39,7 @@ header div{flex:1}header h1{margin:0;font-size:clamp(18px,4.4vw,26px);line-heigh
 #free{border-radius:12px;min-height:56px;padding:0 22px;font-weight:600;background:#17495a;flex:1 1 160px}
 #go:disabled,#free:disabled{cursor:default}#free:disabled{opacity:.55}#go:disabled{background:#8d7a68;color:#fff}#go i{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);background:#b98455;transition:transform .3s}#go span{position:relative}[dir=rtl] #go i{transform-origin:right}
 @media(min-width:900px){#modes button{flex:none;min-width:130px}.row{padding:0 20px}header{padding:16px 24px}#panel{padding:160px 56px 48px}}
-@media(min-aspect-ratio:1/1){#intro{background-image:url(hero.jpg);background-position:50% 40%;justify-content:space-between}#panel{background:none;position:relative;z-index:1}#intro::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,#0a2833 12%,#0a2833e0 36%,#0a283300 66%)}[dir=rtl] #intro::before{background:linear-gradient(to left,#0a2833 12%,#0a2833e0 36%,#0a283300 66%)}[dir=rtl] #intro{background-position:0 40%}#lang{position:relative;z-index:1}[dir=rtl] #lang{justify-content:flex-start}}
+@media(min-aspect-ratio:1/1){#intro{background-image:url(hero.jpg);background-position:50% 40%;justify-content:space-between}#panel{background:none;position:relative;z-index:1}#intro::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,#0a2833 12%,#0a2833e0 36%,#0a283300 66%)}[dir=rtl] #intro::before{background:linear-gradient(to left,#0a2833 12%,#0a2833e0 36%,#0a283300 66%)}[dir=rtl] #intro{background-position:0 40%}#lang{position:relative;z-index:1}#hint.big{left:auto;right:24px;max-width:420px;bottom:138px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <canvas id="v" aria-label="Central Kitchen Narcissus"></canvas>
@@ -46,7 +48,7 @@ header div{flex:1}header h1{margin:0;font-size:clamp(18px,4.4vw,26px);line-heigh
 <section id="card" aria-live="polite" hidden><button id="x">×</button><h2></h2><p class="t"></p><p class="m" hidden></p></section>
 <div id="dock"><div class="row" id="modes"><button id="tour" aria-pressed="false"></button><button id="walk" aria-pressed="false"></button><button id="orbit" aria-pressed="true"></button></div><div class="row" id="zones"></div></div>
 <div hidden><span id="load"></span><span id="scn"></span><span id="nav"></span><button id="prev"></button><button id="next"></button><button id="floor"></button><button id="todo"></button><button id="check" aria-pressed="false"></button><button id="flow" aria-pressed="false"></button><button id="walls"></button></div>
-<main id="intro"><div id="lang" role="group" aria-label="Language"><button data-l="en" lang="en">EN</button><button data-l="ar" lang="ar">عربي</button><button data-l="fr" lang="fr">FR</button></div>
+<main id="intro"><div id="lang" role="group" aria-label="Language"><a id="back"></a><span></span><button data-l="en" lang="en">EN</button><button data-l="ar" lang="ar">عربي</button><button data-l="fr" lang="fr">FR</button></div>
 <div id="panel"><h2>Central Kitchen Narcissus</h2><p id="lead"></p><p id="time"></p><div id="acts"><button id="go" disabled><i></i><span></span></button><button id="free" disabled></button></div><p class="n" id="note"></p></div></main>
 <script src="three.min.js"></script><script src="OrbitControls.js"></script><script src="GLTFLoader.js"></script>
 <script src="lang.js"></script><script src="models.js"></script><script src="plan.js"></script><script src="scene.js"></script><script src="intro.js"></script>
