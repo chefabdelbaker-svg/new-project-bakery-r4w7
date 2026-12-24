@@ -1,4 +1,4 @@
-const D="npb-3d-1",C="npb-122",A=["./","tr.js","hotel.jpg","icon-192.png","logo-dark.png","mark.png","dome.png","logo-light.png"];
+const D="npb-3d-1",C="npb-123",A=["./","tr.js","hotel.jpg","icon-192.png","logo-dark.png","mark.png","dome.png","logo-light.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==D).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||/supabase\.co/.test(e.request.url))return;if(/\/cuisine-3d\/(m2|draco)\//.test(e.request.url)){e.respondWith(caches.open(D).then(c=>c.match(e.request.url).then(h=>h||fetch(e.request).then(r=>{if(r.status===200)c.put(e.request.url,r.clone());return r}))));return}e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(C).then(x=>x.put(e.request,c))}return r}).catch(()=>caches.match(e.request)))});//  

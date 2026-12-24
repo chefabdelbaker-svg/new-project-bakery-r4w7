@@ -4,7 +4,7 @@ for(const b of $('lang').querySelectorAll('button'))b.onclick=()=>{window.LG=b.d
 const on=()=>{if(ready)return;ready=true;$('go').disabled=$('free').disabled=false;$('go').firstElementChild.style.display='none';paint()};
 const open=()=>{$('intro').hidden=true},start=()=>{ended=false;open();if(ck.mode()!='tour')$('tour').click()};
 $('go').onclick=start;$('free').onclick=()=>{open();if(ck.mode()!='walk')$('walk').click()};
-const app='../../#scenario';$('home').onclick=()=>location.href=app;$('back').href=app;
+const app='../../#scenario',host=(()=>{try{return parent!==window&&parent.close3D?parent:null}catch{return null}})();$('home').onclick=()=>host?host.close3D():location.href=app;$('back').href=app;if(host){$('back').addEventListener('click',e=>{e.preventDefault();host.close3D()});$('scs').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();location.replace(a.href)}});addEventListener('keydown',e=>{if(e.key==='Escape')host.close3D()})}
 window.onTourEnd=()=>{const h=$('hint');h.textContent=U().yours;h.classList.add('big');h.hidden=false;const off=()=>{h.classList.remove('big');h.textContent=U().hint;removeEventListener('pointerdown',off,true)};setTimeout(()=>addEventListener('pointerdown',off,true),400)};
 if(!window.ck)$('acts').hidden=true
 else{let t=setInterval(()=>{const[a,b]=window.LOADED||[0,1];pc=Math.max(pc,Math.min(99,Math.round(a/Math.max(b,34)*100)));$('go').firstElementChild.style.transform='scaleX('+pc/100+')';if(!ready)paint();if(a>=b&&a>25){clearInterval(t);on()}},300);setTimeout(()=>{clearInterval(t);on()},20000)}
